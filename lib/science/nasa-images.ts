@@ -23,9 +23,9 @@ async function largeAssetUrl(nasaId: string, fallback?: string): Promise<string 
       const values = Array.isArray(payload)
         ? payload
         : (payload.collection?.items || []).map(item => item.href || "").filter(Boolean);
-      const preferred = values.find(value => /~large\\.(?:jpe?g|png|tif|webp)$/i.test(value))
-        || values.find(value => /~orig\\.(?:jpe?g|png|tif|webp)$/i.test(value))
-        || values.find(value => /~medium\\.(?:jpe?g|png|webp)$/i.test(value));
+      const preferred = values.find(value => /~large\.(?:jpe?g|png|tif|webp)$/i.test(value))
+        || values.find(value => /~orig\.(?:jpe?g|png|tif|webp)$/i.test(value))
+        || values.find(value => /~medium\.(?:jpe?g|png|webp)$/i.test(value));
       const safe = safeExternalUrl(preferred, ["images-assets.nasa.gov"]);
       if (safe) return safe;
     }
