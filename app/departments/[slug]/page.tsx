@@ -93,7 +93,7 @@ function UniversalGlobe({image}:{image:NasaImage|null}) {
           <article><span>01 / OUR PLANET</span><strong>Earth &amp; environment</strong><small>Observation, climate, oceans and the systems that sustain life.</small></article>
           <article><span>02 / OUR LIVES</span><strong>Health &amp; biology</strong><small>Research that deepens understanding of living systems.</small></article>
           <article><span>03 / OUR TOOLS</span><strong>Technology &amp; communication</strong><small>Engineering and computation that connect knowledge.</small></article>
-          <article><span>04 / OUR HORIZON</span><strong>Space &amp; fundamental science</strong><small>Discoveries that expand humanity's picture of reality.</small></article>
+          <article><span>04 / OUR HORIZON</span><strong>Space &amp; fundamental science</strong><small>Discoveries that expand humanity&apos;s picture of reality.</small></article>
         </div>
       </div>
     </section>
