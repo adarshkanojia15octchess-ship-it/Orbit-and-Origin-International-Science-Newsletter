@@ -1,3 +1,7 @@
+"use client";
+
+import { useState } from "react";
+
 const sources = [
   { name: "NASA Science", mark: "NASA", detail: "MISSIONS & IMAGERY", href: "https://science.nasa.gov/", style: "nasa" },
   { name: "ESA Gaia Archive", mark: "ESA", detail: "GAIA ASTROMETRY", href: "https://gea.esac.esa.int/archive/", style: "esa" },
@@ -32,6 +36,8 @@ function SourceGroup({ duplicate = false }: { duplicate?: boolean }) {
 }
 
 export default function SourceOrbitStrip() {
+  const [isPaused, setIsPaused] = useState(false);
+
   return (
     <section className="home-source-marquee" aria-labelledby="home-source-title">
       <div className="home-source-marquee-heading">
@@ -42,10 +48,22 @@ export default function SourceOrbitStrip() {
         <p>The archives, observatories and research services we return to when following discoveries and checking the record.</p>
       </div>
       <div className="home-source-marquee-window" aria-label="Linked scientific sources">
-        <div className="home-source-marquee-track">
+        <div className={"home-source-marquee-track" + (isPaused ? " is-paused" : "")}>
           <SourceGroup />
           <SourceGroup duplicate />
         </div>
+      </div>
+      <div className="home-source-marquee-controls">
+        <span aria-live="polite" aria-atomic="true">{isPaused ? "SOURCE MOVEMENT PAUSED" : "SLOW SOURCE MOVEMENT"}</span>
+        <button
+          className="home-source-motion-toggle"
+          type="button"
+          aria-label="Toggle source credits movement"
+          aria-pressed={isPaused}
+          onClick={() => setIsPaused((paused) => !paused)}
+        >
+          {isPaused ? "Resume motion" : "Pause motion"} <span aria-hidden="true">{isPaused ? "▶" : "Ⅱ"}</span>
+        </button>
       </div>
       <p className="home-source-marquee-note">
         Source names link to their original institutions and services. Inclusion indicates a research or data reference, not sponsorship, partnership or endorsement.

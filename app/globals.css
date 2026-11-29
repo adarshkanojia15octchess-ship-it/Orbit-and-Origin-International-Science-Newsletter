@@ -2303,3 +2303,32 @@ button:disabled { opacity:.35; cursor:not-allowed; }
     animation:none!important;
   }
 }
+
+
+/* Persistent, keyboard-accessible source ticker motion control. */
+.home-source-marquee-track.is-paused { animation-play-state: paused; }
+.home-source-marquee-controls {
+  display:flex; align-items:center; justify-content:flex-end; gap:15px;
+  width:min(calc(100% - 44px),1380px); margin:14px auto 0;
+}
+.home-source-marquee-controls>span {
+  color:#8293A2; font-size:8px; letter-spacing:.13em;
+}
+.home-source-motion-toggle {
+  display:inline-flex; align-items:center; gap:9px; padding:7px 10px;
+  border:1px solid rgba(213,183,127,.45); background:transparent; color:#E5D1A7;
+  font:inherit; font-size:8px; letter-spacing:.12em; text-transform:uppercase;
+  cursor:pointer; transition:background .2s ease,border-color .2s ease,color .2s ease;
+}
+.home-source-motion-toggle:hover { border-color:var(--oo-gold); background:rgba(213,183,127,.09); }
+.home-source-motion-toggle:focus-visible { outline:2px solid var(--oo-gold); outline-offset:3px; }
+.home-source-motion-toggle span { font-size:11px; }
+@supports (overflow:clip) {
+  .home-page { overflow:clip; }
+}
+@media(max-width:760px) {
+  .home-source-marquee-controls { justify-content:space-between; width:calc(100% - 44px); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .home-source-marquee-controls { display:none; }
+}
