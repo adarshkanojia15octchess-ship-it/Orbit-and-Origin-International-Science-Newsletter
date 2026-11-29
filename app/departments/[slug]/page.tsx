@@ -8,7 +8,7 @@ import DepartmentKnowledgeDesk from "./knowledge-desk";
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-const bookCover = "https://simg.pothi.com/92_36zLLRNT1PvM7za0JcOK8WF7IF4zO-zNeK50jywI/rs:fit/w:371/h:477/el:1/g:sm/cb:rev-2/bG9jYWw6Ly8vaW1hZ2VzL3Byb2R1Y3RzLzIwMjUvMDYvU0tVMzA1OTEvSW1hZ2VfMC5qcGc.jpg";
+const bookCover = "https://simg.pothi.com/92_36zLLRNT1PvM7za0JcOK8WF7IF4zO-zNeK50jywI/rs%3Afit/w%3A371/h%3A477/el%3A1/g%3Asm/cb%3Arev-2/bG9jYWw6Ly8vaW1h/Z2VzL3Byb2R1Y3Rz/LzIwMjUvMDYvU0tV/MzA1OTEvSW1hZ2Vf/MC5qcGc.jpg";
 const bookUrl = "https://store.pothi.com/book/adarsh-kanojia-tapestry-worlds-beyond-solar-system-and-universe/";
 
 const departments: Record<ArticleDepartment, {
@@ -103,7 +103,7 @@ function UniversalGlobe({image}:{image:NasaImage|null}) {
 function TapestryBookFeature() {
   return (
     <section className="oo-tapestry-book" aria-labelledby="tapestry-book-title">
-      <div className="oo-tapestry-book-cover"><img src={bookCover} alt="Cover of Tapestry of Worlds: Beyond Solar System and Universe" loading="lazy"/></div>
+      <div className="oo-tapestry-book-cover"><img src={bookCover} alt="Cover of Tapestry of Worlds: Beyond Solar System and Universe by Adarsh Kanojia and Rishi K. Pal" width="371" height="477" loading="lazy" decoding="async"/></div>
       <div className="oo-tapestry-book-copy"><span className="kicker">THE BOOK BEHIND THE DEPARTMENT</span><h2 id="tapestry-book-title">A tapestry of worlds.<br/><em>A journey of questions.</em></h2>
         <p><em>Tapestry of Worlds: Beyond Solar System and Universe</em> is a book by Adarsh Kanojia and Rishi K. Pal. It travels from the Solar System to distant galaxies and explores questions surrounding black holes, time, physics and our place in the cosmos.</p>
         <p className="oo-tapestry-book-quote">“Embrace the cosmic steps into curiosity.”</p>
@@ -111,7 +111,7 @@ function TapestryBookFeature() {
           <div><span>AUTHORS</span><strong>Adarsh Kanojia<br/>Rishi K. Pal</strong></div>
           <div><span>EDITION</span><strong>English paperback<br/>269 pages</strong></div>
           <div><span>FORMAT</span><strong>8 × 11 inches<br/>Perfect binding</strong></div>
-          <div><span>PUBLISHER</span><strong>Pramod Kumar Kanojia</strong></div>
+          
         </div>
         <a href={bookUrl} className="oo-tapestry-book-link" target="_blank" rel="noopener noreferrer">View the book on Pothi ↗</a>
       </div>
