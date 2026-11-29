@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import type { Issue } from "@/lib/types";
 import { isPublishedStorageAsset } from "@/src/editorial/asset-url";
 import HomeCinematicHero from "@/components/home-cinematic-hero";
+import SourceOrbitStrip from "@/components/source-orbit-strip";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -138,6 +139,8 @@ export default async function Home() {
           </p>
         </div>
       </section>
+
+      <SourceOrbitStrip />
 
       <section className="home-latest" aria-labelledby="home-latest-title">
         <div className="home-section-head">
