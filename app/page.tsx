@@ -126,6 +126,11 @@ export default async function Home() {
       <HomeCinematicHero hasLatestEdition={Boolean(latestIssue)} />
 
       <section className="home-editorial-intro" aria-labelledby="home-editorial-title">
+        <div className="home-editorial-orbit" aria-hidden="true">
+          <span className="home-editorial-orbit-track">WONDER · EVIDENCE · PERSPECTIVE · WONDER · EVIDENCE ·</span>
+          <span className="home-editorial-orbit-core">O&amp;O</span>
+          <i />
+        </div>
         <div className="home-editorial-index">
           <span>THE ORBIT &amp; ORIGIN POINT OF VIEW</span>
           <span>EST. 2026 · INDEPENDENT SCIENCE PUBLISHING</span>
@@ -152,6 +157,12 @@ export default async function Home() {
         </div>
 
         <div className="home-latest-feature">
+          <aside className="home-latest-rail" aria-label="Reading room details">
+            <span className="home-latest-rail-number">01</span>
+            <span className="home-latest-rail-rule" />
+            <span className="home-latest-rail-label">THE CURRENT<br />TRANSMISSION</span>
+            <span className="home-latest-rail-bottom">READ · REFLECT · RETURN</span>
+          </aside>
           <div
             className={"home-latest-art" + (cover ? " has-cover" : "")}
             style={cover ? { backgroundImage: "linear-gradient(0deg,rgba(4,12,22,.08),rgba(4,12,22,.02)),url(" + JSON.stringify(cover) + ")" } : undefined}

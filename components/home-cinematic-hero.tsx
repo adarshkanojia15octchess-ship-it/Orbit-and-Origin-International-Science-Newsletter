@@ -20,7 +20,13 @@ type YouTubeWindow = Window & {
   YT?: {
     Player: new (
       iframe: HTMLIFrameElement,
-      options: { events: { onReady: (event: { target: YouTubePlayer }) => void } },
+      options: {
+        events: {
+          onReady: (event: { target: YouTubePlayer }) => void;
+          onStateChange: (event: { data: number }) => void;
+          onError: () => void;
+        };
+      },
     ) => YouTubePlayer;
   };
 };
@@ -29,11 +35,25 @@ export default function HomeCinematicHero({ hasLatestEdition }: { hasLatestEditi
   const playerContainerRef = useRef<HTMLDivElement>(null);
   const readyPlayerRef = useRef<YouTubePlayer | null>(null);
   const desiredPlaybackRef = useRef(false);
-  const [wantsPlayback, setWantsPlayback] = useState(false);
+  const videoUnavailableRef = useRef(false);
+  const pendingPlaybackRef = useRef<boolean | null>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [hasVideo, setHasVideo] = useState(true);
+
+  const markVideoUnavailable = useCallback(() => {
+    videoUnavailableRef.current = true;
+    readyPlayerRef.current = null;
+    pendingPlaybackRef.current = null;
+    setIsPlaying(false);
+    setHasVideo(false);
+  }, []);
 
   const setDesiredPlayback = useCallback((shouldPlay: boolean) => {
+    if (videoUnavailableRef.current) return;
+
     desiredPlaybackRef.current = shouldPlay;
-    setWantsPlayback(shouldPlay);
+    pendingPlaybackRef.current = shouldPlay;
+    setIsPlaying(shouldPlay);
 
     const player = readyPlayerRef.current;
     if (shouldPlay) player?.playVideo();
@@ -59,7 +79,7 @@ export default function HomeCinematicHero({ hasLatestEdition }: { hasLatestEditi
     let disposed = false;
     const initializePlayer = () => {
       const Player = youtube.YT?.Player;
-      if (!Player || player || disposed) return;
+      if (!Player || player || disposed || videoUnavailableRef.current) return;
 
       // The API removes the iframe on destroy, so keep it outside React's DOM ownership.
       const iframe = document.createElement("iframe");
@@ -74,12 +94,28 @@ export default function HomeCinematicHero({ hasLatestEdition }: { hasLatestEditi
       player = new Player(iframe, {
         events: {
           onReady: ({ target }) => {
-            if (disposed) return;
+            if (disposed || videoUnavailableRef.current) return;
 
             target.mute();
             readyPlayerRef.current = target;
             if (desiredPlaybackRef.current) target.playVideo();
             else target.pauseVideo();
+          },
+          onStateChange: ({ data }) => {
+            if (disposed || videoUnavailableRef.current || !readyPlayerRef.current) return;
+            if (data !== 0 && data !== 1 && data !== 2) return;
+
+            const playing = data === 1;
+            const pending = pendingPlaybackRef.current;
+            // Buffering and acknowledgments of an earlier command must not replace the latest choice.
+            if (pending !== null && pending !== playing) return;
+
+            pendingPlaybackRef.current = null;
+            desiredPlaybackRef.current = playing;
+            setIsPlaying(playing);
+          },
+          onError: () => {
+            if (!disposed) markVideoUnavailable();
           },
         },
       });
@@ -102,15 +138,15 @@ export default function HomeCinematicHero({ hasLatestEdition }: { hasLatestEditi
       readyPlayerRef.current = null;
       player?.destroy();
     };
-  }, []);
+  }, [markVideoUnavailable]);
 
   const toggleMotion = () => setDesiredPlayback(!desiredPlaybackRef.current);
 
   return (
     <section className="home-cinematic-hero" aria-labelledby="home-hero-title">
-      <Script src="https://www.youtube.com/iframe_api" />
+      <Script src="https://www.youtube.com/iframe_api" onError={markVideoUnavailable} />
       <div className="home-hero-media" aria-hidden="true">
-        <div className="home-hero-youtube-wrap" ref={playerContainerRef} />
+        <div className="home-hero-youtube-wrap" ref={playerContainerRef} hidden={!hasVideo} />
         <div className="home-hero-vignette" />
         <div className="home-hero-grain" />
       </div>
@@ -118,6 +154,14 @@ export default function HomeCinematicHero({ hasLatestEdition }: { hasLatestEditi
       <div className="home-hero-topline">
         <span>INDEPENDENT SCIENCE &amp; ASTRONOMY</span>
         <span>OPEN TO CURIOSITY · COMMITTED TO EVIDENCE</span>
+      </div>
+
+      <div className="home-hero-celestial" aria-hidden="true">
+        <span className="home-hero-celestial-orbit home-hero-celestial-orbit-a" />
+        <span className="home-hero-celestial-orbit home-hero-celestial-orbit-b" />
+        <span className="home-hero-celestial-orbit home-hero-celestial-orbit-c" />
+        <span className="home-hero-celestial-world" />
+        <i />
       </div>
 
       <div className="home-hero-content">
@@ -157,13 +201,14 @@ export default function HomeCinematicHero({ hasLatestEdition }: { hasLatestEditi
           className="home-hero-motion-toggle"
           type="button"
           onClick={toggleMotion}
-          aria-pressed={wantsPlayback}
-          aria-label={wantsPlayback ? "Pause the background video" : "Play the background video"}
+          aria-pressed={isPlaying}
+          aria-label={isPlaying ? "Pause the background video" : "Play the background video"}
+          disabled={!hasVideo}
         >
-          <span className={wantsPlayback ? "home-motion-icon is-playing" : "home-motion-icon"} aria-hidden="true">
-            {wantsPlayback ? "Ⅱ" : "▶"}
+          <span className={isPlaying ? "home-motion-icon is-playing" : "home-motion-icon"} aria-hidden="true">
+            {isPlaying ? "Ⅱ" : "▶"}
           </span>
-          {wantsPlayback ? "PAUSE MOTION" : "PLAY MOTION"}
+          {isPlaying ? "PAUSE MOTION" : "PLAY MOTION"}
         </button>
       </div>
     </section>
