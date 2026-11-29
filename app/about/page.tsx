@@ -138,6 +138,18 @@ export default async function AboutPage() {
         <div className="oo-about-network-foot"><span>OUR NORTH STAR</span><p>Curiosity without arrogance. Ambition without exaggeration. Science communicated with care.</p><span>01 — 06 / CONNECTED BY CURIOSITY</span></div>
       </section>
 
+      <section className="oo-about-book" aria-labelledby="about-book-title">
+        <div className="oo-about-book-cover"><img src="https://simg.pothi.com/92_36zLLRNT1PvM7za0JcOK8WF7IF4zO-zNeK50jywI/rs:fit/w:371/h:477/el:1/g:sm/cb:rev-2/bG9jYWw6Ly8vaW1hZ2VzL3Byb2R1Y3RzLzIwMjUvMDYvU0tVMzA1OTEvSW1hZ2VfMC5qcGc.jpg" alt="Cover of Tapestry of Worlds: Beyond Solar System and Universe" loading="lazy" /></div>
+        <div className="oo-about-book-copy">
+          <span className="kicker">A BOOK THAT HELPED SHAPE THIS PUBLICATION</span>
+          <h2 id="about-book-title">Tapestry of Worlds.<br /><em>Our first written journey.</em></h2>
+          <p><em>Tapestry of Worlds: Beyond Solar System and Universe</em>, by Adarsh Kanojia and Rishi K. Pal, is a 269-page English paperback exploring our Solar System, distant galaxies and questions about black holes, time and the wider cosmos.</p>
+          <div className="oo-about-book-meta"><span><b>269</b> PAGES</span><span><b>8 × 11</b> INCHES</span><span><b>PERFECT</b> BINDING</span></div>
+          <p className="oo-about-book-credit">Publisher: Pramod Kumar Kanojia · Interior: black and white · Language: English</p>
+          <a href="https://store.pothi.com/book/adarsh-kanojia-tapestry-worlds-beyond-solar-system-and-universe/" target="_blank" rel="noopener noreferrer" className="oo-about-book-link">Explore the published book ↗</a>
+        </div>
+      </section>
+
       <section className="oo-about-method" aria-labelledby="method-title">
         <div className="oo-about-method-heading">
           <span className="kicker">HOW WE APPROACH SCIENCE</span>
@@ -155,6 +167,20 @@ export default async function AboutPage() {
               </div>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section className="oo-about-aims" aria-labelledby="about-aims-title">
+        <div className="oo-about-aims-intro">
+          <span className="kicker">OUR AIMS · THE LONG VIEW</span>
+          <h2 id="about-aims-title">A wider horizon.<br /><em>A more curious world.</em></h2>
+          <p>Our aspirations are not promises of instant scale. They are the direction in which we intend to keep building—carefully, openly and with evidence at the centre.</p>
+        </div>
+        <div className="oo-about-aims-list">
+          <article><span>01 / ACCESS</span><h3>Make the frontier approachable.</h3><p>Build explanations and reading experiences that welcome new readers without underestimating their curiosity.</p></article>
+          <article><span>02 / RESEARCH</span><h3>Bring readers closer to the source.</h3><p>Connect stories to original research, public archives, mission teams and the data behind discoveries.</p></article>
+          <article><span>03 / CONNECTION</span><h3>Show how knowledge fits together.</h3><p>Link astronomy, engineering, mathematics, Earth science and the many disciplines through which humanity understands its world.</p></article>
+          <article><span>04 / CONTINUITY</span><h3>Create a record worth returning to.</h3><p>Grow a thoughtful archive of editions, articles, observations and ideas—improving its depth and clarity over time.</p></article>
         </div>
       </section>
 
