@@ -2729,3 +2729,7 @@ html { scroll-behavior:smooth; }
   .home-department-image,.home-destination-card,.home-dispatch-button { transition:none!important; }
   .oo-subscribe-orbit-one,.oo-subscribe-orbit-two,.oo-subscribe-orbit-three { animation:none!important; }
 }
+
+
+/* Keep the hero's curved paper edge behind controls and foreground text. */
+.home-cinematic-hero::after { z-index:0; }

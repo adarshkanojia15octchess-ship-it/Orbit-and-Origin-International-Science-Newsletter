@@ -7,56 +7,155 @@ const videoId = "fyjmIkUrYJY";
 const videoStartSeconds = 48;
 const youtubeOrigin = "https://www.youtube-nocookie.com";
 
+type YouTubePlayer = {
+  playVideo: () => void;
+  pauseVideo: () => void;
+  destroy: () => void;
+};
+
+type YouTubeApi = {
+  Player: new (
+    iframe: HTMLIFrameElement,
+    options: {
+      events: {
+        onReady: (event: { target: YouTubePlayer }) => void;
+        onStateChange: (event: { data: number }) => void;
+        onError: () => void;
+      };
+    },
+  ) => YouTubePlayer;
+};
+
+declare global {
+  interface Window {
+    YT?: YouTubeApi;
+    onYouTubeIframeAPIReady?: () => void;
+  }
+}
+
+function loadYouTubeIframeApi(): Promise<YouTubeApi> {
+  return new Promise((resolve, reject) => {
+    if (window.YT?.Player) {
+      resolve(window.YT);
+      return;
+    }
+
+    const previousReadyHandler = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => {
+      previousReadyHandler?.();
+      if (window.YT?.Player) resolve(window.YT);
+      else reject(new Error("YouTube player API did not initialise."));
+    };
+
+    let script = document.getElementById("oo-youtube-iframe-api") as HTMLScriptElement | null;
+    if (!script) {
+      script = document.createElement("script");
+      script.id = "oo-youtube-iframe-api";
+      script.src = "https://www.youtube.com/iframe_api";
+      script.async = true;
+      script.onerror = () => reject(new Error("YouTube player API could not be loaded."));
+      document.head.appendChild(script);
+    }
+  });
+}
+
 export default function HomeCinematicHero({ hasLatestEdition }: { hasLatestEdition: boolean }) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
+  const playerRef = useRef<YouTubePlayer | null>(null);
+  const desiredPlayingRef = useRef(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(true);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [hasVideo, setHasVideo] = useState(true);
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const syncMotionPreference = () => {
+      const shouldPlay = !preference.matches;
       setPrefersReducedMotion(preference.matches);
-      setIsPlaying(!preference.matches);
+      desiredPlayingRef.current = shouldPlay;
+      setIsPlaying(shouldPlay);
+
+      const player = playerRef.current;
+      if (player) {
+        if (shouldPlay) player.playVideo();
+        else player.pauseVideo();
+      }
     };
 
     syncMotionPreference();
     preference.addEventListener("change", syncMotionPreference);
-
     return () => preference.removeEventListener("change", syncMotionPreference);
   }, []);
 
+  useEffect(() => {
+    let cancelled = false;
+    let createdPlayer: YouTubePlayer | null = null;
+
+    loadYouTubeIframeApi()
+      .then((youtube) => {
+        const iframe = iframeRef.current;
+        if (cancelled || !iframe) return;
+
+        createdPlayer = new youtube.Player(iframe, {
+          events: {
+            onReady: (event) => {
+              playerRef.current = event.target;
+              if (desiredPlayingRef.current) event.target.playVideo();
+              else event.target.pauseVideo();
+            },
+            onStateChange: (event) => {
+              setIsPlaying(event.data === 1);
+            },
+            onError: () => setHasVideo(false),
+          },
+        });
+      })
+      .catch(() => setHasVideo(false));
+
+    return () => {
+      cancelled = true;
+      if (playerRef.current === createdPlayer) playerRef.current = null;
+      createdPlayer?.destroy();
+    };
+  }, []);
+
+  const siteOrigin =
+    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") ||
+    "https://orbit-and-origin-international-scie.vercel.app";
+
   const embedUrl =
-    `${youtubeOrigin}/embed/${videoId}?autoplay=${prefersReducedMotion ? "0" : "1"}&mute=1&controls=0&loop=1&playlist=${videoId}&start=${videoStartSeconds}&playsinline=1&rel=0&disablekb=1&iv_load_policy=3&enablejsapi=1`;
+    `${youtubeOrigin}/embed/${videoId}?autoplay=0&mute=1&controls=0&loop=1&playlist=${videoId}&start=${videoStartSeconds}&playsinline=1&rel=0&disablekb=1&iv_load_policy=3&enablejsapi=1&origin=${encodeURIComponent(siteOrigin)}`;
 
   const toggleMotion = () => {
-    const iframe = iframeRef.current;
-    if (!iframe?.contentWindow) return;
+    const shouldPlay = !desiredPlayingRef.current;
+    desiredPlayingRef.current = shouldPlay;
+    setIsPlaying(shouldPlay);
 
-    const command = isPlaying ? "pauseVideo" : "playVideo";
-    iframe.contentWindow.postMessage(
-      JSON.stringify({ event: "command", func: command, args: [] }),
-      youtubeOrigin,
-    );
-    setIsPlaying((playing) => !playing);
+    const player = playerRef.current;
+    if (player) {
+      if (shouldPlay) player.playVideo();
+      else player.pauseVideo();
+    }
   };
 
   return (
     <section className="home-cinematic-hero" aria-labelledby="home-hero-title">
       <div className="home-hero-media" aria-hidden="true">
-        <div className="home-hero-youtube-wrap">
-          <iframe
-            ref={iframeRef}
-            className="home-hero-youtube-frame"
-            src={embedUrl}
-            title="Muted ambient background film from YouTube"
-            allow="autoplay; encrypted-media; picture-in-picture"
-            referrerPolicy="strict-origin-when-cross-origin"
-            loading="eager"
-            tabIndex={-1}
-            aria-hidden="true"
-            onLoad={() => setIsPlaying(!prefersReducedMotion)}
-          />
-        </div>
+        {hasVideo && (
+          <div className="home-hero-youtube-wrap">
+            <iframe
+              ref={iframeRef}
+              className="home-hero-youtube-frame"
+              src={embedUrl}
+              title="Muted ambient background film from YouTube"
+              allow="autoplay; encrypted-media; picture-in-picture"
+              referrerPolicy="strict-origin-when-cross-origin"
+              loading="eager"
+              tabIndex={-1}
+              aria-hidden="true"
+            />
+          </div>
+        )}
         <div className="home-hero-vignette" />
         <div className="home-hero-grain" />
       </div>
@@ -73,6 +172,7 @@ export default function HomeCinematicHero({ hasLatestEdition }: { hasLatestEditi
         <span className="home-hero-celestial-world" />
         <i />
       </div>
+
       <div className="home-hero-content">
         <div className="home-hero-copy">
           <p className="home-hero-kicker"><span /> A publication for the curious</p>
@@ -112,6 +212,7 @@ export default function HomeCinematicHero({ hasLatestEdition }: { hasLatestEditi
           onClick={toggleMotion}
           aria-pressed={isPlaying}
           aria-label={isPlaying ? "Pause the background video" : "Play the background video"}
+          disabled={!hasVideo}
         >
           <span className={isPlaying ? "home-motion-icon is-playing" : "home-motion-icon"} aria-hidden="true">
             {isPlaying ? "Ⅱ" : "▶"}
