@@ -66,6 +66,13 @@ export default function HomeCinematicHero({ hasLatestEdition }: { hasLatestEditi
         <span>OPEN TO CURIOSITY · COMMITTED TO EVIDENCE</span>
       </div>
 
+      <div className="home-hero-celestial" aria-hidden="true">
+        <span className="home-hero-celestial-orbit home-hero-celestial-orbit-a" />
+        <span className="home-hero-celestial-orbit home-hero-celestial-orbit-b" />
+        <span className="home-hero-celestial-orbit home-hero-celestial-orbit-c" />
+        <span className="home-hero-celestial-world" />
+        <i />
+      </div>
       <div className="home-hero-content">
         <div className="home-hero-copy">
           <p className="home-hero-kicker"><span /> A publication for the curious</p>
