@@ -49,7 +49,7 @@ export default async function SubscribePage({ searchParams }: { searchParams: Pr
           <div className="oo-subscribe-story-foot">
             <span>OPEN TO CURIOSITY.</span>
             <span>COMMITTED TO EVIDENCE.</span>
-            <a href="https://svs.gsfc.nasa.gov/13846" target="_blank" rel="noopener noreferrer">Background imagery · NASA Goddard ↗</a>
+            <span>ORIGINAL ORBITAL ILLUSTRATION</span>
           </div>
         </section>
 

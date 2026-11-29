@@ -1660,8 +1660,9 @@ button:disabled { opacity:.35; cursor:not-allowed; }
 /* ORBIT & ORIGIN — cinematic editorial homepage */
 .home-page{overflow:hidden;background:#071321}
 .home-cinematic-hero{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(690px,calc(100svh - 78px),940px);overflow:hidden;background:#030914;color:var(--oo-paper)}
-.home-hero-media{position:absolute;z-index:-2;inset:0;background:#030914 url("https://svs.gsfc.nasa.gov/vis/a010000/a013800/a013846/13846_NEBULA_WIDE_THUMB.jpg") center 46%/cover no-repeat}
-.home-hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 46%;opacity:.82;filter:saturate(.92) contrast(1.04);transition:opacity .8s ease}
+.home-hero-media{position:absolute;z-index:-2;inset:0;background:#030914 url("https://i.ytimg.com/vi/fyjmIkUrYJY/mqdefault.jpg") center/cover no-repeat}
+.home-hero-youtube-wrap{position:absolute;top:50%;left:50%;width:max(100vw,177.78svh);height:max(100svh,56.25vw);overflow:hidden;transform:translate(-50%,-50%);pointer-events:none}
+.home-hero-youtube-frame{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:.82;filter:saturate(.92) contrast(1.04);transition:opacity .8s ease}
 .home-hero-vignette{position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,9,20,.96) 0%,rgba(3,9,20,.82) 30%,rgba(3,9,20,.34) 68%,rgba(3,9,20,.17) 100%),linear-gradient(0deg,rgba(3,9,20,.94) 0%,transparent 27%,rgba(3,9,20,.2) 70%,rgba(3,9,20,.54) 100%)}
 .home-hero-grain{position:absolute;inset:0;opacity:.08;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.48'/%3E%3C/svg%3E")}
 .home-hero-topline{position:relative;z-index:1;display:flex;justify-content:space-between;gap:18px;padding:23px clamp(22px,6.5vw,96px);border-bottom:1px solid rgba(245,241,232,.18);color:#D2D9DF;font-size:9px;letter-spacing:.2em}
@@ -2061,7 +2062,7 @@ button:disabled { opacity:.35; cursor:not-allowed; }
 @keyframes oo-hero-film-enter { from { opacity:.35; transform:scale(1.045); } to { opacity:.82; transform:scale(1); } }
 @keyframes oo-source-drift { from { transform:translateX(0); } to { transform:translateX(-50%); } }
 @keyframes oo-scroll-arrive { from { opacity:.62; transform:translateY(26px); } to { opacity:1; transform:translateY(0); } }
-.home-hero-video { animation:oo-hero-film-enter 1.8s cubic-bezier(.2,.65,.25,1) both; }
+.home-hero-youtube-frame { animation:oo-hero-film-enter 1.8s cubic-bezier(.2,.65,.25,1) both; }
 .home-hero-kicker { animation:oo-hero-enter .8s .12s both; }
 .home-hero-copy h1 { animation:oo-hero-enter 1s .24s both; }
 .home-hero-deck { animation:oo-hero-enter .9s .4s both; }
@@ -2138,7 +2139,7 @@ button:disabled { opacity:.35; cursor:not-allowed; }
 .oo-subscribe-story {
   position:relative; isolation:isolate; display:flex; min-height:740px; flex-direction:column; justify-content:space-between;
   overflow:hidden; padding:clamp(24px,3.2vw,46px); border:1px solid rgba(234,229,218,.19);
-  background:linear-gradient(180deg,rgba(4,13,25,.48),rgba(4,13,25,.14) 40%,rgba(4,13,25,.92)),linear-gradient(90deg,rgba(4,13,25,.34),transparent),url("https://svs.gsfc.nasa.gov/vis/a010000/a013800/a013846/13846_NEBULA_WIDE_THUMB.jpg") center/cover;
+  background:radial-gradient(ellipse at 72% 30%,rgba(65,102,128,.38),transparent 48%),linear-gradient(145deg,#102940 0%,#071321 74%);
   box-shadow:0 28px 90px rgba(0,0,0,.3);
 }
 .oo-subscribe-story::before {
@@ -2270,7 +2271,7 @@ button:disabled { opacity:.35; cursor:not-allowed; }
   }
 }
 @media(prefers-reduced-motion:reduce) {
-  .home-hero-video,.home-hero-kicker,.home-hero-copy h1,.home-hero-deck,.home-hero-actions,.home-hero-side-note,.home-hero-bottom { animation:none!important; }
+  .home-hero-youtube-frame,.home-hero-kicker,.home-hero-copy h1,.home-hero-deck,.home-hero-actions,.home-hero-side-note,.home-hero-bottom { animation:none!important; }
   .home-source-marquee-window { overflow-x:auto; }
   .home-source-marquee-track { animation:none; }
   .home-editorial-intro::after { display:none; }

@@ -3,76 +3,60 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
-const videoUrl = "https://svs.gsfc.nasa.gov/vis/a010000/a013800/a013846/13846_NEBULA_WIDE_MP4.webm";
-const posterUrl = "https://svs.gsfc.nasa.gov/vis/a010000/a013800/a013846/13846_NEBULA_WIDE_THUMB.jpg";
+const videoId = "fyjmIkUrYJY";
+const videoStartSeconds = 48;
+const youtubeOrigin = "https://www.youtube-nocookie.com";
 
 export default function HomeCinematicHero({ hasLatestEdition }: { hasLatestEdition: boolean }) {
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(true);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [hasVideo, setHasVideo] = useState(true);
 
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const syncMotionPreference = () => {
-      if (preference.matches) {
-        video.pause();
-        setIsPlaying(false);
-        return;
-      }
-
-      video.play()
-        .then(() => setIsPlaying(true))
-        .catch(() => setIsPlaying(false));
+      setPrefersReducedMotion(preference.matches);
+      setIsPlaying(!preference.matches);
     };
 
     syncMotionPreference();
     preference.addEventListener("change", syncMotionPreference);
 
-    return () => {
-      preference.removeEventListener("change", syncMotionPreference);
-      video.pause();
-    };
+    return () => preference.removeEventListener("change", syncMotionPreference);
   }, []);
 
-  const toggleMotion = async () => {
-    const video = videoRef.current;
-    if (!video || !hasVideo) return;
+  const embedUrl =
+    `${youtubeOrigin}/embed/${videoId}?autoplay=${prefersReducedMotion ? "0" : "1"}&mute=1&controls=0&loop=1&playlist=${videoId}&start=${videoStartSeconds}&playsinline=1&rel=0&disablekb=1&iv_load_policy=3&enablejsapi=1`;
 
-    if (video.paused) {
-      try {
-        await video.play();
-        setIsPlaying(true);
-      } catch {
-        setIsPlaying(false);
-      }
-    } else {
-      video.pause();
-      setIsPlaying(false);
-    }
+  const toggleMotion = () => {
+    const iframe = iframeRef.current;
+    if (!iframe?.contentWindow) return;
+
+    const command = isPlaying ? "pauseVideo" : "playVideo";
+    iframe.contentWindow.postMessage(
+      JSON.stringify({ event: "command", func: command, args: [] }),
+      youtubeOrigin,
+    );
+    setIsPlaying((playing) => !playing);
   };
 
   return (
     <section className="home-cinematic-hero" aria-labelledby="home-hero-title">
       <div className="home-hero-media" aria-hidden="true">
-        {hasVideo && (
-          <video
-            ref={videoRef}
-            className="home-hero-video"
-            muted
-            loop
-            playsInline
-            preload="none"
-            poster={posterUrl}
-            onCanPlay={() => setHasVideo(true)}
-            onError={() => setHasVideo(false)}
+        <div className="home-hero-youtube-wrap">
+          <iframe
+            ref={iframeRef}
+            className="home-hero-youtube-frame"
+            src={embedUrl}
+            title="Muted ambient background film from YouTube"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            referrerPolicy="strict-origin-when-cross-origin"
+            loading="eager"
             tabIndex={-1}
-          >
-            <source src={videoUrl} type="video/webm" />
-          </video>
-        )}
+            aria-hidden="true"
+            onLoad={() => setIsPlaying(!prefersReducedMotion)}
+          />
+        </div>
         <div className="home-hero-vignette" />
         <div className="home-hero-grain" />
       </div>
@@ -110,17 +94,17 @@ export default function HomeCinematicHero({ hasLatestEdition }: { hasLatestEditi
           <span>EXPLORING THE UNIVERSE<br />UNDERSTANDING OUR PLACE</span>
         </div>
         <div className="home-hero-media-credit">
-          <a href="https://svs.gsfc.nasa.gov/13846" target="_blank" rel="noopener noreferrer">
-            Background film: Hubble Science — Starbirth Nebulae · NASA Goddard ↗
+          <a href="https://www.youtube.com/watch?v=fyjmIkUrYJY&amp;t=48s" target="_blank" rel="noopener noreferrer">
+            Background film: YouTube · starts at 0:48 ↗
           </a>
-          <span>Muted visual · no soundtrack</span>
+          <span>Privacy-enhanced embed · muted ambient visual</span>
         </div>
         <button
           className="home-hero-motion-toggle"
           type="button"
           onClick={toggleMotion}
           aria-pressed={isPlaying}
-          aria-label={isPlaying ? "Pause the background space video" : "Play the background space video"}
+          aria-label={isPlaying ? "Pause the background video" : "Play the background video"}
         >
           <span className={isPlaying ? "home-motion-icon is-playing" : "home-motion-icon"} aria-hidden="true">
             {isPlaying ? "Ⅱ" : "▶"}
