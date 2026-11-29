@@ -119,6 +119,25 @@ export default async function AboutPage() {
         </div>
       </section>
 
+      <section className="oo-about-network" aria-labelledby="network-title">
+        <div className="oo-about-network-heading">
+          <span className="kicker">THE ORBIT &amp; ORIGIN CONSTELLATION</span>
+          <h2 id="network-title">One publication.<br /><em>A universe of possibility.</em></h2>
+          <p>Our work is connected by a shared ambition: make the frontiers of knowledge easier to enter, richer to explore and more meaningful to understand.</p>
+        </div>
+        <div className="oo-about-network-map">
+          <div className="oo-network-lines" aria-hidden="true"><i /><i /><i /><i /><i /><i /></div>
+          <div className="oo-network-core"><span>INDEPENDENT SCIENCE PUBLISHING</span><strong>ORBIT <em>&amp;</em> ORIGIN</strong><small>OPEN TO CURIOSITY · COMMITTED TO EVIDENCE</small></div>
+          <article className="oo-network-node oo-network-node-a"><span>01 · EXPLORE</span><h3>The Cosmos</h3><p>Astronomy, astrophysics, cosmology and planetary science.</p><Link href="/departments/tapestry-of-worlds">Tapestry of Worlds ↗</Link></article>
+          <article className="oo-network-node oo-network-node-b"><span>02 · INVENT</span><h3>Frontier Technology</h3><p>The instruments, computation and engineering that extend human reach.</p><Link href="/departments/frontier-tech">Frontier Tech ↗</Link></article>
+          <article className="oo-network-node oo-network-node-c"><span>03 · UNDERSTAND</span><h3>The Record</h3><p>Discoveries, research milestones and the evidence behind them.</p><Link href="/departments/universal-record">The Universal Record ↗</Link></article>
+          <article className="oo-network-node oo-network-node-d"><span>04 · INVESTIGATE</span><h3>Tools &amp; Observations</h3><p>Interactive sky exploration, scientific data and research pathways.</p><Link href="/observatory">Science Observatory ↗</Link></article>
+          <article className="oo-network-node oo-network-node-e"><span>05 · SHARE</span><h3>Ideas in Motion</h3><p>Readable editions, thoughtful essays and a growing archive of questions.</p><Link href="/issues">The Reading Room ↗</Link></article>
+          <article className="oo-network-node oo-network-node-f"><span>06 · BUILD TOWARDS</span><h3>A Wider Horizon</h3><p>More accessible science, deeper context and a community that keeps asking.</p><Link href="/contact">Share an idea ↗</Link></article>
+        </div>
+        <div className="oo-about-network-foot"><span>OUR NORTH STAR</span><p>Curiosity without arrogance. Ambition without exaggeration. Science communicated with care.</p><span>01 — 06 / CONNECTED BY CURIOSITY</span></div>
+      </section>
+
       <section className="oo-about-method" aria-labelledby="method-title">
         <div className="oo-about-method-heading">
           <span className="kicker">HOW WE APPROACH SCIENCE</span>
