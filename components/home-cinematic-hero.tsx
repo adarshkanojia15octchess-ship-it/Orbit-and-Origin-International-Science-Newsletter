@@ -1,78 +1,152 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Script from "next/script";
 
-const videoUrl = "https://svs.gsfc.nasa.gov/vis/a010000/a013800/a013846/13846_NEBULA_WIDE_MP4.webm";
-const posterUrl = "https://svs.gsfc.nasa.gov/vis/a010000/a013800/a013846/13846_NEBULA_WIDE_THUMB.jpg";
+const videoId = "fyjmIkUrYJY";
+const videoStartSeconds = 48;
+const youtubeOrigin = "https://www.youtube-nocookie.com";
+
+type YouTubePlayer = {
+  playVideo(): void;
+  pauseVideo(): void;
+  mute(): void;
+  destroy(): void;
+};
+
+type YouTubeWindow = Window & {
+  onYouTubeIframeAPIReady?: () => void;
+  YT?: {
+    Player: new (
+      iframe: HTMLIFrameElement,
+      options: {
+        events: {
+          onReady: (event: { target: YouTubePlayer }) => void;
+          onStateChange: (event: { data: number }) => void;
+          onError: () => void;
+        };
+      },
+    ) => YouTubePlayer;
+  };
+};
 
 export default function HomeCinematicHero({ hasLatestEdition }: { hasLatestEdition: boolean }) {
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const playerContainerRef = useRef<HTMLDivElement>(null);
+  const readyPlayerRef = useRef<YouTubePlayer | null>(null);
+  const desiredPlaybackRef = useRef(false);
+  const videoUnavailableRef = useRef(false);
+  const pendingPlaybackRef = useRef<boolean | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [hasVideo, setHasVideo] = useState(true);
 
+  const markVideoUnavailable = useCallback(() => {
+    videoUnavailableRef.current = true;
+    readyPlayerRef.current = null;
+    pendingPlaybackRef.current = null;
+    setIsPlaying(false);
+    setHasVideo(false);
+  }, []);
+
+  const setDesiredPlayback = useCallback((shouldPlay: boolean) => {
+    if (videoUnavailableRef.current) return;
+
+    desiredPlaybackRef.current = shouldPlay;
+    pendingPlaybackRef.current = shouldPlay;
+    setIsPlaying(shouldPlay);
+
+    const player = readyPlayerRef.current;
+    if (shouldPlay) player?.playVideo();
+    else player?.pauseVideo();
+  }, []);
+
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const syncMotionPreference = () => {
-      if (preference.matches) {
-        video.pause();
-        setIsPlaying(false);
-        return;
-      }
-
-      video.play()
-        .then(() => setIsPlaying(true))
-        .catch(() => setIsPlaying(false));
-    };
+    const syncMotionPreference = () => setDesiredPlayback(!preference.matches);
 
     syncMotionPreference();
     preference.addEventListener("change", syncMotionPreference);
 
-    return () => {
-      preference.removeEventListener("change", syncMotionPreference);
-      video.pause();
+    return () => preference.removeEventListener("change", syncMotionPreference);
+  }, [setDesiredPlayback]);
+
+  useEffect(() => {
+    const youtube = window as YouTubeWindow;
+    const container = playerContainerRef.current;
+    if (!container) return;
+
+    let player: YouTubePlayer | undefined;
+    let disposed = false;
+    const initializePlayer = () => {
+      const Player = youtube.YT?.Player;
+      if (!Player || player || disposed || videoUnavailableRef.current) return;
+
+      // The API removes the iframe on destroy, so keep it outside React's DOM ownership.
+      const iframe = document.createElement("iframe");
+      iframe.className = "home-hero-youtube-frame";
+      iframe.src = `${youtubeOrigin}/embed/${videoId}?autoplay=0&mute=1&controls=0&loop=1&playlist=${videoId}&start=${videoStartSeconds}&playsinline=1&rel=0&disablekb=1&iv_load_policy=3&enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}`;
+      iframe.title = "Muted ambient background film from YouTube";
+      iframe.allow = "autoplay; encrypted-media; picture-in-picture";
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      iframe.tabIndex = -1;
+      container.append(iframe);
+
+      player = new Player(iframe, {
+        events: {
+          onReady: ({ target }) => {
+            if (disposed || videoUnavailableRef.current) return;
+
+            target.mute();
+            readyPlayerRef.current = target;
+            if (desiredPlaybackRef.current) target.playVideo();
+            else target.pauseVideo();
+          },
+          onStateChange: ({ data }) => {
+            if (disposed || videoUnavailableRef.current || !readyPlayerRef.current) return;
+            if (data !== 0 && data !== 1 && data !== 2) return;
+
+            const playing = data === 1;
+            const pending = pendingPlaybackRef.current;
+            // Buffering and acknowledgments of an earlier command must not replace the latest choice.
+            if (pending !== null && pending !== playing) return;
+
+            pendingPlaybackRef.current = null;
+            desiredPlaybackRef.current = playing;
+            setIsPlaying(playing);
+          },
+          onError: () => {
+            if (!disposed) markVideoUnavailable();
+          },
+        },
+      });
     };
-  }, []);
 
-  const toggleMotion = async () => {
-    const video = videoRef.current;
-    if (!video || !hasVideo) return;
+    const previous = youtube.onYouTubeIframeAPIReady;
+    const onApiReady = () => {
+      previous?.();
+      initializePlayer();
+    };
 
-    if (video.paused) {
-      try {
-        await video.play();
-        setIsPlaying(true);
-      } catch {
-        setIsPlaying(false);
+    if (youtube.YT?.Player) initializePlayer();
+    else youtube.onYouTubeIframeAPIReady = onApiReady;
+
+    return () => {
+      disposed = true;
+      if (youtube.onYouTubeIframeAPIReady === onApiReady) {
+        youtube.onYouTubeIframeAPIReady = previous;
       }
-    } else {
-      video.pause();
-      setIsPlaying(false);
-    }
-  };
+      readyPlayerRef.current = null;
+      player?.destroy();
+    };
+  }, [markVideoUnavailable]);
+
+  const toggleMotion = () => setDesiredPlayback(!desiredPlaybackRef.current);
 
   return (
     <section className="home-cinematic-hero" aria-labelledby="home-hero-title">
+      <Script src="https://www.youtube.com/iframe_api" onError={markVideoUnavailable} />
       <div className="home-hero-media" aria-hidden="true">
-        {hasVideo && (
-          <video
-            ref={videoRef}
-            className="home-hero-video"
-            muted
-            loop
-            playsInline
-            preload="none"
-            poster={posterUrl}
-            onCanPlay={() => setHasVideo(true)}
-            onError={() => setHasVideo(false)}
-            tabIndex={-1}
-          >
-            <source src={videoUrl} type="video/webm" />
-          </video>
-        )}
+        <div className="home-hero-youtube-wrap" ref={playerContainerRef} hidden={!hasVideo} />
         <div className="home-hero-vignette" />
         <div className="home-hero-grain" />
       </div>
@@ -80,6 +154,14 @@ export default function HomeCinematicHero({ hasLatestEdition }: { hasLatestEditi
       <div className="home-hero-topline">
         <span>INDEPENDENT SCIENCE &amp; ASTRONOMY</span>
         <span>OPEN TO CURIOSITY · COMMITTED TO EVIDENCE</span>
+      </div>
+
+      <div className="home-hero-celestial" aria-hidden="true">
+        <span className="home-hero-celestial-orbit home-hero-celestial-orbit-a" />
+        <span className="home-hero-celestial-orbit home-hero-celestial-orbit-b" />
+        <span className="home-hero-celestial-orbit home-hero-celestial-orbit-c" />
+        <span className="home-hero-celestial-world" />
+        <i />
       </div>
 
       <div className="home-hero-content">
@@ -110,17 +192,18 @@ export default function HomeCinematicHero({ hasLatestEdition }: { hasLatestEditi
           <span>EXPLORING THE UNIVERSE<br />UNDERSTANDING OUR PLACE</span>
         </div>
         <div className="home-hero-media-credit">
-          <a href="https://svs.gsfc.nasa.gov/13846" target="_blank" rel="noopener noreferrer">
-            Background film: Hubble Science — Starbirth Nebulae · NASA Goddard ↗
+          <a href="https://www.youtube.com/watch?v=fyjmIkUrYJY&amp;t=48s" target="_blank" rel="noopener noreferrer">
+            Background film: YouTube · starts at 0:48 ↗
           </a>
-          <span>Muted visual · no soundtrack</span>
+          <span>Privacy-enhanced embed · muted ambient visual</span>
         </div>
         <button
           className="home-hero-motion-toggle"
           type="button"
           onClick={toggleMotion}
           aria-pressed={isPlaying}
-          aria-label={isPlaying ? "Pause the background space video" : "Play the background space video"}
+          aria-label={isPlaying ? "Pause the background video" : "Play the background video"}
+          disabled={!hasVideo}
         >
           <span className={isPlaying ? "home-motion-icon is-playing" : "home-motion-icon"} aria-hidden="true">
             {isPlaying ? "Ⅱ" : "▶"}
