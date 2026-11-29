@@ -79,7 +79,7 @@ export default function PrivacyPage() {
         <h2>Ask us directly.<br/><em>We will take it seriously.</em></h2>
         <p>For privacy requests, access or correction enquiries, contact the publication team.</p>
         <a href="mailto:adarshkanojia15octchess@gmail.com">adarshkanojia15octchess@gmail.com ↗</a>
-        <small>This page describes the application's current code paths. Provider-side log retention, formal deletion schedules and production settings must be checked against the active Vercel, Supabase and Resend accounts; no unverified retention promise is made here.</small>
+        <small>This page describes the application&apos;s current code paths. Provider-side log retention, formal deletion schedules and production settings must be checked against the active Vercel, Supabase and Resend accounts; no unverified retention promise is made here.</small>
       </section>
       <div className="oo-small-back"><Link href="/contact">Contact the editorial team ↗</Link></div>
     </main>
