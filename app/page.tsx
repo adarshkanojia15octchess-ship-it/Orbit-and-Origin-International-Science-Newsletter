@@ -145,7 +145,7 @@ export default async function Home() {
                 <span>{department.eyebrow}</span><h3>{department.title}</h3><p>{department.description}</p>
                 <b>{department.action} <i>↗</i></b>
               </div>
-              {department.image && <small className="oo-home-image-credit">NASA Image and Video Library · <a href={department.image.pageUrl} onClick={(event) => event.stopPropagation()} target="_blank" rel="noreferrer">Source image ↗</a></small>}
+              {department.image && <small className="oo-home-image-credit">NASA Image and Video Library · {department.image.title}</small>}
             </Link>
           ))}
         </div>
