@@ -8,7 +8,7 @@ import DepartmentKnowledgeDesk from "./knowledge-desk";
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-const bookCover = "https://simg.pothi.com/92_36zLLRNT1PvM7za0JcOK8WF7IF4zO-zNeK50jywI/rs%3Afit/w%3A371/h%3A477/el%3A1/g%3Asm/cb%3Arev-2/bG9jYWw6Ly8vaW1h/Z2VzL3Byb2R1Y3Rz/LzIwMjUvMDYvU0tV/MzA1OTEvSW1hZ2Vf/MC5qcGc.jpg";
+const bookCover = "https://simg.pothi.com/92_36zLLRNT1PvM7za0JcOK8WF7IF4zO-zNeK50jywI/rs%3Afit/w%3A1488/h%3A2048/el%3A1/g%3Asm/cb%3Arev-2/bG9jYWw6Ly8vaW1hZ2VzL3Byb2R1Y3RzLzIwMjUvMDYvU0tVMzA1OTEvSW1hZ2VfMC5qcGc.jpg";
 const bookUrl = "https://store.pothi.com/book/adarsh-kanojia-tapestry-worlds-beyond-solar-system-and-universe/";
 
 const departments: Record<ArticleDepartment, {
