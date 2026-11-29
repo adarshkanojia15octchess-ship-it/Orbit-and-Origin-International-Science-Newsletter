@@ -58,7 +58,6 @@ export default function SourceOrbitStrip() {
         <button
           className="home-source-motion-toggle"
           type="button"
-          aria-label="Toggle source credits movement"
           aria-pressed={isPaused}
           onClick={() => setIsPaused((paused) => !paused)}
         >
