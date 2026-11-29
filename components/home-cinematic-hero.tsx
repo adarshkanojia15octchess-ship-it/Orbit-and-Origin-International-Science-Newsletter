@@ -64,8 +64,13 @@ export default function HomeCinematicHero({ hasLatestEdition }: { hasLatestEditi
   const playerRef = useRef<YouTubePlayer | null>(null);
   const desiredPlayingRef = useRef(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(true);
+  const [pageOrigin, setPageOrigin] = useState("");
   const [isPlaying, setIsPlaying] = useState(false);
   const [hasVideo, setHasVideo] = useState(true);
+
+  useEffect(() => {
+    setPageOrigin(window.location.origin);
+  }, []);
 
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -88,6 +93,8 @@ export default function HomeCinematicHero({ hasLatestEdition }: { hasLatestEditi
   }, []);
 
   useEffect(() => {
+    if (!pageOrigin) return;
+
     let cancelled = false;
     let createdPlayer: YouTubePlayer | null = null;
 
@@ -117,14 +124,10 @@ export default function HomeCinematicHero({ hasLatestEdition }: { hasLatestEditi
       if (playerRef.current === createdPlayer) playerRef.current = null;
       createdPlayer?.destroy();
     };
-  }, []);
-
-  const siteOrigin =
-    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") ||
-    "https://orbit-and-origin-international-scie.vercel.app";
+  }, [pageOrigin]);
 
   const embedUrl =
-    `${youtubeOrigin}/embed/${videoId}?autoplay=0&mute=1&controls=0&loop=1&playlist=${videoId}&start=${videoStartSeconds}&playsinline=1&rel=0&disablekb=1&iv_load_policy=3&enablejsapi=1&origin=${encodeURIComponent(siteOrigin)}`;
+    `${youtubeOrigin}/embed/${videoId}?autoplay=0&mute=1&controls=0&loop=1&playlist=${videoId}&start=${videoStartSeconds}&playsinline=1&rel=0&disablekb=1&iv_load_policy=3&enablejsapi=1&origin=${encodeURIComponent(pageOrigin)}`;
 
   const toggleMotion = () => {
     const shouldPlay = !desiredPlayingRef.current;
@@ -141,7 +144,7 @@ export default function HomeCinematicHero({ hasLatestEdition }: { hasLatestEditi
   return (
     <section className="home-cinematic-hero" aria-labelledby="home-hero-title">
       <div className="home-hero-media" aria-hidden="true">
-        {hasVideo && (
+        {hasVideo && pageOrigin && (
           <div className="home-hero-youtube-wrap">
             <iframe
               ref={iframeRef}
