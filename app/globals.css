@@ -2276,3 +2276,30 @@ button:disabled { opacity:.35; cursor:not-allowed; }
   .home-editorial-intro::after { display:none; }
   .home-source-wordmark,.oo-subscribe-submit { transition:none!important; }
 }
+
+
+/* Slow orbital motion on the subscription story; fully disabled for reduced-motion users. */
+@keyframes oo-subscribe-orbit-a {
+  from { transform: rotate(-23deg) scaleY(.34); }
+  to { transform: rotate(337deg) scaleY(.34); }
+}
+@keyframes oo-subscribe-orbit-b {
+  from { transform: rotate(37deg) scaleY(.45); }
+  to { transform: rotate(-323deg) scaleY(.45); }
+}
+@keyframes oo-subscribe-orbit-c {
+  from { transform: rotate(82deg) scaleY(.29); }
+  to { transform: rotate(442deg) scaleY(.29); }
+}
+.oo-subscribe-orbit-one { animation: oo-subscribe-orbit-a 74s linear infinite; }
+.oo-subscribe-orbit-two { animation: oo-subscribe-orbit-b 96s linear infinite; }
+.oo-subscribe-orbit-three { animation: oo-subscribe-orbit-c 118s linear infinite; }
+
+@media(prefers-reduced-motion:reduce) {
+  .home-latest-feature,.home-department-card,.home-destination-card,.home-promise-copy {
+    animation:none!important;
+  }
+  .oo-subscribe-orbit-one,.oo-subscribe-orbit-two,.oo-subscribe-orbit-three {
+    animation:none!important;
+  }
+}
