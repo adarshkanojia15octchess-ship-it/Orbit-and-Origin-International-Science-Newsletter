@@ -28,12 +28,13 @@ test("public issue libraries keep regular and special editions separate", async 
   assert.match(homepage, /\.eq\("edition_type",\s*"standard"\)/);
 });
 
-test("Special Issues uses credited NASA imagery and a reduced-motion fallback", async () => {
+test("Special Issues uses credited ESA/Webb imagery and a reduced-motion fallback", async () => {
   const [page, styles] = await Promise.all([
     read("app/special-issues/page.tsx"),
     read("app/globals.css"),
   ]);
-  assert.match(page, /assets\.science\.nasa\.gov/);
-  assert.match(page, /science\.nasa\.gov\/photojournal\/unwrapping-the-pillars/);
-  assert.match(styles, /@media\(prefers-reduced-motion:reduce\)[\s\S]*?\.oo-special-hero-art>img/);
+  assert.match(page, /cdn\.esawebb\.org/);
+  assert.match(page, /esawebb\.org\/images\/weic2205a/);
+  assert.match(page, /NASA, ESA, CSA, STScI/);
+  assert.match(styles, /@media\(prefers-reduced-motion:reduce\)[\s\S]*?\.oo-special-v2-image>img/);
 });
