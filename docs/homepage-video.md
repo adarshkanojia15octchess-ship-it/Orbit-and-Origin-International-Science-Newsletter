@@ -21,22 +21,22 @@ The selected homepage cut is the middle portion of the supplied sequence:
 - Playback: muted, autoplay, inline and looping; controls disabled
 - Rendering: `object-fit: cover` for full-bleed responsive cropping
 
-The browser pauses the decorative background when the document is hidden and respects reduced-motion preferences. If playback is blocked or motion is disabled, the NASA still poster remains visible. Hero copy and navigation remain independent of the video.
+The browser pauses the decorative background when the document is hidden and respects reduced-motion preferences. If playback is blocked or motion is disabled, a locally hosted WebP still extracted from the supplied Hubble sequence remains visible at `public/images/hubble-homepage-poster.webp`. The video poster attribute and every `.home-hero-media` CSS background rule point to the same local file; no third-party image host is requested. Hero copy and navigation remain independent of the video.
 
 ## Attribution
 
-The full film and fallback-still attributions belong in the global site footer, never on top of the hero:
+The film attribution belongs in the global site footer, never on top of the hero. The fallback is a locally served frame extracted from the supplied sequence:
 
 https://science.nasa.gov/asset/hubble/the-hubble-space-telescope-three-decades-of-discovery/
 
 Credit: NASA, ESA, D. Player, J. DePasquale and M. Carruthers (STScI). The soundtrack from the source film is not used.
 
-Fallback montage still: [ESA/Hubble — Thirty years of Hubble Space Telescope (without title)](https://www.esa.int/ESA_Multimedia/Images/2020/04/Thirty_years_of_Hubble_Space_Telescope_without_title). Individual image credits are listed in the ESA source record.
+Fallback still: `public/images/hubble-homepage-poster.webp` (WebP, 480 × 270, extracted locally from the supplied source sequence).
 
 ## Release verification
 
 Before this change is promoted:
-1. Verify `public/videos/hubble-homepage.mp4` exists in the deployed source.
+1. Verify `public/videos/hubble-homepage.mp4` and `public/images/hubble-homepage-poster.webp` exist in the deployed source.
 2. Verify the MP4 contains a video stream only.
 3. Open the homepage on desktop and mobile and confirm the visible hero contains no third-party player interface, logo, end card, controls, captions or sound.
 4. Confirm the middle 53-second selection loops as the decorative background.
