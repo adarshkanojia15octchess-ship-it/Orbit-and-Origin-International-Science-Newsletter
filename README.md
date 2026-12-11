@@ -210,3 +210,8 @@ Special Issues are an occasional editorial format, separate from the regular iss
 Apply the additive migration `supabase/migrations/008_special_issue_edition_type.sql`. In the Founder Workspace, choose **Special Issue** in the Edition type field when uploading or editing an edition. Drafts stay private; published Special Issues appear at `/special-issues`, while the regular archive and homepage latest-edition feature continue to show regular issues only.
 
 The Special Issues landing page uses credited NASA/ESA/STScI imagery with a slow CSS zoom. Motion is disabled for readers who request reduced motion. No generated cover artwork is used.
+
+
+## Editorial archive redesign
+
+The regular Issues archive and the occasional Special Issues collection use separate editorial layouts. The regular archive features the newest matching standard edition, a focused filter panel and a distinct empty state; Special Issues uses an immersive ESA/Webb Cosmic Cliffs hero, a standalone editorial manifesto and a dedicated published-edition collection. Both layouts respond to mobile breakpoints and respect reduced-motion preferences.

@@ -8,11 +8,12 @@ export const revalidate = 0;
 
 export const metadata = {
   title: "Special Issues",
-  description: "Occasional, deeply visual ORBIT & ORIGIN editions for subjects that deserve a longer horizon.",
+  description: "Occasional, visually expansive science editions from ORBIT & ORIGIN.",
 };
 
-const nebulaImage = "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia09/pia09109/PIA09109.jpg?crop=faces%2Cfocalpoint&fit=clip&h=2571&w=2394";
-const nebulaCredit = "NASA/JPL-Caltech/STScI/Institut d’Astrophysique Spatiale";
+const cosmicCliffsImage = "https://cdn.esawebb.org/archives/images/wallpaper4/weic2205a.jpg";
+const cosmicCliffsSource = "https://esawebb.org/images/weic2205a/";
+const cosmicCliffsCredit = "NASA, ESA, CSA, STScI";
 
 function dateLabel(value: string) {
   return new Date(value + "T00:00:00Z").toLocaleDateString("en-GB", {
@@ -40,114 +41,139 @@ export default async function SpecialIssuesPage() {
   const projectUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
 
   return (
-    <main className="oo-special-page">
-      <section className="oo-special-hero" aria-labelledby="special-title">
-        <div className="oo-special-hero-art" aria-hidden="true">
-          {/* Real NASA/ESA/STScI nebula imagery; the animated slow zoom is CSS-only. */}
+    <main className="oo-special-v2">
+      <section className="oo-special-v2-hero" aria-labelledby="oo-special-v2-title">
+        <div className="oo-special-v2-image" aria-hidden="true">
+          {/* Official ESA/Webb Cosmic Cliffs image; slow cinematic camera drift is CSS-only. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={nebulaImage} alt="" fetchPriority="high" />
-          <span className="oo-special-hero-stars" />
-          <span className="oo-special-hero-vignette" />
-          <span className="oo-special-hero-orbit oo-special-hero-orbit-a" />
-          <span className="oo-special-hero-orbit oo-special-hero-orbit-b" />
+          <img src={cosmicCliffsImage} alt="" fetchPriority="high" />
+          <span className="oo-special-v2-image-shade" />
+          <span className="oo-special-v2-image-grain" />
+          <span className="oo-special-v2-orbit oo-special-v2-orbit-one" />
+          <span className="oo-special-v2-orbit oo-special-v2-orbit-two" />
+          <span className="oo-special-v2-star oo-special-v2-star-one" />
+          <span className="oo-special-v2-star oo-special-v2-star-two" />
+          <span className="oo-special-v2-star oo-special-v2-star-three" />
         </div>
-        <div className="oo-special-hero-topline">
-          <span>ORBIT &amp; ORIGIN · OCCASIONAL EDITIONS</span>
-          <span>AN EXPANDED VIEW OF DISCOVERY</span>
+
+        <div className="oo-special-v2-topline">
+          <span>ORBIT <i>&amp;</i> ORIGIN <b>/</b> SPECIAL ISSUES</span>
+          <span>OCCASIONAL EDITIONS <b>·</b> INDEPENDENT SERIES</span>
         </div>
-        <div className="oo-special-hero-content">
-          <div className="oo-special-hero-copy">
-            <span className="oo-special-kicker"><i /> A DIFFERENT KIND OF EDITION</span>
-            <p className="oo-special-index">THE SPECIAL ISSUES COLLECTION <span>·</span> 01 / INDEPENDENT SERIES</p>
-            <h1 id="special-title">Some subjects<br />deserve <em>their own universe.</em></h1>
-            <p className="oo-special-deck">
-              Occasional, deeply visual editions for ideas that deserve more room:
-              a wider canvas, a longer journey, and the time to explore the evidence
-              from more than one angle.
+
+        <div className="oo-special-v2-hero-main">
+          <div className="oo-special-v2-hero-copy">
+            <span className="oo-special-v2-eyebrow"><i /> A DIFFERENT SCALE OF STORYTELLING</span>
+            <p className="oo-special-v2-edition-mark">THE OCCASIONAL COLLECTION <span>—</span> 01 / ∞</p>
+            <h1 id="oo-special-v2-title">Beyond<br /><em>the ordinary.</em></h1>
+            <p className="oo-special-v2-deck">
+              Standalone science editions for subjects that deserve a wider canvas.
+              More room for the evidence, the imagery and the questions that keep unfolding.
             </p>
-            <div className="oo-special-actions">
-              <a className="oo-special-primary" href="#special-collection">Explore the collection <span aria-hidden="true">↓</span></a>
-              <Link className="oo-special-secondary" href="/issues">Visit the regular issue archive <span aria-hidden="true">↗</span></Link>
+            <div className="oo-special-v2-hero-actions">
+              <a className="oo-special-v2-primary" href="#oo-special-v2-collection">Enter the collection <span aria-hidden="true">↓</span></a>
+              <Link className="oo-special-v2-text-link" href="/issues">Explore regular issues <span aria-hidden="true">↗</span></Link>
             </div>
           </div>
-          <aside className="oo-special-hero-aside" aria-label="Special Issues publication approach">
-            <span className="oo-special-aside-rule" />
-            <span>NOT ON A FIXED SCHEDULE.</span>
-            <span>NOT ANOTHER NEWS ROUND-UP.</span>
-            <strong>AN EDITION<br />WITH ROOM<br />TO BREATHE.</strong>
-          </aside>
+
+          <div className="oo-special-v2-side-index" aria-hidden="true">
+            <span>NOT ON A FIXED SCHEDULE</span>
+            <div className="oo-special-v2-index-orbit"><i /><b /><span /></div>
+            <strong>DEPTH<br />WITHOUT<br />A DEADLINE.</strong>
+          </div>
         </div>
-        <div className="oo-special-hero-foot">
-          <span>01 <i>—</i> WHEN A SUBJECT CALLS FOR MORE</span>
-          <span className="oo-special-image-credit">EAGLE NEBULA · PILLARS OF CREATION · {nebulaCredit}
-            <a href="https://science.nasa.gov/photojournal/unwrapping-the-pillars/" target="_blank" rel="noopener noreferrer">View image source ↗</a>
-          </span>
+
+        <div className="oo-special-v2-hero-bottom">
+          <span><i>01</i> — AN OCCASIONAL SERIES BY ORBIT &amp; ORIGIN</span>
+          <a href={cosmicCliffsSource} target="_blank" rel="noopener noreferrer">
+            COSMIC CLIFFS · {cosmicCliffsCredit} <span aria-hidden="true">↗</span>
+          </a>
           <span>OPEN TO CURIOSITY · COMMITTED TO EVIDENCE</span>
         </div>
       </section>
 
-      <section className="oo-special-manifesto" aria-labelledby="special-manifesto-title">
-        <div className="oo-special-manifesto-index">
-          <span>THE IDEA</span><span>NOT MORE.</span><span>MORE DEPTH.</span>
+      <section className="oo-special-v2-manifesto" aria-labelledby="oo-special-v2-manifesto-title">
+        <div className="oo-special-v2-manifesto-label">
+          <span>THE FORMAT</span>
+          <i />
+          <span>NOT A FIXED SERIES</span>
         </div>
-        <div className="oo-special-manifesto-copy">
-          <span className="oo-eyebrow">A ROOMIER FORM OF SCIENCE STORYTELLING</span>
-          <h2 id="special-manifesto-title">A subject. A world of detail.<br /><em>An edition of its own.</em></h2>
+        <div className="oo-special-v2-manifesto-copy">
+          <span className="oo-special-v2-kicker">A SUBJECT WITH ROOM TO BREATHE</span>
+          <h2 id="oo-special-v2-manifesto-title">Some ideas need<br /><em>their own edition.</em></h2>
           <p>
-            Special Issues are independent, occasional publications within ORBIT &amp; ORIGIN.
-            They are not tied to the regular release cycle. Each one is shaped around a subject
-            that benefits from sustained attention, original visual direction, careful sourcing
-            and a coherent journey from the opening page to the final frame.
+            Special Issues sit alongside the regular publishing cycle, not inside its timetable.
+            Each is an independent edition shaped around one subject: built for deeper context,
+            deliberate visual storytelling and a clear trail back to the science.
           </p>
+        </div>
+        <div className="oo-special-v2-manifesto-aside">
+          <div><strong>01</strong><span>ONE SUBJECT<br />AT A TIME</span></div>
+          <div><strong>∞</strong><span>ROOM FOR<br />THE BIG QUESTIONS</span></div>
         </div>
       </section>
 
-      <section className="oo-special-collection" id="special-collection" aria-labelledby="special-collection-title">
-        <div className="oo-special-section-head">
+      <section className="oo-special-v2-collection" id="oo-special-v2-collection" aria-labelledby="oo-special-v2-collection-title">
+        <div className="oo-special-v2-collection-head">
           <div>
-            <span className="oo-eyebrow">THE COLLECTION · PUBLISHED EDITIONS</span>
-            <h2 id="special-collection-title">The Special Issues.</h2>
+            <span className="oo-special-v2-kicker">THE INDEPENDENT EDITION SERIES</span>
+            <h2 id="oo-special-v2-collection-title">Special Issues<span>.</span></h2>
           </div>
-          <p>Published editions appear here after they have passed review and been released from the private editorial workspace.</p>
+          <p>
+            A collection that grows when an idea is ready—not because a calendar says it must.
+            Every published edition will have its own place here.
+          </p>
         </div>
+
         {!available ? (
-          <div className="oo-special-empty" role="status">
-            <span className="oo-eyebrow">THE COLLECTION IS BEING PREPARED</span>
-            <h3>The archive is almost ready.</h3>
-            <p>The Special Issues collection is being connected to the publication library. Please return shortly.</p>
+          <div className="oo-special-v2-empty oo-special-v2-empty-error" role="status">
+            <span className="oo-special-v2-empty-symbol">!</span>
+            <div><span className="oo-special-v2-kicker">COLLECTION CONNECTION</span><h3>The collection is taking a moment.</h3><p>Published editions could not be loaded just now. Please return shortly.</p></div>
           </div>
         ) : editions.length === 0 ? (
-          <div className="oo-special-first-edition">
-            <div className="oo-special-first-orbit" aria-hidden="true"><span /><i /><b /></div>
-            <div className="oo-special-first-copy">
-              <span className="oo-eyebrow">THE FIRST SPECIAL ISSUE · IN PREPARATION</span>
-              <h3>The next subject will set the scale.</h3>
-              <p>There is no fixed calendar and no need to fill one. The collection opens when the first Special Issue is ready to be shared.</p>
+          <div className="oo-special-v2-first">
+            <div className="oo-special-v2-first-art" aria-hidden="true">
+              <div className="oo-special-v2-first-nebula" />
+              <div className="oo-special-v2-first-orbit oo-special-v2-first-orbit-a" />
+              <div className="oo-special-v2-first-orbit oo-special-v2-first-orbit-b" />
+              <span className="oo-special-v2-first-star" />
+              <span className="oo-special-v2-first-mark">01</span>
+              <span className="oo-special-v2-first-caption">THE FIRST CANVAS</span>
+            </div>
+            <div className="oo-special-v2-first-copy">
+              <span className="oo-special-v2-kicker">THE FIRST EDITION · A NEW CANVAS</span>
+              <h3>One remarkable subject.<br /><em>A world of detail.</em></h3>
+              <p>
+                The collection is intentionally quiet until its first edition is ready.
+                No filler entries and no placeholder calendar—just a dedicated space for the
+                next subject worth exploring at full depth.
+              </p>
               <Link href="/subscribe">Stay close to the next release <span aria-hidden="true">↗</span></Link>
             </div>
+            <span className="oo-special-v2-first-index" aria-hidden="true">A DIFFERENT KIND OF EDITION</span>
           </div>
         ) : (
-          <div className="oo-special-grid">
+          <div className="oo-special-v2-grid">
             {editions.map((edition, index) => {
               const cover = edition.cover_image_url && isPublishedStorageAsset(edition.cover_image_url, projectUrl)
                 ? edition.cover_image_url : null;
               return (
-                <article className="oo-special-card" key={edition.id}>
-                  <Link className="oo-special-card-art" href={"/reader/" + edition.id} aria-label={"Read Special Issue: " + edition.title}>
+                <article className="oo-special-v2-card" key={edition.id}>
+                  <Link className="oo-special-v2-card-art" href={"/reader/" + edition.id} aria-label={"Read Special Issue: " + edition.title}>
                     {cover ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={cover} alt={"Cover of " + edition.title} loading="lazy" />
                     ) : (
-                      <span className="oo-special-card-placeholder"><b>ORBIT <i>&amp;</i> ORIGIN</b><strong>{String(index + 1).padStart(2, "0")}</strong><small>SPECIAL ISSUE</small></span>
+                      <span className="oo-special-v2-card-fallback"><b>ORBIT <i>&amp;</i> ORIGIN</b><strong>{String(index + 1).padStart(2, "0")}</strong><small>SPECIAL ISSUE</small></span>
                     )}
-                    <span className="oo-special-card-number">SPECIAL ISSUE <i>·</i> {String(index + 1).padStart(2, "0")}</span>
-                    <span className="oo-special-card-arrow" aria-hidden="true">↗</span>
+                    <span className="oo-special-v2-card-label">SPECIAL ISSUE <i>·</i> {String(index + 1).padStart(2, "0")}</span>
+                    <span className="oo-special-v2-card-arrow" aria-hidden="true">↗</span>
                   </Link>
-                  <div className="oo-special-card-copy">
-                    <span>{dateLabel(edition.publication_date)}</span>
+                  <div className="oo-special-v2-card-copy">
+                    <time dateTime={edition.publication_date}>{dateLabel(edition.publication_date)}</time>
                     <h3><Link href={"/reader/" + edition.id}>{edition.title}</Link></h3>
                     <p>{edition.description}</p>
-                    <Link className="oo-special-read" href={"/reader/" + edition.id}>Enter this edition <span aria-hidden="true">→</span></Link>
+                    <Link className="oo-special-v2-card-read" href={"/reader/" + edition.id}>OPEN THIS EDITION <span aria-hidden="true">→</span></Link>
                   </div>
                 </article>
               );
@@ -156,10 +182,17 @@ export default async function SpecialIssuesPage() {
         )}
       </section>
 
-      <section className="oo-special-principles" aria-label="Editorial approach">
-        <article><span>01 / VISUAL INTENT</span><h3>Designed as an edition.</h3><p>Visual storytelling is part of the structure, not decoration added at the end.</p></article>
-        <article><span>02 / ROOM TO EXPLORE</span><h3>Depth over frequency.</h3><p>Each release is occasional by design, with space for context and careful explanation.</p></article>
-        <article><span>03 / THE EVIDENCE</span><h3>Wonder, with a record.</h3><p>Scientific sources, uncertainty and the limits of what is known remain visible.</p></article>
+      <section className="oo-special-v2-regular-link">
+        <div>
+          <span className="oo-special-v2-kicker">THE REGULAR PUBLISHING CYCLE</span>
+          <h2>Curiosity goes<br /><em>further.</em></h2>
+          <p>Explore the regular issue archive for the latest editions and the full publishing record.</p>
+          <Link href="/issues">Go to the issue archive <span aria-hidden="true">↗</span></Link>
+        </div>
+        <span className="oo-special-v2-regular-art" aria-hidden="true">
+          <i /><b /><em />
+        </span>
+        <span className="oo-special-v2-regular-index" aria-hidden="true">O&amp;O / 02</span>
       </section>
     </main>
   );
