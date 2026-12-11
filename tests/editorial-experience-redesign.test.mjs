@@ -23,7 +23,7 @@ test("homepage video is a clean native silent background, with no player chrome"
   assert.doesNotMatch(hero, /youtube|iframe|<audio|<track/i);
   assert.ok(layout.includes("footer-hubble-credit"));
   assert.ok(layout.includes("The Hubble Space Telescope: Three Decades of Discovery"));
-  assert.ok(layout.includes("NASA, ESA, D. Player, J. DePasquale and M. Carruthers (STScI)"));
+  assert.ok(layout.includes("NASA, ESA, D. Player, J. DePasquale, and M. Carruthers (STScI)"));
   assert.doesNotMatch(hero, /home-hero-media-credit|home-hero-silent-mark|SILENT FILM/i);
 });
 
