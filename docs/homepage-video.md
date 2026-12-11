@@ -4,7 +4,7 @@ The homepage hero uses a native HTML `<video>` element only. It must not use an 
 
 ## Required media file
 
-Place the prepared video at the exact repository path:
+Place the prepared video at:
 
 ```text
 public/videos/hubble-homepage.mp4
@@ -13,7 +13,7 @@ public/videos/hubble-homepage.mp4
 The selected homepage cut is the middle portion of the supplied sequence:
 
 - Container: MP4 / H.264
-- Frame: 1920 × 1080 (native 1080p source; not 4K)
+- Picture: 1920 × 1080 (native 1080p source; not 4K)
 - Duration: approximately 53 seconds
 - Selection: approximately 00:26–01:19 of the 105-second source
 - Audio: removed; video-only stream
