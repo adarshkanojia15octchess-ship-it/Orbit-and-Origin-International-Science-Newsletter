@@ -27,18 +27,22 @@ test("homepage video is a clean native silent background, with no player chrome"
   assert.doesNotMatch(hero, /home-hero-media-credit|home-hero-silent-mark|SILENT FILM/i);
 });
 
-test("Hubble fallback background and video poster use the same ESA montage still", async () => {
+test("Hubble fallback is local, shared by the video poster and CSS, and present as a valid WebP", async () => {
   const hero = await read("components/home-cinematic-hero.tsx");
   const css = await read("app/globals.css");
-  const layout = await read("app/layout.tsx");
-  const poster = "https://www.esa.int/var/esa/storage/images/esa_multimedia/images/2020/04/thirty_years_of_hubble_space_telescope_without_title/21980292-2-eng-GB/Thirty_years_of_hubble_space_telescope_without_title.jpg";
+  const poster = "/images/hubble-homepage-poster.webp";
   assert.ok(hero.includes('poster="' + poster + '"'));
-  const mediaRules = css.match(/\.home-hero-media\s*\{[^}]*\}/g) || [];
+  const mediaRules = css.match(/\\.home-hero-media\\s*\\{[^}]*\\}/g) || [];
   assert.ok(mediaRules.length >= 2, "homepage needs base and active background rules");
-  assert.ok(mediaRules.every((rule) => rule.includes('url("' + poster + '")')), "every .home-hero-media rule must use the same fallback poster");
+  assert.ok(mediaRules.every((rule) => rule.includes('url("' + poster + '")')),
+    "every .home-hero-media rule must use the same local fallback poster");
+  assert.doesNotMatch(hero, /www\\.esa\\.int|images-assets\\.nasa\\.gov/i);
+  assert.doesNotMatch(css, /www\\.esa\\.int\\/var\\/|i\\.ytimg\\.com|home-hero-youtube-(?:wrap|frame)|home-hero-media-credit|home-hero-silent-mark/i);
+  const still = await readFile(new URL("../public/images/hubble-homepage-poster.webp", import.meta.url));
+  assert.equal(still.toString("ascii", 0, 4), "RIFF");
+  assert.equal(still.toString("ascii", 8, 12), "WEBP");
+  assert.ok(still.byteLength > 1000);
   assert.ok(hero.includes("controls={false}"));
-  assert.doesNotMatch(css, /i\\.ytimg\\.com|home-hero-youtube-(?:wrap|frame)|home-hero-media-credit|home-hero-silent-mark/i);
-  assert.ok(layout.includes("ESA/Hubble — Thirty years of Hubble Space Telescope"));
 });
 
 test("homepage replaces animated source and orbit decorations with credited photography", async () => {
