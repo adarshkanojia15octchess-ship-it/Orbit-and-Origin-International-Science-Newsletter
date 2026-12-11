@@ -134,7 +134,7 @@ export default async function Home() {
         <div className="oo-home-special-promo-art">
           {/* Real NASA/ESA/STScI Pillars of Creation imagery; slow CSS camera move. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia09/pia09109/PIA09109.jpg?crop=faces%2Cfocalpoint&fit=crop&h=1100&w=1600" alt="" loading="lazy" />
+          <img src="https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia09/pia09109/PIA09109.jpg?crop=faces%2Cfocalpoint&fit=clip&h=2571&w=2394" alt="" loading="lazy" />
         </div>
         <div className="oo-home-special-promo-copy">
           <span className="kicker">AN OCCASIONAL EDITION SERIES</span>
