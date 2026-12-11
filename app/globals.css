@@ -1660,7 +1660,7 @@ button:disabled { opacity:.35; cursor:not-allowed; }
 /* ORBIT & ORIGIN — cinematic editorial homepage */
 .home-page{overflow:clip;background:#071321}
 .home-cinematic-hero{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(690px,calc(100svh - 78px),940px);overflow:hidden;background:#030914;color:var(--oo-paper)}
-.home-hero-media{position:absolute;z-index:-2;inset:0;background:#030914 url("https://i.ytimg.com/vi/fyjmIkUrYJY/mqdefault.jpg") center/cover no-repeat}
+.home-hero-media{position:absolute;z-index:-2;inset:0;background:#030914 url("https://i.ytimg.com/vi/fyjmIkUrYJY/maxresdefault.jpg") center/cover no-repeat}
 .home-hero-youtube-wrap{position:absolute;top:50%;left:50%;width:max(100vw,177.78svh);height:max(100svh,56.25vw);overflow:hidden;transform:translate(-50%,-50%);pointer-events:none}
 .home-hero-youtube-frame{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:.82;filter:saturate(.92) contrast(1.04);transition:opacity .8s ease}
 .home-hero-vignette{position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,9,20,.96) 0%,rgba(3,9,20,.82) 30%,rgba(3,9,20,.34) 68%,rgba(3,9,20,.17) 100%),linear-gradient(0deg,rgba(3,9,20,.94) 0%,transparent 27%,rgba(3,9,20,.2) 70%,rgba(3,9,20,.54) 100%)}
