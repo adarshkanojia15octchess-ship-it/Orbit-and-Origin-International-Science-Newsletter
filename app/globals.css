@@ -3214,7 +3214,7 @@ button:disabled { opacity:.35; cursor:not-allowed; }
 /* --------------------------------------------------------------------------
    ORBIT & ORIGIN — silent film, photographic essays and editorial departments
    -------------------------------------------------------------------------- */
-.home-hero-media { background:#030914 url("https://images-assets.nasa.gov/image/PIA12348/PIA12348~orig.jpg") center/cover no-repeat; }
+.home-hero-media { background:#030914 url("https://www.esa.int/var/esa/storage/images/esa_multimedia/images/2020/04/thirty_years_of_hubble_space_telescope_without_title/21980292-2-eng-GB/Thirty_years_of_hubble_space_telescope_without_title.jpg") center/cover no-repeat; }
 .home-hero-video { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; object-position:center; opacity:.88; filter:saturate(.98) contrast(1.06); pointer-events:none; }
 .home-hero-vignette { background:linear-gradient(90deg,rgba(3,9,20,.94) 0%,rgba(3,9,20,.76) 32%,rgba(3,9,20,.28) 70%,rgba(3,9,20,.20) 100%),linear-gradient(0deg,rgba(3,9,20,.92) 0%,transparent 30%,rgba(3,9,20,.14) 68%,rgba(3,9,20,.48) 100%); }
 
