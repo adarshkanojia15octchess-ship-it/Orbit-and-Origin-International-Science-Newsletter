@@ -95,7 +95,6 @@ export default async function Home() {
           <h2 id="home-prologue-title">The universe is not a headline.<br /><em>It is a story still unfolding.</em></h2>
           <p>We explore the cosmos, the instruments that reveal it and the discoveries that change what humanity knows. Every story should offer more than wonder: it should offer context, sources and a clear view of what the evidence can—and cannot—tell us.</p>
         </div>
-        <div className="oo-home-prologue-orbit" aria-hidden="true"><span>OBSERVE</span><i /><b>QUESTION</b><strong>UNDERSTAND</strong></div>
       </section>
 
       <section className="oo-home-photo-essay" aria-labelledby="home-photo-essay-title">
@@ -188,8 +187,7 @@ export default async function Home() {
 
       <section className="oo-home-book" aria-labelledby="home-book-title">
         <div className="oo-home-book-art">
-          <div className="oo-home-book-orbit oo-home-book-orbit-one" />
-          <div className="oo-home-book-orbit oo-home-book-orbit-two" />
+          {cosmosArt && <a className="oo-home-book-backdrop" href={cosmosArt.pageUrl} target="_blank" rel="noreferrer" aria-label={"View NASA image: " + cosmosArt.title}><img src={cosmosArt.imageUrl} alt={"NASA image: " + cosmosArt.title} loading="lazy" decoding="async" /></a>}
           <a href={publicationBook.link} target="_blank" rel="noopener noreferrer" aria-label="View Tapestry of Worlds book listing on Pothi">
             <img src={publicationBook.cover} alt="Cover of Tapestry of Worlds: Beyond Solar System and Universe by Adarsh Kanojia and Rishi K. Pal" loading="lazy" />
           </a>
