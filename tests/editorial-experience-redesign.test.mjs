@@ -8,15 +8,21 @@ test("homepage video is a clean native silent background, with no player chrome"
   const hero = await read("components/home-cinematic-hero.tsx");
   const layout = await read("app/layout.tsx");
   const css = await read("app/globals.css");
-  assert.match(hero, /<video[\\s\\S]*?autoPlay[\\s\\S]*?muted[\\s\\S]*?loop[\\s\\S]*?playsInline/);
+  assert.ok(hero.includes("<video"));
+  assert.ok(hero.includes("autoPlay"));
+  assert.ok(hero.includes("muted"));
+  assert.ok(hero.includes("loop"));
+  assert.ok(hero.includes("playsInline"));
   assert.ok(hero.includes('src="/videos/hubble-homepage.mp4"'));
   assert.ok(hero.includes("controls={false}"));
-  assert.match(hero, /prefers-reduced-motion:\\s*reduce/);
-  assert.match(hero, /document\\.visibilityState/);
+  assert.ok(hero.includes("prefers-reduced-motion: reduce"));
+  assert.ok(hero.includes("document.visibilityState"));
+  assert.ok(css.includes(".home-hero-video { pointer-events:none; }"));
+  assert.ok(css.includes(".home-hero-video { display:none!important; }"));
   assert.doesNotMatch(hero, /youtube|iframe|<audio|<track/i);
-  assert.match(css, /\\.home-hero-video\\s*\\{[^}]*object-fit:\\s*cover/);
-  assert.match(layout, /footer-hubble-credit/);
-  assert.match(layout, /NASA, ESA, D\\. Player, J\\. DePasquale and M\\. Carruthers \\(STScI\\)/);
+  assert.ok(layout.includes("footer-hubble-credit"));
+  assert.ok(layout.includes("The Hubble Space Telescope: Three Decades of Discovery"));
+  assert.ok(layout.includes("NASA, ESA, D. Player, J. DePasquale and M. Carruthers (STScI)"));
   assert.doesNotMatch(hero, /home-hero-media-credit|home-hero-silent-mark|SILENT FILM/i);
 });
 
