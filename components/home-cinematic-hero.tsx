@@ -88,11 +88,6 @@ export default function HomeCinematicHero({ hasLatestEdition }: { hasLatestEditi
           <span className="home-hero-index">01</span>
           <span>EXPLORING THE UNIVERSE<br />UNDERSTANDING OUR PLACE</span>
         </div>
-        <div className="home-hero-media-credit">
-          <span>HUBBLE IMAGERY · SILENT VISUAL SEQUENCE</span>
-          <span>Prepared for ORBIT &amp; ORIGIN · No audio</span>
-        </div>
-        <span className="home-hero-silent-mark" aria-label="Background video is muted">SILENT FILM</span>
       </div>
     </section>
   );
