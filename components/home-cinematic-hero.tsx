@@ -45,7 +45,7 @@ export default function HomeCinematicHero({ hasLatestEdition }: { hasLatestEditi
     HUBBLE_VIDEO_ID +
     "?autoplay=1&mute=1&controls=0&loop=1&playlist=" +
     HUBBLE_VIDEO_ID +
-    "&playsinline=1&cc_load_policy=0&disablekb=1&fs=0&iv_load_policy=3&rel=0&vq=hd1080&enablejsapi=1";
+    "&playsinline=1&cc_load_policy=0&disablekb=1&fs=0&iv_load_policy=3&rel=0&start=26&end=79&vq=hd1080&enablejsapi=1";
 
   return (
     <section className="home-cinematic-hero" aria-labelledby="home-hero-title">
