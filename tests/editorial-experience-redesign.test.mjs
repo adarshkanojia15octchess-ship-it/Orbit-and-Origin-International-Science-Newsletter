@@ -4,13 +4,17 @@ import { readFile } from "node:fs/promises";
 
 const read = (file) => readFile(new URL("../" + file, import.meta.url), "utf8");
 
-test("homepage uses a silent native Hubble video with resilient playback", async () => {
+test("homepage embeds the official Hubble montage silently with resilient playback", async () => {
   const hero = await read("components/home-cinematic-hero.tsx");
-  assert.match(hero, /<video[\s\S]*?autoPlay[\s\S]*?muted[\s\S]*?loop[\s\S]*?playsInline/);
-  assert.match(hero, /src="\/videos\/hubble-homepage\.mp4"/);
+  assert.match(hero, /<iframe[\s\S]*?home-hero-youtube-frame/);
+  assert.match(hero, /youtube-nocookie\.com\/embed\/);
+  assert.match(hero, /autoplay=1&mute=1&controls=0&loop=1/);
+  assert.match(hero, /cc_load_policy=0/);
+  assert.match(hero, /vq=hd1080/);
   assert.match(hero, /prefers-reduced-motion:\s*reduce/);
   assert.match(hero, /document\.visibilityState/);
-  assert.doesNotMatch(hero, /youtube\.com|iframe_api|<audio|controls=/i);
+  assert.match(hero, /pauseVideo/);
+  assert.doesNotMatch(hero, /<video|<audio|captions|subtitles/i);
 });
 
 test("homepage replaces animated source and orbit decorations with credited photography", async () => {
