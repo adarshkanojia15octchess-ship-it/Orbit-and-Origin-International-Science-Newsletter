@@ -4,13 +4,20 @@ import { readFile } from "node:fs/promises";
 
 const read = (file) => readFile(new URL("../" + file, import.meta.url), "utf8");
 
-test("homepage uses a silent native Hubble video with resilient playback", async () => {
+test("homepage video is a clean native silent background, with no player chrome", async () => {
   const hero = await read("components/home-cinematic-hero.tsx");
-  assert.match(hero, /<video[\s\S]*?autoPlay[\s\S]*?muted[\s\S]*?loop[\s\S]*?playsInline/);
-  assert.match(hero, /src="\/videos\/hubble-homepage\.mp4"/);
-  assert.match(hero, /prefers-reduced-motion:\s*reduce/);
-  assert.match(hero, /document\.visibilityState/);
-  assert.doesNotMatch(hero, /youtube\.com|iframe_api|<audio|controls=/i);
+  const layout = await read("app/layout.tsx");
+  const css = await read("app/globals.css");
+  assert.match(hero, /<video[\\s\\S]*?autoPlay[\\s\\S]*?muted[\\s\\S]*?loop[\\s\\S]*?playsInline/);
+  assert.ok(hero.includes('src="/videos/hubble-homepage.mp4"'));
+  assert.ok(hero.includes("controls={false}"));
+  assert.match(hero, /prefers-reduced-motion:\\s*reduce/);
+  assert.match(hero, /document\\.visibilityState/);
+  assert.doesNotMatch(hero, /youtube|iframe|<audio|<track/i);
+  assert.match(css, /\\.home-hero-video\\s*\\{[^}]*object-fit:\\s*cover/);
+  assert.match(layout, /footer-hubble-credit/);
+  assert.match(layout, /NASA, ESA, D\\. Player, J\\. DePasquale and M\\. Carruthers \\(STScI\\)/);
+  assert.doesNotMatch(hero, /home-hero-media-credit|home-hero-silent-mark|SILENT FILM/i);
 });
 
 test("homepage replaces animated source and orbit decorations with credited photography", async () => {
