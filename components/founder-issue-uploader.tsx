@@ -48,6 +48,7 @@ export default function FounderIssueUploader() {
     const title = String(values.get("title") || "").trim();
     const description = String(values.get("description") || "").trim();
     const publicationDate = String(values.get("publication_date") || "");
+    const editionType = String(values.get("edition_type") || "standard");
     const departments = values.getAll("departments").filter((value): value is string => typeof value === "string");
     const pdf = values.get("pdf");
     const cover = values.get("cover");
@@ -58,7 +59,7 @@ export default function FounderIssueUploader() {
     if (!Number.isInteger(issueNumber) || issueNumber < 1 || issueNumber > 999999 ||
         title.length < 3 || title.length > 160 ||
         description.length < 10 || description.length > 2000 ||
-        !/^\d{4}-\d{2}-\d{2}$/.test(publicationDate) || departments.length < 1) {
+        !/^\d{4}-\d{2}-\d{2}$/.test(publicationDate) || !["standard", "special"].includes(editionType) || departments.length < 1) {
       setError("Complete the issue number, title, description, date and at least one department.");
       return;
     }
@@ -109,6 +110,7 @@ export default function FounderIssueUploader() {
       record.set("title", title);
       record.set("description", description);
       record.set("publication_date", publicationDate);
+      record.set("edition_type", editionType);
       for (const department of departments) record.append("departments", department);
       record.set("pdf_path", pdfPath);
       record.set("cover_path", coverPath);
@@ -138,6 +140,7 @@ export default function FounderIssueUploader() {
           <label className="form-field">Issue number<input name="issue_number" type="number" min="1" max="999999" defaultValue="3" required disabled={busy}/></label>
           <label className="form-field">Publication date<input name="publication_date" type="date" defaultValue="2026-11-21" required disabled={busy}/></label>
         </div>
+        <label className="form-field">Edition type<select name="edition_type" defaultValue="standard" required disabled={busy}><option value="standard">Regular issue</option><option value="special">Special Issue</option></select><span className="oo-founder-field-hint">Special Issues are occasional, standalone editions with their own visual identity.</span></label>
         <label className="form-field">Edition title<input name="title" type="text" minLength={3} maxLength={160} defaultValue="The Mapped Cosmos" required disabled={busy}/></label>
         <label className="form-field">Public description<textarea name="description" rows={4} minLength={10} maxLength={2000} defaultValue="Euclid opens a new window onto the invisible Universe. This edition explores Euclid's DR1-Foundation release, the cosmic web and gravitational-lensing candidates, alongside FLIP exoplanet imaging, ISRO's NVS-03 and NASA's ESCAPADE mission." required disabled={busy}/></label>
         <fieldset className="oo-founder-departments" disabled={busy}>
