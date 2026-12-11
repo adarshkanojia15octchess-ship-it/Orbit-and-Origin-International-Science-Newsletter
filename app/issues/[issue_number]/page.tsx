@@ -11,7 +11,7 @@ export default async function IssueNumberRedirect({ params }: Props) {
   const number = Number(issue_number);
   if (!Number.isSafeInteger(number) || number < 1) notFound();
   const db = await createClient();
-  const { data, error } = await db.from("issues").select("id").eq("issue_number", number).eq("status", "published").maybeSingle();
+  const { data, error } = await db.from("issues").select("id").eq("issue_number", number).eq("status", "published").eq("edition_type", "standard").maybeSingle();
   if (error || !data) notFound();
   redirect("/reader/" + (data as Pick<Issue, "id">).id);
 }
