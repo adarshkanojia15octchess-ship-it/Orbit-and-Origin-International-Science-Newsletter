@@ -75,3 +75,12 @@ test("new editorial experiences include mobile and reduced-motion treatments", a
   assert.match(css, /@media\(max-width:620px\)[\s\S]*?\.oo-home-photo-essay-grid/);
   assert.match(css, /@media\(prefers-reduced-motion:\s*reduce\)[\s\S]*?\.home-hero-video\s*\{\s*display:\s*none/);
 });
+
+test("Hubble film stays caption-free in the hero and credits are placed in the site footer", async () => {
+  const hero = await read("components/home-cinematic-hero.tsx");
+  const layout = await read("app/layout.tsx");
+  assert.doesNotMatch(hero, /home-hero-media-credit|home-hero-silent-mark|STScI|NASA, ESA/);
+  assert.match(layout, /footer-hubble-credit/);
+  assert.match(layout, /The Hubble Space Telescope: Three Decades of Discovery/);
+  assert.match(layout, /NASA, ESA, D\\. Player, J\\. DePasquale, and M\\. Carruthers \\(STScI\\)/);
+});
