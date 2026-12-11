@@ -17,7 +17,6 @@ const publicNav = [
   ["Special Issues", "/special-issues"],
   ["Science Observatory", "/observatory"],
   ["Sky Explorer", "/sky-explorer"],
-  ["Articles", "/articles"],
   ["Tapestry of Worlds", "/departments/tapestry-of-worlds"],
   ["Frontier Tech", "/departments/frontier-tech"],
   ["The Universal Record", "/departments/universal-record"],
