@@ -4,7 +4,6 @@ import type { Issue } from "@/lib/types";
 import { isPublishedStorageAsset } from "@/src/editorial/asset-url";
 import { searchNasaImage } from "@/lib/science/nasa-images";
 import HomeCinematicHero from "@/components/home-cinematic-hero";
-import SourceOrbitStrip from "@/components/source-orbit-strip";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -99,7 +98,27 @@ export default async function Home() {
         <div className="oo-home-prologue-orbit" aria-hidden="true"><span>OBSERVE</span><i /><b>QUESTION</b><strong>UNDERSTAND</strong></div>
       </section>
 
-      <SourceOrbitStrip />
+      <section className="oo-home-photo-essay" aria-labelledby="home-photo-essay-title">
+        <div className="oo-home-photo-essay-heading">
+          <div><span className="kicker">A PRACTICE OF LOOKING CLOSER</span><h2 id="home-photo-essay-title">Observe the world.<br /><em>Grow through discovery.</em></h2></div>
+          <p>We look, question, learn and revise. Science gives us a way to become more thoughtful versions of ourselves: curious enough to explore, and honest enough to follow the evidence wherever it leads.</p>
+        </div>
+        <div className="oo-home-photo-essay-grid">
+          <figure className="oo-home-photo-essay-main">
+            {cosmosArt ? <a href={cosmosArt.pageUrl} target="_blank" rel="noreferrer"><img src={cosmosArt.imageUrl} alt="A deep-field view of galaxies and distant cosmic structures" loading="lazy" decoding="async" /></a> : <div className="oo-home-photo-fallback">THE DEEP UNIVERSE</div>}
+            <figcaption><span>01 / THE COSMOS</span><strong>Look beyond the familiar.</strong>{cosmosArt && <a href={cosmosArt.pageUrl} target="_blank" rel="noreferrer">Image: {cosmosArt.title} ↗</a>}</figcaption>
+          </figure>
+          <figure className="oo-home-photo-essay-secondary">
+            {frontierArt ? <a href={frontierArt.pageUrl} target="_blank" rel="noreferrer"><img src={frontierArt.imageUrl} alt="Space technology and scientific instruments" loading="lazy" decoding="async" /></a> : <div className="oo-home-photo-fallback">THE TOOLS OF DISCOVERY</div>}
+            <figcaption><span>02 / FRONTIER TECHNOLOGY</span><strong>Build new ways to see.</strong>{frontierArt && <a href={frontierArt.pageUrl} target="_blank" rel="noreferrer">Image: {frontierArt.title} ↗</a>}</figcaption>
+          </figure>
+          <figure className="oo-home-photo-essay-secondary">
+            {earthArt ? <a href={earthArt.pageUrl} target="_blank" rel="noreferrer"><img src={earthArt.imageUrl} alt="Earth observed from space" loading="lazy" decoding="async" /></a> : <div className="oo-home-photo-fallback">OUR SHARED HOME</div>}
+            <figcaption><span>03 / OUR PLACE</span><strong>Understand our shared world.</strong>{earthArt && <a href={earthArt.pageUrl} target="_blank" rel="noreferrer">Image: {earthArt.title} ↗</a>}</figcaption>
+          </figure>
+        </div>
+        <p className="oo-home-photo-essay-note">Images from the NASA Image and Video Library. Each photograph links to its original archive record.</p>
+      </section>
 
       <section className="oo-home-reading" aria-labelledby="home-reading-title">
         <div className="oo-home-section-heading">
@@ -197,8 +216,7 @@ export default async function Home() {
         <div className="oo-home-tools">
           <Link href="/observatory"><span>01 / RESEARCH WORKBENCH</span><strong>Science Observatory</strong><small>NASA, ESA, JPL, USGS, arXiv and scientific data tools.</small><b>Enter the observatory ↗</b></Link>
           <Link href="/sky-explorer"><span>02 / THE CELESTIAL ATLAS</span><strong>Sky Explorer</strong><small>Explore the Solar System, stars, nebulae and galaxies.</small><b>Explore the sky ↗</b></Link>
-          <Link href="/articles"><span>03 / THE EDITORIAL DESK</span><strong>Articles &amp; essays</strong><small>Read explanations, reporting and perspectives from the publication.</small><b>Browse articles ↗</b></Link>
-          <Link href="/issues"><span>04 / THE READING ROOM</span><strong>Issue archive</strong><small>Return to every published edition and its original context.</small><b>Browse editions ↗</b></Link>
+          <Link href="/issues"><span>03 / THE READING ROOM</span><strong>Issue archive</strong><small>Return to every published edition and its original context.</small><b>Browse editions ↗</b></Link>
         </div>
       </section>
 
