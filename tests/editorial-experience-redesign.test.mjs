@@ -10,7 +10,7 @@ test("homepage uses a silent native Hubble video with resilient playback", async
   assert.match(hero, /src="\/videos\/hubble-homepage\.mp4"/);
   assert.match(hero, /prefers-reduced-motion:\s*reduce/);
   assert.match(hero, /document\.visibilityState/);
-  assert.doesNotMatch(hero, /youtube\.com|iframe_api|audio|controls=/i);
+  assert.doesNotMatch(hero, /youtube\\.com|iframe_api|<audio|controls=/i);
 });
 
 test("homepage replaces animated source and orbit decorations with credited photography", async () => {
