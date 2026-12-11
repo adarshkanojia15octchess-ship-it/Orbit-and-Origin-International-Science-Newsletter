@@ -130,6 +130,21 @@ export default async function Home() {
         </div>
       </section>
 
+      <section className="oo-home-special-promo" aria-labelledby="home-special-title">
+        <div className="oo-home-special-promo-art">
+          {/* Real NASA/ESA/STScI Pillars of Creation imagery; slow CSS camera move. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia09/pia09109/PIA09109.jpg?crop=faces%2Cfocalpoint&fit=crop&h=1100&w=1600" alt="" loading="lazy" />
+        </div>
+        <div className="oo-home-special-promo-copy">
+          <span className="kicker">AN OCCASIONAL EDITION SERIES</span>
+          <h2 id="home-special-title">Some stories deserve<br /><em>their own universe.</em></h2>
+          <p>Special Issues give a subject the space for a deeper, more visual journey—published when the story calls for it, not to a fixed calendar.</p>
+          <Link href="/special-issues">Enter Special Issues <span aria-hidden="true">↗</span></Link>
+        </div>
+        <span className="oo-home-special-promo-index" aria-hidden="true">SPECIAL<br />01 — ∞</span>
+      </section>
+
       <section className="oo-home-departments" aria-labelledby="home-departments-title">
         <div className="oo-home-section-heading">
           <div><span className="kicker">THE THREE EDITORIAL DEPARTMENTS</span><h2 id="home-departments-title">Three windows.<br /><em>One expanding universe.</em></h2></div>
