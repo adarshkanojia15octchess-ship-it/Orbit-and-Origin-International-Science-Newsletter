@@ -14,6 +14,7 @@ export const metadata: Metadata = {
 
 const publicNav = [
   ["Issues", "/issues"],
+  ["Special Issues", "/special-issues"],
   ["Science Observatory", "/observatory"],
   ["Sky Explorer", "/sky-explorer"],
   ["Articles", "/articles"],
@@ -45,7 +46,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const { isAdmin, isReader } = await getNavigationAccess();
   const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "adarshkanojia15octchess@gmail.com";
   const nav = isReader
-    ? [["Issues", "/issues"]]
+    ? [["Issues", "/issues"], ["Special Issues", "/special-issues"]]
     : isAdmin
       ? [...publicNav, ["Founder Workspace", "/founder/portal"]]
       : publicNav;
@@ -77,12 +78,14 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             {isReader ? (
               <>
                 <Link href="/issues">Issue archive</Link>
+                <Link href="/special-issues">Special Issues</Link>
                 <Link href="/account">Reader account</Link>
                 <Link href="/privacy">Privacy</Link>
               </>
             ) : (
               <>
                 <Link href="/about">About</Link>
+                <Link href="/special-issues">Special Issues</Link>
                 <Link href="/editorial-standards">Editorial Standards</Link>
                 <Link href="/privacy">Privacy</Link>
                 <Link href="/contact">Contact</Link>
