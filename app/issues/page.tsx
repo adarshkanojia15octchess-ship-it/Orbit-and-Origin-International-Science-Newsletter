@@ -25,7 +25,7 @@ export default async function IssuesPage({ searchParams }: { searchParams: Searc
 
   try {
     const db = await createClient();
-    let query = db.from("issues").select("*").eq("status", "published").order("publication_date", { ascending: false });
+    let query = db.from("issues").select("*").eq("status", "published").eq("edition_type", "standard").order("publication_date", { ascending: false });
     if (search) query = query.ilike("title", "%" + search.replace(/[%_\\]/g, "\\$&") + "%");
     if (department) query = query.contains("departments", [department]);
     if (year && year >= 1900 && year <= 2099) {

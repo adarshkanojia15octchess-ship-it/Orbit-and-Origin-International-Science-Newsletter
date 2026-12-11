@@ -2,285 +2,219 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import type { Issue } from "@/lib/types";
 import { isPublishedStorageAsset } from "@/src/editorial/asset-url";
+import { searchNasaImage } from "@/lib/science/nasa-images";
 import HomeCinematicHero from "@/components/home-cinematic-hero";
+import SourceOrbitStrip from "@/components/source-orbit-strip";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 export const metadata = {
   title: "ORBIT & ORIGIN — Exploring the Universe",
-  description: "An independent science and astronomy publication exploring the Universe with curiosity, editorial care and a commitment to evidence.",
+  description: "An independent science and astronomy publication exploring the Universe, the technologies that reveal it and the discoveries that change our understanding.",
 };
 
 function formatPublicationDate(value: string) {
   const [year, month, day] = value.split("-").map(Number);
   return new Date(Date.UTC(year, month - 1, day)).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
+    day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
   });
 }
 
-const departments = [
-  {
-    number: "01",
-    label: "COSMOS · ASTRONOMY",
-    title: "Tapestry of Worlds",
-    description: "From the architecture of galaxies to the worlds in our own Solar System, follow the science that reveals where we fit in the Universe.",
-    href: "/departments/tapestry-of-worlds",
-    image: "https://svs.gsfc.nasa.gov/vis/a010000/a013800/a013846/13846_NEBULA_WIDE_THUMB.jpg",
-    imageAlt: "Hubble views of star-forming nebulae",
-    credit: "NASA's Goddard Space Flight Center · Hubble",
-    action: "Explore the cosmos",
-    className: "home-department-tapestry",
-  },
-  {
-    number: "02",
-    label: "ENGINEERING · INNOVATION",
-    title: "Frontier Tech",
-    description: "Meet the instruments, ideas and engineering that turn difficult questions into new ways of observing, measuring and exploring.",
-    href: "/departments/frontier-tech",
-    image: "https://images-assets.nasa.gov/image/iss036e029140/iss036e029140~small.jpg",
-    imageAlt: "Robonaut robotics demonstration aboard the International Space Station",
-    credit: "NASA · International Space Station",
-    action: "Discover the frontier",
-    className: "home-department-frontier",
-  },
-  {
-    number: "03",
-    label: "DISCOVERY · PERSPECTIVE",
-    title: "The Universal Record",
-    description: "A considered record of discoveries, research milestones and the observations that steadily change our picture of reality.",
-    href: "/departments/universal-record",
-    image: "https://images-assets.nasa.gov/image/PIA12110/PIA12110~orig.jpg",
-    imageAlt: "The Hubble Deep Field, filled with distant galaxies",
-    credit: "NASA · JPL · STScI Hubble Deep Field Team",
-    action: "Read the record",
-    className: "home-department-record",
-  },
-];
-
-const destinations = [
-  {
-    number: "A",
-    label: "THE EDITORIAL DESK",
-    title: "Articles",
-    description: "Reporting, explanations and essays shaped by evidence and a sense of perspective.",
-    href: "/articles",
-    action: "Read the articles",
-  },
-  {
-    number: "B",
-    label: "THE RESEARCH WORKBENCH",
-    title: "Science Observatory",
-    description: "Explore scientific data, mission updates, papers and the measurements behind discovery.",
-    href: "/observatory",
-    action: "Enter the observatory",
-  },
-  {
-    number: "C",
-    label: "THE INTERACTIVE SKY",
-    title: "Sky Explorer",
-    description: "Move from our planetary neighbourhood to stars, nebulae and distant galaxies.",
-    href: "/sky-explorer",
-    action: "Explore the sky",
-  },
-  {
-    number: "D",
-    label: "THE READING ROOM",
-    title: "Issue Archive",
-    description: "Return to every published edition and read the original journal in its own time.",
-    href: "/issues",
-    action: "Browse editions",
-  },
-];
+const publicationBook = {
+  title: "Tapestry of Worlds: Beyond Solar System and Universe",
+  subtitle: "Embrace the cosmic steps into curiosity",
+  authors: "Adarsh Kanojia · Rishi K. Pal",
+  pages: "269 pages",
+  format: "Paperback · 8 × 11 in",
+  link: "https://store.pothi.com/book/adarsh-kanojia-tapestry-worlds-beyond-solar-system-and-universe/",
+  cover: "https://simg.pothi.com/92_36zLLRNT1PvM7za0JcOK8WF7IF4zO-zNeK50jywI/rs:fit/w:371/h:477/el:1/g:sm/cb:rev-2/bG9jYWw6Ly8vaW1hZ2VzL3Byb2R1Y3RzLzIwMjUvMDYvU0tVMzA1OTEvSW1hZ2VfMC5qcGc.jpg",
+};
 
 export default async function Home() {
   let latestIssue: Issue | null = null;
   try {
     const db = await createClient();
-    const { data, error } = await db
-      .from("issues")
-      .select("*")
+    const { data, error } = await db.from("issues").select("*")
       .eq("status", "published")
+      .eq("edition_type", "standard")
       .order("publication_date", { ascending: false })
       .order("issue_number", { ascending: false })
-      .limit(1)
-      .maybeSingle();
+      .limit(1).maybeSingle();
     if (error) throw error;
     latestIssue = data as Issue | null;
   } catch {
-    // Keep the homepage available if the publication database is temporarily unavailable.
+    // The public homepage remains available if the publication database is unavailable.
   }
 
   const projectUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
   const cover = latestIssue?.cover_image_url && isPublishedStorageAsset(latestIssue.cover_image_url, projectUrl)
-    ? latestIssue.cover_image_url
-    : null;
+    ? latestIssue.cover_image_url : null;
   const issueLabel = latestIssue ? String(latestIssue.issue_number).padStart(3, "0") : null;
 
+  const [cosmosArt, frontierArt, earthArt] = await Promise.all([
+    searchNasaImage("James Webb Space Telescope deep field galaxies nebula NASA"),
+    searchNasaImage("NASA space technology robotic spacecraft engineering International Space Station"),
+    searchNasaImage("NASA Earth at night global city lights Blue Marble Earth Observatory"),
+  ]);
+
+  const departments = [
+    {
+      number: "01", eyebrow: "THE COSMOS · ASTRONOMY",
+      title: "Tapestry of Worlds",
+      description: "From the architecture of galaxies to the worlds in our Solar System, follow the science that reveals where we fit in the Universe.",
+      href: "/departments/tapestry-of-worlds", image: cosmosArt,
+      fallback: "GALAXIES · WORLDS · DEEP TIME", action: "Explore the cosmos",
+    },
+    {
+      number: "02", eyebrow: "ENGINEERING · INNOVATION",
+      title: "Frontier Tech",
+      description: "The instruments, engineering and computation that turn difficult questions into new ways of observing, measuring and exploring.",
+      href: "/departments/frontier-tech", image: frontierArt,
+      fallback: "INSTRUMENTS · MACHINES · IDEAS", action: "Discover the frontier",
+    },
+    {
+      number: "03", eyebrow: "DISCOVERY · HUMAN PROGRESS",
+      title: "The Universal Record",
+      description: "A globe-spanning record of scientific discoveries, research milestones and the shared human effort to understand our world.",
+      href: "/departments/universal-record", image: earthArt,
+      fallback: "ONE PLANET · SHARED KNOWLEDGE", action: "Read the record",
+    },
+  ];
+
   return (
-    <main className="home-page">
+    <main className="oo-home">
       <HomeCinematicHero hasLatestEdition={Boolean(latestIssue)} />
 
-      <section className="home-editorial-intro" aria-labelledby="home-editorial-title">
-        <div className="home-editorial-index">
+      <section className="oo-home-prologue" aria-labelledby="home-prologue-title">
+        <div className="oo-home-prologue-index">
           <span>THE ORBIT &amp; ORIGIN POINT OF VIEW</span>
-          <span>EST. 2026 · INDEPENDENT SCIENCE PUBLISHING</span>
+          <span>INDEPENDENT SCIENCE PUBLISHING · EST. 2026</span>
         </div>
-        <div className="home-editorial-statement">
-          <h2 id="home-editorial-title">Wonder opens the door.<br /><em>Evidence lights the way.</em></h2>
-          <p>
-            We believe a science publication should do more than pass along information.
-            It should give discoveries context, make difficult ideas approachable and leave
-            readers with better questions than the ones they arrived with.
-          </p>
+        <div className="oo-home-prologue-content">
+          <span className="kicker">A PUBLICATION BUILT AROUND QUESTIONS</span>
+          <h2 id="home-prologue-title">The universe is not a headline.<br /><em>It is a story still unfolding.</em></h2>
+          <p>We explore the cosmos, the instruments that reveal it and the discoveries that change what humanity knows. Every story should offer more than wonder: it should offer context, sources and a clear view of what the evidence can—and cannot—tell us.</p>
         </div>
+        <div className="oo-home-prologue-orbit" aria-hidden="true"><span>OBSERVE</span><i /><b>QUESTION</b><strong>UNDERSTAND</strong></div>
       </section>
 
-      <section className="home-latest" aria-labelledby="home-latest-title">
-        <div className="home-section-head">
-          <div>
-            <span className="home-eyebrow">THE READING ROOM · LATEST EDITION</span>
-            <h2 id="home-latest-title">A new window<br /><em>on the Universe.</em></h2>
-          </div>
+      <SourceOrbitStrip />
+
+      <section className="oo-home-reading" aria-labelledby="home-reading-title">
+        <div className="oo-home-section-heading">
+          <div><span className="kicker">THE READING ROOM · LATEST EDITION</span><h2 id="home-reading-title">A new window<br /><em>on the Universe.</em></h2></div>
           <p>Thoughtfully assembled editions for readers who want to look closer, understand more and keep following the evidence.</p>
         </div>
-
-        <div className="home-latest-feature">
-          <div
-            className={"home-latest-art" + (cover ? " has-cover" : "")}
-            style={cover ? { backgroundImage: "linear-gradient(0deg,rgba(4,12,22,.08),rgba(4,12,22,.02)),url(" + JSON.stringify(cover) + ")" } : undefined}
+        <div className="oo-home-reading-feature">
+          <div className={"oo-home-reading-cover" + (cover ? " has-cover" : "")}
+            style={cover ? { backgroundImage: "linear-gradient(0deg,rgba(4,12,22,.12),rgba(4,12,22,.02)),url(" + JSON.stringify(cover) + ")" } : undefined}
             role="img"
-            aria-label={cover
-              ? `Cover artwork for ORBIT & ORIGIN Issue ${issueLabel}, ${latestIssue?.title}`
-              : latestIssue
-                ? `Editorial artwork for Issue ${issueLabel}, ${latestIssue.title}`
-                : "ORBIT & ORIGIN editorial artwork: The Universe Awaits"}
-          >
-            {!cover && (
-              <>
-                <span className="home-latest-masthead">ORBIT <i>&amp;</i> ORIGIN</span>
-                <span className="home-latest-edition">{latestIssue ? `EDITION ${issueLabel}` : "THE READING ROOM"}</span>
-                <strong>{latestIssue ? latestIssue.title : <>THE<br />UNIVERSE<br /><em>AWAITS</em></>}</strong>
-                <span className="home-latest-foot">OPEN TO CURIOSITY · COMMITTED TO EVIDENCE</span>
-              </>
-            )}
+            aria-label={cover ? "Cover for the latest ORBIT & ORIGIN edition" : "ORBIT & ORIGIN editorial cover artwork"}>
+            {!cover && <><span>ORBIT <i>&amp;</i> ORIGIN</span><strong>{latestIssue ? latestIssue.title : <>THE<br />UNIVERSE<br /><em>AWAITS</em></>}</strong><small>OPEN TO CURIOSITY · COMMITTED TO EVIDENCE</small></>}
           </div>
-
-          <div className="home-latest-copy">
-            {latestIssue ? (
-              <>
-                <div className="home-issue-meta">
-                  <span>ISSUE {issueLabel}</span>
-                  <time dateTime={latestIssue.publication_date}>{formatPublicationDate(latestIssue.publication_date)}</time>
-                </div>
-                <h3>{latestIssue.title}</h3>
-                <p>{latestIssue.description}</p>
-                <Link className="home-text-link" href="/latest">Read the latest edition <span>↗</span></Link>
-                <p className="home-latest-archive-note">The complete collection lives in the <Link href="/issues">issue archive</Link>.</p>
-              </>
-            ) : (
-              <>
-                <span className="home-eyebrow">THE EDITORIAL LIBRARY</span>
-                <h3 id="home-latest-title-fallback">The next discovery starts here.</h3>
-                <p>Explore the publication&apos;s reading room and return as new editions are released.</p>
-                <Link className="home-text-link" href="/issues">Explore the issue archive <span>↗</span></Link>
-              </>
-            )}
+          <div className="oo-home-reading-copy">
+            {latestIssue ? <>
+              <span className="oo-home-meta">ISSUE {issueLabel} · {formatPublicationDate(latestIssue.publication_date)}</span>
+              <h3>{latestIssue.title}</h3><p>{latestIssue.description}</p>
+              <Link className="oo-home-text-link" href="/latest">Read the latest edition ↗</Link>
+              <p className="oo-home-small-note">Find earlier editions in the <Link href="/issues">complete issue archive</Link>.</p>
+            </> : <>
+              <span className="oo-home-meta">THE EDITORIAL LIBRARY</span>
+              <h3>The next discovery starts here.</h3>
+              <p>Explore the reading room and return as new editions are released.</p>
+              <Link className="oo-home-text-link" href="/issues">Explore the issue archive ↗</Link>
+            </>}
           </div>
+          <aside className="oo-home-reading-index"><span>01</span><i /><small>READ<br />REFLECT<br />RETURN</small></aside>
         </div>
       </section>
 
-      <section className="home-departments" aria-labelledby="home-departments-title">
-        <div className="home-section-head">
-          <div>
-            <span className="home-eyebrow">THREE EDITORIAL DEPARTMENTS</span>
-            <h2 id="home-departments-title">Three ways to<br /><em>read discovery.</em></h2>
-          </div>
-          <p>Each department approaches the same great endeavour from a different direction: understanding the world through science.</p>
+      <section className="oo-home-special-promo" aria-labelledby="home-special-title">
+        <div className="oo-home-special-promo-art">
+          {/* Real NASA/ESA/STScI Pillars of Creation imagery; slow CSS camera move. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia09/pia09109/PIA09109.jpg?crop=faces%2Cfocalpoint&fit=clip&h=2571&w=2394" alt="" loading="lazy" />
         </div>
+        <div className="oo-home-special-promo-copy">
+          <span className="kicker">AN OCCASIONAL EDITION SERIES</span>
+          <h2 id="home-special-title">Some stories deserve<br /><em>their own universe.</em></h2>
+          <p>Special Issues give a subject the space for a deeper, more visual journey—published when the story calls for it, not to a fixed calendar.</p>
+          <Link href="/special-issues">Enter Special Issues <span aria-hidden="true">↗</span></Link>
+        </div>
+        <span className="oo-home-special-promo-index" aria-hidden="true">SPECIAL<br />01 — ∞</span>
+      </section>
 
-        <div className="home-department-grid">
+      <section className="oo-home-departments" aria-labelledby="home-departments-title">
+        <div className="oo-home-section-heading">
+          <div><span className="kicker">THE THREE EDITORIAL DEPARTMENTS</span><h2 id="home-departments-title">Three windows.<br /><em>One expanding universe.</em></h2></div>
+          <p>Choose a path into discovery. Each department has its own focus, source monitor and growing editorial archive.</p>
+        </div>
+        <div className="oo-home-department-grid">
           {departments.map((department) => (
-            <Link className={`home-department-card ${department.className}`} href={department.href} key={department.number}>
-              <div
-                className="home-department-image"
-                style={{ backgroundImage: `url("${department.image}")` }}
-                role="img"
-                aria-label={department.imageAlt}
-              />
-              <div className="home-department-shade" />
-              <div className="home-department-top">
-                <span>{department.number} / {department.label}</span>
-                <span aria-hidden="true">↗</span>
+            <Link className={"oo-home-department oo-home-department-" + department.number} href={department.href} key={department.number}>
+              <div className="oo-home-department-image">
+                {department.image ? <img src={department.image.imageUrl} alt="" loading="lazy" decoding="async" /> : <div className="oo-home-department-fallback">{department.fallback}</div>}
+                <span className="oo-home-image-index">{department.number} / 03</span>
               </div>
-              <div className="home-department-copy">
-                <h3>{department.title}</h3>
-                <p>{department.description}</p>
-                <span className="home-department-action">{department.action} <b>↗</b></span>
+              <div className="oo-home-department-copy">
+                <span>{department.eyebrow}</span><h3>{department.title}</h3><p>{department.description}</p>
+                <b>{department.action} <i>↗</i></b>
               </div>
-              <small className="home-department-credit">{department.credit}</small>
+              {department.image && <small className="oo-home-image-credit">NASA Image and Video Library · {department.image.title}</small>}
             </Link>
           ))}
         </div>
       </section>
 
-      <section className="home-destinations" aria-labelledby="home-destinations-title">
-        <div className="home-section-head">
-          <div>
-            <span className="home-eyebrow">EXPLORE THE PUBLICATION</span>
-            <h2 id="home-destinations-title">Find your next<br /><em>point of entry.</em></h2>
-          </div>
-          <p>Read a feature, inspect the data, explore the sky or settle into an edition. The journey is yours to shape.</p>
+      <section className="oo-home-book" aria-labelledby="home-book-title">
+        <div className="oo-home-book-art">
+          <div className="oo-home-book-orbit oo-home-book-orbit-one" />
+          <div className="oo-home-book-orbit oo-home-book-orbit-two" />
+          <a href={publicationBook.link} target="_blank" rel="noopener noreferrer" aria-label="View Tapestry of Worlds book listing on Pothi">
+            <img src={publicationBook.cover} alt="Cover of Tapestry of Worlds: Beyond Solar System and Universe by Adarsh Kanojia and Rishi K. Pal" loading="lazy" />
+          </a>
+          <span className="oo-home-book-art-caption">A BOOK FROM OUR EDITORIAL UNIVERSE</span>
         </div>
-        <div className="home-destination-grid">
-          {destinations.map((destination) => (
-            <Link className="home-destination-card" href={destination.href} key={destination.number}>
-              <span className="home-destination-number">{destination.number}</span>
-              <span className="home-eyebrow">{destination.label}</span>
-              <h3>{destination.title}</h3>
-              <p>{destination.description}</p>
-              <span className="home-destination-action">{destination.action} <b>↗</b></span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="home-editorial-promise" aria-labelledby="home-promise-title">
-        <div className="home-promise-art">
-          <span>ONE SMALL PATCH OF SKY.</span>
-          <strong>THOUSANDS<br />OF GALAXIES.</strong>
-          <a href="https://science.nasa.gov/image-detail/amf-pia12110/" target="_blank" rel="noopener noreferrer">Image: NASA · Hubble Deep Field ↗</a>
-        </div>
-        <div className="home-promise-copy">
-          <span className="home-eyebrow">OUR EDITORIAL PROMISE</span>
-          <h2 id="home-promise-title">A sense of wonder.<br /><em>A standard of care.</em></h2>
-          <p>
-            The scale of the cosmos invites extraordinary imagination. Our responsibility is
-            to keep that imagination connected to what observations, research and careful
-            reasoning can support.
-          </p>
-          <div className="home-promise-principles">
-            <div><span>01</span><strong>Curiosity</strong><small>Ask questions worth pursuing.</small></div>
-            <div><span>02</span><strong>Evidence</strong><small>Show what supports the story.</small></div>
-            <div><span>03</span><strong>Perspective</strong><small>Make room for context and uncertainty.</small></div>
-          </div>
-          <Link className="home-text-link" href="/editorial-standards">Read our editorial standards <span>↗</span></Link>
+        <div className="oo-home-book-copy">
+          <span className="kicker">FEATURED PUBLICATION · TAPESTRY OF WORLDS</span>
+          <h2 id="home-book-title">A journey from<br /><em>nearby worlds to infinity.</em></h2>
+          <p className="oo-home-book-subtitle">“{publicationBook.subtitle}”</p>
+          <p><em>Tapestry of Worlds: Beyond Solar System and Universe</em> explores our Solar System, distant galaxies and deeper questions about black holes, time and the nature of the cosmos—bringing scientific explanation together with visual storytelling and mathematical ideas.</p>
+          <div className="oo-home-book-byline"><span>AUTHORS</span><strong>Adarsh Kanojia <i>&amp;</i> Rishi K. Pal</strong></div>
+          <div className="oo-home-book-facts"><span><b>269</b> PAGES</span><span><b>8 × 11</b> INCHES</span><span><b>ENGLISH</b> PAPERBACK</span></div>
+          <a className="oo-home-book-link" href={publicationBook.link} target="_blank" rel="noopener noreferrer">View the book listing ↗</a>
+          <small>Cover displayed from the published book listing. Book details and availability are maintained by the publisher.</small>
         </div>
       </section>
 
-      <section className="home-dispatch">
-        <div>
-          <span className="home-eyebrow">THE ORBIT &amp; ORIGIN DISPATCH</span>
-          <h2>Stay curious.<br /><em>Keep looking up.</em></h2>
-          <p>Receive new editions and carefully selected scientific stories, delivered with the same care that goes into every issue.</p>
+      <section className="oo-home-observatory" aria-labelledby="home-observatory-title">
+        <div className="oo-home-observatory-copy">
+          <span className="kicker">BEYOND THE PAGE · THE SCIENCE DESK</span>
+          <h2 id="home-observatory-title">Explore the evidence.<br /><em>Not just the story.</em></h2>
+          <p>Move from reading into exploration with interactive tools, public scientific archives and a sky atlas. The aim is to keep original sources close to the ideas they support.</p>
         </div>
-        <div className="home-dispatch-action">
-          <Link className="home-dispatch-button" href="/subscribe">Join the readership <span>↗</span></Link>
-          <small>Thoughtful science. No noise.</small>
+        <div className="oo-home-tools">
+          <Link href="/observatory"><span>01 / RESEARCH WORKBENCH</span><strong>Science Observatory</strong><small>NASA, ESA, JPL, USGS, arXiv and scientific data tools.</small><b>Enter the observatory ↗</b></Link>
+          <Link href="/sky-explorer"><span>02 / THE CELESTIAL ATLAS</span><strong>Sky Explorer</strong><small>Explore the Solar System, stars, nebulae and galaxies.</small><b>Explore the sky ↗</b></Link>
+          <Link href="/articles"><span>03 / THE EDITORIAL DESK</span><strong>Articles &amp; essays</strong><small>Read explanations, reporting and perspectives from the publication.</small><b>Browse articles ↗</b></Link>
+          <Link href="/issues"><span>04 / THE READING ROOM</span><strong>Issue archive</strong><small>Return to every published edition and its original context.</small><b>Browse editions ↗</b></Link>
         </div>
+      </section>
+
+      <section className="oo-home-aims" aria-labelledby="home-aims-title">
+        <div className="oo-home-aims-heading"><span className="kicker">OUR NORTH STAR</span><h2 id="home-aims-title">Curiosity with direction.<br /><em>Ambition with responsibility.</em></h2></div>
+        <div className="oo-home-aims-grid">
+          <article><span>01</span><h3>Make science enterable.</h3><p>Explain difficult subjects clearly without removing the depth that makes them worth exploring.</p></article>
+          <article><span>02</span><h3>Keep evidence visible.</h3><p>Link back to research, distinguish preprints from peer-reviewed work and acknowledge uncertainty.</p></article>
+          <article><span>03</span><h3>Build a lasting record.</h3><p>Connect discoveries across astronomy, technology and the wider scientific enterprise.</p></article>
+        </div>
+        <Link href="/about" className="oo-home-text-link">Discover our aims and story ↗</Link>
+      </section>
+
+      <section className="oo-home-dispatch">
+        <div><span className="kicker">THE ORBIT &amp; ORIGIN DISPATCH</span><h2>Stay curious.<br /><em>Keep looking up.</em></h2><p>Receive new editions and carefully selected scientific stories, delivered with care and source-led context.</p></div>
+        <div><Link href="/subscribe">Join the readership <span>↗</span></Link><small>Thoughtful science. No noise.</small></div>
       </section>
     </main>
   );

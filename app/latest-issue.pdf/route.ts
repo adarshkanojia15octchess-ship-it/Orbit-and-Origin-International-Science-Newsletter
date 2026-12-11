@@ -12,6 +12,7 @@ export async function GET() {
       .from("issues")
       .select("pdf_url")
       .eq("status", "published")
+      .eq("edition_type", "standard")
       .order("publication_date", { ascending: false })
       .order("issue_number", { ascending: false })
       .limit(1)

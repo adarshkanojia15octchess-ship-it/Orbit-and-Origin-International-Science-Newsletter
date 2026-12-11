@@ -201,3 +201,12 @@ Scheduled publication requires `CRON_SECRET` in the deployment environment and a
 ## Subscriber management and Resend campaigns
 
 The private Founder Workspace includes paginated subscriber management, privacy-conscious CSV export and confirmed deletion, plus a Resend campaign desk with test sends, signed webhooks, bounce/complaint handling, and a durable PostgreSQL delivery queue. Apply `supabase/migrations/007_newsletter_campaign_operations.sql` and follow [the operations guide](docs/newsletter-operations.md) for Vercel secrets, the Resend webhook and the Supabase Vault + pg_cron worker schedule. Real campaigns remain disabled until all server-side delivery configuration is present.
+
+
+## Special Issues
+
+Special Issues are an occasional editorial format, separate from the regular issue cycle. They use the same private draft, PDF/cover validation, scheduling, publishing and reader experience as regular editions, but are classified with `issues.edition_type = 'special'`.
+
+Apply the additive migration `supabase/migrations/008_special_issue_edition_type.sql`. In the Founder Workspace, choose **Special Issue** in the Edition type field when uploading or editing an edition. Drafts stay private; published Special Issues appear at `/special-issues`, while the regular archive and homepage latest-edition feature continue to show regular issues only.
+
+The Special Issues landing page uses credited NASA/ESA/STScI imagery with a slow CSS zoom. Motion is disabled for readers who request reduced motion. No generated cover artwork is used.

@@ -11,6 +11,7 @@ export async function GET(request: Request) {
       .from("issues")
       .select("id")
       .eq("status", "published")
+      .eq("edition_type", "standard")
       .order("publication_date", { ascending: false })
       .order("issue_number", { ascending: false })
       .limit(1)

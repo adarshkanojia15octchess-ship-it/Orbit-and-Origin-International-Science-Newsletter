@@ -105,6 +105,7 @@ export default async function FounderWorkspacePage({
         </div>
         <div className="oo-founder-hero-actions">
           <Link className="oo-founder-quiet-link" href="/issues" target="_blank">View public archive ↗</Link>
+          <Link className="oo-founder-quiet-link" href="/special-issues" target="_blank">View Special Issues ↗</Link>
           <form action={signOutAdmin}><button type="submit">Sign out</button></form>
         </div>
       </header>
@@ -165,7 +166,7 @@ export default async function FounderWorkspacePage({
                   {coverUrl ? <div className="oo-founder-cover-image" role="img" aria-label={`Cover artwork for Issue ${issue.issue_number}: ${issue.title}`} style={{ backgroundImage: `url("${coverUrl.replaceAll('"', "%22")}")` }}/> : <div className="oo-founder-cover-placeholder"><span>ORBIT &amp; ORIGIN</span><strong>{String(issue.issue_number).padStart(3, "0")}</strong></div>}
                 </div>
                 <div className="oo-founder-issue-content">
-                  <div className="oo-founder-issue-topline"><span className="kicker">ISSUE {String(issue.issue_number).padStart(3, "0")}</span><span className={`oo-founder-status oo-founder-status-${issue.status}`}>{statusLabels[issue.status] || issue.status}</span></div>
+                  <div className="oo-founder-issue-topline"><span className="kicker">{issue.edition_type === "special" ? "SPECIAL ISSUE" : "ISSUE " + String(issue.issue_number).padStart(3, "0")}</span><span className={`oo-founder-status oo-founder-status-${issue.status}`}>{statusLabels[issue.status] || issue.status}</span></div>
                   <h3>{issue.title}</h3><p>{issue.description}</p>
                   <dl className="oo-founder-issue-meta">
                     <div><dt>Publication date</dt><dd>{dateLabel(issue.publication_date)}</dd></div>
@@ -174,12 +175,13 @@ export default async function FounderWorkspacePage({
                   </dl>
                   <div className="oo-founder-asset-links">
                     {pdfUrl ? <a href={pdfUrl} target="_blank" rel="noreferrer">Open PDF ↗</a> : <span>PDF preview unavailable</span>}
-                    {issue.status === "published" && <Link href={`/issues/${issue.issue_number}`} target="_blank">Open public edition ↗</Link>}
+                    {issue.status === "published" && <Link href={issue.edition_type === "special" ? `/reader/${issue.id}` : `/issues/${issue.issue_number}`} target="_blank">Open public edition ↗</Link>}
                   </div>
                   <details className="oo-founder-edit-details">
                     <summary>Edit edition details</summary>
                     <form action={updateIssue}>
                       <input type="hidden" name="return_to" value="/founder/portal"/><input type="hidden" name="issue_id" value={issue.id}/>
+                      <label className="form-field">Edition type<select name="edition_type" defaultValue={issue.edition_type || "standard"}><option value="standard">Regular issue</option><option value="special">Special Issue</option></select></label>
                       <label className="form-field">Title<input name="title" defaultValue={issue.title} minLength={3} maxLength={160} required/></label>
                       <label className="form-field">Description<textarea name="description" defaultValue={issue.description} minLength={10} maxLength={2000} rows={3} required/></label>
                       <label className="form-field">Publication date<input type="date" name="publication_date" defaultValue={issue.publication_date} required/></label>

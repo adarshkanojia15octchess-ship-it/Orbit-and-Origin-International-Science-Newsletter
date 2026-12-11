@@ -14,6 +14,7 @@ import {
 
 const issueSchema = z.object({
   issue_number: z.coerce.number().int().positive().max(999999),
+  edition_type: z.enum(["standard", "special"]).default("standard"),
   title: z.string().trim().min(3).max(160),
   description: z.string().trim().min(10).max(2000),
   publication_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
@@ -46,6 +47,7 @@ export async function createIssue(formData: FormData) {
     title: formData.get("title"),
     description: formData.get("description"),
     publication_date: formData.get("publication_date"),
+    edition_type: formData.get("edition_type") || "standard",
     departments: formData.getAll("departments"),
   });
   if (!parsed.success) redirectToDashboard(formData, "error=details");
@@ -89,6 +91,7 @@ export async function createIssue(formData: FormData) {
     slug,
     description: parsed.data.description,
     publication_date: parsed.data.publication_date,
+    edition_type: parsed.data.edition_type,
     departments: parsed.data.departments,
     pdf_url: pdfPath,
     cover_image_url: coverPath,
@@ -102,6 +105,7 @@ export async function createIssue(formData: FormData) {
 
   revalidatePath("/");
   revalidatePath("/issues");
+  revalidatePath("/special-issues");
   revalidatePath("/founder/portal");
   redirectToDashboard(formData, "created=1");
 }
@@ -253,6 +257,7 @@ export async function publishIssue(formData: FormData) {
   }
   revalidatePath("/");
   revalidatePath("/issues");
+  revalidatePath("/special-issues");
   revalidatePath("/latest-issue");
   revalidatePath(`/issues/${issue.issue_number}`);
   revalidatePath("/founder/portal");
@@ -262,6 +267,7 @@ export async function publishIssue(formData: FormData) {
 
 const issueEditSchema = z.object({
   issue_id: z.string().uuid(),
+  edition_type: z.enum(["standard", "special"]).default("standard"),
   title: z.string().trim().min(3).max(160),
   description: z.string().trim().min(10).max(2000),
   publication_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
@@ -272,6 +278,7 @@ export async function updateIssue(formData: FormData) {
   if (!context) redirect("/admin/login");
   const parsed = issueEditSchema.safeParse({
     issue_id: formData.get("issue_id"),
+    edition_type: formData.get("edition_type") || "standard",
     title: formData.get("title"),
     description: formData.get("description"),
     publication_date: formData.get("publication_date"),
@@ -290,6 +297,7 @@ export async function updateIssue(formData: FormData) {
     title: parsed.data.title,
     description: parsed.data.description,
     publication_date: parsed.data.publication_date,
+    edition_type: parsed.data.edition_type,
     slug,
     updated_at: new Date().toISOString(),
   }).eq("id", parsed.data.issue_id);
@@ -297,6 +305,7 @@ export async function updateIssue(formData: FormData) {
 
   revalidatePath("/");
   revalidatePath("/issues");
+  revalidatePath("/special-issues");
   revalidatePath("/latest-issue");
   revalidatePath(`/issues/${issue.issue_number}`);
   redirectToDashboard(formData, "updated=1");
@@ -463,6 +472,7 @@ export async function unpublishIssue(formData: FormData) {
 
   revalidatePath("/");
   revalidatePath("/issues");
+  revalidatePath("/special-issues");
   revalidatePath("/latest-issue");
   revalidatePath(`/issues/${issue.issue_number}`);
   redirectToDashboard(formData, "unpublished=1");
@@ -482,6 +492,7 @@ export async function createIssueRecord(formData: FormData): Promise<{ ok: boole
     title: formData.get("title"),
     description: formData.get("description"),
     publication_date: formData.get("publication_date"),
+    edition_type: formData.get("edition_type") || "standard",
     departments: formData.getAll("departments"),
   });
   if (!parsed.success) return { ok: false, message: "Check the issue number, title, description, date and selected departments." };
@@ -513,6 +524,7 @@ export async function createIssueRecord(formData: FormData): Promise<{ ok: boole
     slug,
     description: parsed.data.description,
     publication_date: parsed.data.publication_date,
+    edition_type: parsed.data.edition_type,
     departments: parsed.data.departments,
     pdf_url: pdfPath,
     cover_image_url: coverPath,
@@ -530,6 +542,7 @@ export async function createIssueRecord(formData: FormData): Promise<{ ok: boole
 
   revalidatePath("/");
   revalidatePath("/issues");
+  revalidatePath("/special-issues");
   revalidatePath("/founder/portal");
   return { ok: true };
 }
