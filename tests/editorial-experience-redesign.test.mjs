@@ -17,7 +17,8 @@ test("homepage uses the self-hosted Hubble middle-half cut without player chrome
   assert.ok(hero.includes("document.visibilityState"));
   assert.ok(css.includes(".home-hero-video { pointer-events:none; }"));
   assert.ok(css.includes(".home-hero-video { display:none!important; }"));
-  assert.doesNotMatch(hero, /youtube|iframe|<audio|controls=|track /i);
+  assert.ok(hero.includes("controls={false}"));
+  assert.doesNotMatch(hero, /youtube|iframe|<audio|<track/i);
 });
 
 test("homepage replaces animated source and orbit decorations with credited photography", async () => {
