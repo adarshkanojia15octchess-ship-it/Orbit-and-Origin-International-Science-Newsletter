@@ -185,7 +185,7 @@ export default async function SpecialIssuesPage() {
       <section className="oo-special-v2-regular-link">
         <div>
           <span className="oo-special-v2-kicker">THE REGULAR PUBLISHING CYCLE</span>
-          <h2>Curiosity doesn't<br /><em>stop here.</em></h2>
+          <h2>Curiosity goes<br /><em>further.</em></h2>
           <p>Explore the regular issue archive for the latest editions and the full publishing record.</p>
           <Link href="/issues">Go to the issue archive <span aria-hidden="true">↗</span></Link>
         </div>
