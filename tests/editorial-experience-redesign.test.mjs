@@ -83,11 +83,21 @@ test("new editorial experiences include mobile and reduced-motion treatments", a
   assert.match(css, /@media\(prefers-reduced-motion:\s*reduce\)[\s\S]*?\.home-hero-video\s*\{\s*display:\s*none/);
 });
 
+test("Hubble fallback background and video poster use the same ESA montage still", async () => {
+  const hero = await read("components/home-cinematic-hero.tsx");
+  const css = await read("app/globals.css");
+  const poster = "https://www.esa.int/var/esa/storage/images/esa_multimedia/images/2020/04/thirty_years_of_hubble_space_telescope_without_title/21980292-2-eng-GB/Thirty_years_of_hubble_space_telescope_without_title.jpg";
+  assert.ok(hero.includes('poster="' + poster + '"'));
+  assert.ok(css.includes('url("' + poster + '")'));
+  assert.doesNotMatch(css, /i\\.ytimg\\.com|home-hero-youtube-(?:wrap|frame)/i);
+  assert.ok(hero.includes("controls={false}"));
+});
+
 test("Hubble film stays caption-free in the hero and credits are placed in the site footer", async () => {
   const hero = await read("components/home-cinematic-hero.tsx");
   const layout = await read("app/layout.tsx");
   assert.doesNotMatch(hero, /home-hero-media-credit|home-hero-silent-mark|STScI|NASA, ESA/);
   assert.match(layout, /footer-hubble-credit/);
   assert.match(layout, /The Hubble Space Telescope: Three Decades of Discovery/);
-  assert.match(layout, /NASA, ESA, D\\. Player, J\\. DePasquale, and M\\. Carruthers \\(STScI\\)/);
+  assert.ok(layout.includes("NASA, ESA, D. Player, J. DePasquale, and M. Carruthers (STScI)"));
 });
