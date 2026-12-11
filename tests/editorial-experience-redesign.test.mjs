@@ -75,3 +75,60 @@ test("new editorial experiences include mobile and reduced-motion treatments", a
   assert.match(css, /@media\(max-width:620px\)[\s\S]*?\.oo-home-photo-essay-grid/);
   assert.match(css, /@media\(prefers-reduced-motion:\s*reduce\)[\s\S]*?\.home-hero-video\s*\{\s*display:\s*none/);
 });
+
+test("Tapestry of Worlds keeps its original book-cover asset while adding a visual astronomy gallery", async () => {
+  const page = await read("app/departments/[slug]/page.tsx");
+  const css = await read("app/globals.css");
+  assert.match(page, /const bookCover = ["']\/images\/tapestry-of-worlds-cover\.webp["']/);
+  assert.match(page, /<img src=\{bookCover\} alt=/);
+  assert.match(page, /function TapestryGallery/);
+  assert.match(page, /TapestryGallery items=\{departmentImages\}/);
+  assert.match(css, /\.oo-dept-tapestry-gallery/);
+  assert.match(css, /\.oo-dept-book-cover img\s*\{[^}]*object-fit:\s*contain/);
+});
+
+test("Frontier Tech and the Universal Record have distinct visual editorial modules", async () => {
+  const page = await read("app/departments/[slug]/page.tsx");
+  const css = await read("app/globals.css");
+  assert.match(page, /FrontierGallery items=\{departmentImages\}/);
+  assert.match(page, /UniversalRecordMethod/);
+  assert.match(css, /\.oo-dept-frontier-card figure img/);
+  assert.match(css, /\.oo-dept-record-method-grid/);
+});
+
+test("Sky Explorer uses NASA archive photography in its cosmic-neighbourhood sequence", async () => {
+  const page = await read("app/sky-explorer/page.tsx");
+  const client = await read("app/sky-explorer/sky-explorer-client.tsx");
+  const css = await read("app/globals.css");
+  assert.match(page, /searchNasaImage/);
+  assert.match(page, /neighbourhoodImages/);
+  assert.match(client, /neighbourhoodImages\[0\]/);
+  assert.match(client, /neighbourhoodImages\[3\]/);
+  assert.match(client, /oo-sky-neighbourhood-image/);
+  assert.match(css, /\.oo-sky-data-grid article/);
+  assert.match(css, /\.oo-sky-viewer-frame iframe/);
+});
+
+test("Science Observatory ends with five source-linked cosmic facts across increasing levels", async () => {
+  const page = await read("app/observatory/page.tsx");
+  const facts = await read("app/observatory/daily-cosmic-facts.tsx");
+  const css = await read("app/globals.css");
+  assert.match(page, /DailyCosmicFacts/);
+  assert.match(page, /export const dynamic = ["']force-dynamic["']/);
+  assert.match(facts, /const levels: Level\[\] = \[/);
+  assert.match(facts, /Foundation/);
+  assert.match(facts, /Core idea/);
+  assert.match(facts, /Intermediate/);
+  assert.match(facts, /Advanced/);
+  assert.match(facts, /Research frontier/);
+  assert.match(facts, /Asia\/Kolkata/);
+  assert.match(facts, /sourceUrl:/);
+  assert.match(facts, /searchNasaImage/);
+  assert.match(css, /\.oo-daily-cosmos-grid/);
+  assert.match(css, /\.oo-daily-fact-equation/);
+});
+
+test("Founder portrait remains the established local asset", async () => {
+  const about = await read("app/about/page.tsx");
+  assert.match(about, /src=["']\/images\/founder-portrait\.png["']/);
+});
