@@ -3473,3 +3473,728 @@ button:disabled { opacity:.35; cursor:not-allowed; }
 .oo-home-book-art>a:not(.oo-home-book-backdrop) { z-index:2; }
 .oo-home-book-art-caption { z-index:2; }
 
+/* --------------------------------------------------------------------------
+   PR 58 — deeper visual hierarchy for the departments, atlas and daily facts
+   -------------------------------------------------------------------------- */
+
+/* Department pages: cinematic image stages, stronger editorial rhythm. */
+.oo-department-editorial .oo-department-hero {
+  position:relative;
+  padding-bottom:clamp(34px,5vw,70px);
+}
+.oo-department-editorial .oo-department-hero-copy {
+  position:relative;
+  z-index:1;
+}
+.oo-department-editorial .oo-department-hero h1 {
+  text-wrap:balance;
+}
+.oo-department-editorial .oo-department-art {
+  overflow:hidden;
+  border:1px solid rgba(234,229,218,.2);
+  background:
+    radial-gradient(ellipse at 70% 24%,var(--dept-wash),transparent 55%),
+    #071321;
+  box-shadow:0 28px 70px rgba(0,0,0,.28);
+}
+.oo-department-editorial .oo-department-art>a {
+  border:0;
+}
+.oo-department-editorial .oo-department-art img {
+  display:block;
+  width:100%;
+  height:clamp(340px,42vw,630px);
+  object-fit:cover;
+  transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .9s ease;
+  filter:saturate(.88) contrast(1.04);
+}
+.oo-department-editorial .oo-department-art:hover img {
+  transform:scale(1.035);
+  filter:saturate(1.02) contrast(1.06);
+}
+.oo-department-editorial .oo-department-art figcaption {
+  padding:12px 16px;
+  background:linear-gradient(90deg,rgba(6,17,31,.98),rgba(6,17,31,.74));
+  color:#BBC6D0;
+}
+.oo-department-themes span {
+  background:linear-gradient(135deg,rgba(255,255,255,.025),transparent 70%);
+  border-bottom:1px solid rgba(234,229,218,.16);
+}
+.oo-dept-statement {
+  position:relative;
+  padding:clamp(54px,7vw,96px) 0;
+}
+.oo-dept-statement:after {
+  content:"";
+  position:absolute;
+  right:0;
+  bottom:0;
+  width:34%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--dept-accent),transparent);
+}
+.oo-dept-statement p {
+  max-width:1020px;
+  font-size:clamp(29px,4.2vw,58px);
+  line-height:1.12;
+  letter-spacing:-.025em;
+}
+.oo-dept-highlights {
+  gap:1px;
+  background:rgba(234,229,218,.12);
+  border:1px solid rgba(234,229,218,.13);
+}
+.oo-dept-highlights article {
+  position:relative;
+  min-height:230px;
+  padding:clamp(22px,3vw,38px);
+  background:linear-gradient(150deg,rgba(255,255,255,.045),rgba(7,19,34,.98) 72%);
+  transition:background .3s ease,transform .3s ease;
+}
+.oo-dept-highlights article:hover {
+  background:linear-gradient(150deg,var(--dept-wash),rgba(7,19,34,.98) 72%);
+}
+.oo-dept-highlights article>span {
+  color:var(--dept-accent);
+  letter-spacing:.16em;
+}
+.oo-dept-highlights h3 {
+  max-width:300px;
+  font-size:clamp(26px,3vw,38px);
+}
+.oo-dept-highlights p {
+  max-width:360px;
+  color:#AEBCC8;
+  line-height:1.85;
+}
+
+/* The existing book cover remains the same protected local asset and aspect. */
+.oo-dept-book-feature {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border:1px solid rgba(216,187,140,.24);
+  background:
+    radial-gradient(ellipse at 18% 48%,rgba(216,187,140,.17),transparent 34%),
+    linear-gradient(125deg,#122139 0%,#091625 58%,#071321 100%);
+  box-shadow:0 28px 75px rgba(0,0,0,.22);
+}
+.oo-dept-book-feature:before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:12px;
+  border:1px solid rgba(216,187,140,.11);
+  pointer-events:none;
+}
+.oo-dept-book-cover {
+  position:relative;
+  padding:clamp(12px,2vw,24px);
+  background:radial-gradient(ellipse at center,rgba(216,187,140,.16),transparent 70%);
+}
+.oo-dept-book-cover img {
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+  box-shadow:0 26px 70px rgba(0,0,0,.48);
+}
+.oo-dept-book-copy h2 {
+  text-wrap:balance;
+  font-size:clamp(36px,5vw,66px);
+}
+.oo-dept-book-copy>p:not(.oo-dept-book-quote) {
+  color:#C4CED7;
+  font-size:14px;
+  line-height:1.95;
+}
+.oo-dept-book-meta {
+  border-top:1px solid rgba(216,187,140,.2);
+  border-bottom:1px solid rgba(216,187,140,.2);
+}
+.oo-dept-book-meta span {
+  color:#AEBAC5;
+}
+.oo-dept-book-meta b {
+  color:var(--dept-accent);
+}
+
+/* Tapestry of Worlds: a three-scale visual atlas below the unchanged book cover. */
+.oo-dept-tapestry-gallery {
+  padding:clamp(62px,8vw,112px) 0;
+}
+.oo-dept-tapestry-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+  margin-top:30px;
+}
+.oo-dept-tapestry-card {
+  min-width:0;
+  border:1px solid rgba(216,187,140,.18);
+  background:linear-gradient(155deg,rgba(216,187,140,.07),rgba(8,21,37,.98) 54%);
+}
+.oo-dept-tapestry-card figure {
+  position:relative;
+  margin:0;
+  overflow:hidden;
+  background:#061321;
+}
+.oo-dept-tapestry-card figure>a {
+  display:block;
+  overflow:hidden;
+}
+.oo-dept-tapestry-card figure img {
+  display:block;
+  width:100%;
+  height:clamp(190px,21vw,310px);
+  object-fit:cover;
+  transition:transform .65s ease;
+}
+.oo-dept-tapestry-card:hover figure img {
+  transform:scale(1.04);
+}
+.oo-dept-tapestry-card figcaption {
+  position:absolute;
+  left:0;
+  bottom:0;
+  padding:28px 14px 10px;
+  width:100%;
+  color:#E7D2AB;
+  font-size:8px;
+  letter-spacing:.16em;
+  background:linear-gradient(transparent,rgba(3,10,19,.9));
+}
+.oo-dept-tapestry-card>div {
+  padding:20px 20px 23px;
+}
+.oo-dept-tapestry-card h3 {
+  margin:0 0 10px;
+  font-size:clamp(22px,2.3vw,30px);
+}
+.oo-dept-tapestry-card p {
+  min-height:78px;
+  color:#B7C3CE;
+  font-size:12px;
+  line-height:1.8;
+}
+.oo-dept-tapestry-card>div>a {
+  display:inline-block;
+  margin-top:8px;
+  color:#D8BB8C;
+  font-size:10px;
+  letter-spacing:.08em;
+}
+
+/* Frontier Tech: image-led engineering gallery with consistent captions. */
+.oo-dept-frontier-gallery {
+  padding:clamp(58px,7vw,98px) 0;
+  background:radial-gradient(ellipse at 82% 45%,rgba(112,166,190,.08),transparent 45%);
+}
+.oo-dept-frontier-card {
+  border:1px solid rgba(165,200,214,.2);
+  background:linear-gradient(145deg,rgba(165,200,214,.06),rgba(7,19,34,.96) 58%);
+}
+.oo-dept-frontier-card figure {
+  overflow:hidden;
+  background:#061321;
+}
+.oo-dept-frontier-card figure img {
+  width:100%;
+  height:clamp(200px,23vw,340px);
+  object-fit:cover;
+  transition:transform .7s ease;
+}
+.oo-dept-frontier-card:hover figure img {
+  transform:scale(1.035);
+}
+.oo-dept-frontier-card>div {
+  padding:clamp(18px,2.2vw,28px);
+}
+.oo-dept-frontier-card>div>span {
+  color:#A5C8D6;
+  letter-spacing:.16em;
+}
+.oo-dept-frontier-card h3 {
+  font-size:clamp(23px,2.5vw,32px);
+}
+.oo-dept-frontier-card p {
+  color:#B8C7D0;
+  font-size:13px;
+  line-height:1.8;
+}
+
+/* Universal Record: a visual method for tracing claims to their context. */
+.oo-dept-record-feature {
+  border:1px solid rgba(217,195,154,.16);
+  background:linear-gradient(125deg,rgba(217,195,154,.075),rgba(7,19,34,.98) 58%);
+}
+.oo-dept-record-method {
+  padding:clamp(52px,7vw,90px) 0;
+}
+.oo-dept-record-method>header {
+  margin-bottom:28px;
+}
+.oo-dept-record-method>header h2 {
+  margin:12px 0;
+  font-size:clamp(34px,4.5vw,58px);
+}
+.oo-dept-record-method>header h2 em {
+  color:var(--dept-accent);
+}
+.oo-dept-record-method-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  border:1px solid rgba(217,195,154,.18);
+  background:rgba(217,195,154,.11);
+  gap:1px;
+}
+.oo-dept-record-method-grid article {
+  min-height:188px;
+  padding:clamp(20px,3vw,34px);
+  background:#091827;
+}
+.oo-dept-record-method-grid span {
+  color:var(--dept-accent);
+  font-size:9px;
+  letter-spacing:.17em;
+}
+.oo-dept-record-method-grid h3 {
+  font-size:clamp(23px,2.3vw,30px);
+}
+.oo-dept-record-method-grid p {
+  color:#B9C3CC;
+  font-size:12px;
+  line-height:1.85;
+}
+
+/* Sky Explorer lower sections: photographic neighbourhood steps and deeper mission frames. */
+.oo-sky-neighbourhood {
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 85% 8%,rgba(91,129,166,.13),transparent 32%),
+    linear-gradient(180deg,#0B1B2E 0%,#071421 100%);
+}
+.oo-sky-neighbourhood-step {
+  min-width:0;
+  padding:0 0 22px;
+  overflow:hidden;
+  border:1px solid rgba(234,229,218,.15);
+  background:linear-gradient(155deg,rgba(255,255,255,.045),rgba(7,19,34,.98) 72%);
+}
+.oo-sky-neighbourhood-step>span,
+.oo-sky-neighbourhood-step>h3,
+.oo-sky-neighbourhood-step>p,
+.oo-sky-neighbourhood-step>small:last-child {
+  margin-left:20px;
+  margin-right:20px;
+}
+.oo-sky-neighbourhood-step>span {
+  display:block;
+  padding-top:20px;
+}
+.oo-sky-neighbourhood-image {
+  display:block;
+  position:relative;
+  margin-top:15px;
+  overflow:hidden;
+  background:#061321;
+}
+.oo-sky-neighbourhood-image img {
+  display:block;
+  width:100%;
+  height:clamp(150px,17vw,230px);
+  object-fit:cover;
+  transition:transform .7s ease,filter .7s ease;
+  filter:saturate(.85) contrast(1.04);
+}
+.oo-sky-neighbourhood-image:hover img {
+  transform:scale(1.04);
+  filter:saturate(1.05);
+}
+.oo-sky-neighbourhood-image small {
+  position:absolute;
+  bottom:0;
+  right:0;
+  padding:8px 11px;
+  color:#E5D0A7;
+  background:rgba(4,13,24,.84);
+  font-size:8px;
+  letter-spacing:.16em;
+}
+.oo-sky-neighbourhood-step h3 {
+  margin-top:18px;
+  font-size:clamp(25px,2.8vw,36px);
+}
+.oo-sky-neighbourhood-step p {
+  color:#B7C3CE;
+  line-height:1.85;
+}
+.oo-sky-neighbourhood-closing {
+  border-left:2px solid #BDA678;
+  background:linear-gradient(90deg,rgba(213,183,127,.09),transparent 80%);
+}
+.oo-sky-missions {
+  background:linear-gradient(180deg,#071321,#0B1B2D);
+}
+.oo-sky-viewer-tabs {
+  gap:8px;
+}
+.oo-sky-viewer-tabs button {
+  border:1px solid rgba(234,229,218,.17);
+  background:rgba(15,34,54,.92);
+  color:#C4D0DA;
+  transition:background .2s ease,border-color .2s ease,color .2s ease;
+}
+.oo-sky-viewer-tabs button.active {
+  border-color:rgba(213,183,127,.7);
+  background:rgba(213,183,127,.13);
+  color:#F4E5C6;
+}
+.oo-sky-viewer-frame {
+  border:1px solid rgba(213,183,127,.25);
+  background:#030B15;
+  box-shadow:0 22px 64px rgba(0,0,0,.28);
+}
+.oo-sky-viewer-frame iframe {
+  display:block;
+  min-height:620px;
+}
+.oo-sky-viewer-footer {
+  border:1px solid rgba(234,229,218,.13);
+  border-top:0;
+  background:linear-gradient(120deg,#10243A,#091827);
+}
+.oo-sky-data-section {
+  background:
+    radial-gradient(ellipse at 15% 12%,rgba(97,142,179,.1),transparent 30%),
+    #091827;
+}
+.oo-sky-data-grid article {
+  position:relative;
+  min-height:260px;
+  padding:clamp(22px,3vw,34px);
+  overflow:hidden;
+  border:1px solid rgba(234,229,218,.15);
+  background:linear-gradient(148deg,rgba(255,255,255,.05),rgba(7,19,34,.98) 66%);
+}
+.oo-sky-data-grid article:after {
+  position:absolute;
+  content:"";
+  width:140px;
+  height:140px;
+  right:-55px;
+  bottom:-62px;
+  border:1px solid rgba(213,183,127,.22);
+  border-radius:50%;
+  box-shadow:0 0 0 18px rgba(213,183,127,.025),0 0 0 38px rgba(213,183,127,.018);
+  pointer-events:none;
+}
+.oo-sky-data-grid article h3 {
+  font-size:clamp(25px,2.7vw,35px);
+}
+.oo-sky-data-grid article p {
+  color:#B8C4CF;
+  line-height:1.85;
+}
+.oo-sky-data-grid article a {
+  position:relative;
+  z-index:1;
+  color:#D5B77F;
+}
+.oo-sky-sources {
+  background:#061321;
+  border-top:1px solid rgba(234,229,218,.12);
+}
+
+/* About / Founder remains recognisable; only the presentation receives a final polish. */
+.oo-about-founder-editorial {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  padding:clamp(24px,4vw,54px);
+  border:1px solid rgba(213,183,127,.21);
+  background:
+    radial-gradient(ellipse at 18% 42%,rgba(213,183,127,.09),transparent 42%),
+    linear-gradient(120deg,#11243A,#071321 76%);
+}
+.oo-about-founder-editorial .oo-about-founder-art {
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(245,241,232,.2);
+  background:#06111F;
+  box-shadow:0 20px 54px rgba(0,0,0,.32);
+}
+.oo-about-founder-editorial .oo-about-founder-art img {
+  display:block;
+  width:100%;
+  max-height:520px;
+  object-fit:cover;
+  object-position:center top;
+  filter:saturate(.94);
+}
+.oo-about-founder-editorial .oo-about-founder-art>span {
+  display:block;
+  padding:12px 15px;
+  color:#E4D0A9;
+  background:rgba(4,13,24,.94);
+  font-size:9px;
+  letter-spacing:.16em;
+}
+.oo-about-founder-editorial .oo-about-founder-copy h2 {
+  text-wrap:balance;
+}
+.oo-about-founder-editorial .oo-about-founder-copy p {
+  color:#C4CED7;
+}
+
+/* Daily Cosmos — a five-level, image-led science column at the end of Observatory. */
+.oo-daily-cosmos {
+  position:relative;
+  overflow:hidden;
+  margin-top:clamp(58px,7vw,104px);
+  padding:clamp(48px,7vw,96px) clamp(20px,6vw,88px) clamp(52px,7vw,100px);
+  border-top:1px solid rgba(213,183,127,.22);
+  background:
+    radial-gradient(ellipse at 86% 12%,rgba(92,130,168,.18),transparent 36%),
+    radial-gradient(ellipse at 8% 74%,rgba(213,183,127,.07),transparent 38%),
+    linear-gradient(145deg,#0D2136 0%,#071321 62%,#06101D 100%);
+}
+.oo-daily-cosmos-heading {
+  max-width:1500px;
+  margin:0 auto clamp(30px,4vw,50px);
+  display:grid;
+  grid-template-columns:minmax(0,1.2fr) minmax(240px,.55fr);
+  gap:36px;
+  align-items:end;
+}
+.oo-daily-cosmos-heading h2 {
+  margin:15px 0 18px;
+  font-size:clamp(42px,6vw,82px);
+  letter-spacing:-.04em;
+  line-height:.99;
+}
+.oo-daily-cosmos-heading h2 em {
+  color:#D8BB8C;
+  font-weight:400;
+}
+.oo-daily-cosmos-heading>div:first-child>p {
+  max-width:720px;
+  color:#BCC8D2;
+  font-size:14px;
+  line-height:1.9;
+}
+.oo-daily-cosmos-date {
+  display:grid;
+  gap:10px;
+  padding:22px 24px;
+  border:1px solid rgba(213,183,127,.26);
+  background:linear-gradient(145deg,rgba(213,183,127,.11),rgba(7,19,34,.72));
+}
+.oo-daily-cosmos-date span,
+.oo-daily-cosmos-date small {
+  color:#D8BB8C;
+  font-size:8px;
+  letter-spacing:.18em;
+}
+.oo-daily-cosmos-date strong {
+  font-family:var(--oo-serif);
+  font-size:clamp(22px,2.6vw,30px);
+  font-weight:400;
+  line-height:1.25;
+}
+.oo-daily-cosmos-grid {
+  max-width:1500px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+  align-items:stretch;
+}
+.oo-daily-fact {
+  min-width:0;
+  display:grid;
+  grid-template-columns:minmax(155px,.75fr) minmax(0,1.25fr);
+  border:1px solid rgba(234,229,218,.14);
+  background:linear-gradient(130deg,rgba(255,255,255,.045),rgba(7,19,34,.97) 64%);
+  box-shadow:0 16px 44px rgba(0,0,0,.18);
+}
+.oo-daily-fact-5 {
+  grid-column:1/-1;
+  grid-template-columns:minmax(240px,.7fr) minmax(0,1.3fr);
+  border-color:rgba(213,183,127,.28);
+  background:linear-gradient(115deg,rgba(213,183,127,.1),rgba(7,19,34,.98) 58%);
+}
+.oo-daily-fact-art {
+  position:relative;
+  min-height:100%;
+  margin:0;
+  overflow:hidden;
+  background:#061321;
+}
+.oo-daily-fact-art>a {
+  display:block;
+  height:100%;
+}
+.oo-daily-fact-art img {
+  display:block;
+  width:100%;
+  height:100%;
+  min-height:270px;
+  object-fit:cover;
+  transition:transform .7s ease,filter .7s ease;
+  filter:saturate(.86) contrast(1.05);
+}
+.oo-daily-fact:hover .oo-daily-fact-art img {
+  transform:scale(1.035);
+  filter:saturate(1.03);
+}
+.oo-daily-fact-art figcaption {
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:100%;
+  padding:30px 12px 11px;
+  color:#F1DDB7;
+  background:linear-gradient(transparent,rgba(2,9,17,.94));
+  font-size:8px;
+  letter-spacing:.15em;
+}
+.oo-daily-fact-fallback {
+  min-height:270px;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:18px;
+  background:radial-gradient(ellipse at 50% 42%,#304A63,#10243A 58%,#061321);
+  color:#E5D4B4;
+}
+.oo-daily-fact-fallback span {
+  font-size:8px;
+  letter-spacing:.18em;
+}
+.oo-daily-fact-fallback strong {
+  font-family:var(--oo-serif);
+  font-size:70px;
+  font-weight:400;
+}
+.oo-daily-fact-copy {
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  padding:clamp(18px,2.5vw,30px);
+}
+.oo-daily-fact-level {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.oo-daily-fact-level span {
+  color:#D8BB8C;
+  font-size:8px;
+  letter-spacing:.16em;
+}
+.oo-daily-fact-level strong {
+  padding:5px 8px;
+  border:1px solid rgba(213,183,127,.2);
+  color:#C5D0D9;
+  font-size:9px;
+  font-weight:500;
+}
+.oo-daily-fact-descriptor {
+  margin:10px 0 4px;
+  color:#8296A8;
+  font-size:10px;
+  line-height:1.55;
+}
+.oo-daily-fact h3 {
+  margin:12px 0 12px;
+  font-size:clamp(22px,2.45vw,31px);
+  line-height:1.14;
+  letter-spacing:-.015em;
+}
+.oo-daily-fact-copy>p:not(.oo-daily-fact-descriptor) {
+  color:#C1CBD4;
+  font-size:12px;
+  line-height:1.8;
+}
+.oo-daily-fact-equation {
+  width:100%;
+  display:grid;
+  gap:6px;
+  margin:12px 0;
+  padding:12px 14px;
+  border-left:2px solid #D5B77F;
+  background:rgba(213,183,127,.075);
+}
+.oo-daily-fact-equation span {
+  color:#D8BB8C;
+  font-size:8px;
+  letter-spacing:.15em;
+}
+.oo-daily-fact-equation code {
+  color:#F4E7CC;
+  font-size:clamp(14px,1.6vw,19px);
+  white-space:normal;
+}
+.oo-daily-fact-context {
+  margin-top:auto;
+  color:#94A5B4!important;
+  font-size:11px!important;
+}
+.oo-daily-fact-source {
+  display:inline-block;
+  margin-top:12px;
+  color:#E3C894;
+  font-size:10px;
+  letter-spacing:.04em;
+  text-decoration:underline;
+  text-decoration-color:rgba(213,183,127,.42);
+  text-underline-offset:4px;
+}
+.oo-daily-cosmos-method {
+  max-width:1500px;
+  margin:24px auto 0;
+  padding-top:16px;
+  border-top:1px solid rgba(234,229,218,.12);
+  color:#8498A9;
+  font-size:10px;
+  line-height:1.7;
+}
+@media(max-width:980px) {
+  .oo-dept-tapestry-grid { grid-template-columns:1fr 1fr; }
+  .oo-dept-tapestry-card:last-child { grid-column:1/-1; }
+  .oo-daily-cosmos-grid { grid-template-columns:1fr; }
+  .oo-daily-fact-5 { grid-column:auto; }
+}
+@media(max-width:720px) {
+  .oo-dept-tapestry-grid { grid-template-columns:1fr; }
+  .oo-dept-tapestry-card:last-child { grid-column:auto; }
+  .oo-dept-tapestry-card figure img { height:230px; }
+  .oo-dept-record-method-grid { grid-template-columns:1fr; }
+  .oo-daily-cosmos-heading { grid-template-columns:1fr; }
+  .oo-daily-fact,
+  .oo-daily-fact-5 { grid-template-columns:1fr; }
+  .oo-daily-fact-art img,
+  .oo-daily-fact-fallback { height:210px; min-height:210px; }
+  .oo-daily-fact-art { min-height:210px; }
+  .oo-sky-viewer-frame iframe { min-height:480px; }
+}
+@media(max-width:560px) {
+  .oo-sky-neighbourhood-grid { gap:12px; }
+  .oo-sky-neighbourhood-image img { height:195px; }
+  .oo-daily-cosmos { padding-left:16px; padding-right:16px; }
+  .oo-daily-fact-copy { padding:20px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .oo-department-editorial .oo-department-art img,
+  .oo-dept-tapestry-card figure img,
+  .oo-dept-frontier-card figure img,
+  .oo-sky-neighbourhood-image img,
+  .oo-daily-fact-art img { transition:none!important; }
+}

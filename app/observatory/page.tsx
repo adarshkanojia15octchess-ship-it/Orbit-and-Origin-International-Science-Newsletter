@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import ObservatoryClient from "./observatory-client";
 import CosmicNeighborhood from "./cosmic-neighborhood";
+import DailyCosmicFacts from "./daily-cosmic-facts";
+
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export const metadata: Metadata = {
   title: "Science Observatory",
@@ -24,6 +28,7 @@ export default function ObservatoryPage() {
       </header>
       <ObservatoryClient />
       <CosmicNeighborhood />
+      <DailyCosmicFacts />
     </div>
   );
 }

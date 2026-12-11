@@ -1,6 +1,7 @@
 "use client";
 import {useMemo,useState} from "react";
 import { SKY_OBJECTS, skyObjectCategory, type SkyCategory } from "@/lib/sky-explorer/catalogue.mjs";
+import type { NasaImage } from "@/lib/science/nasa-images";
 
 const objects = SKY_OBJECTS;
 const categories: SkyCategory[] = ["All objects", "Solar System", "Stars", "Deep sky"];
@@ -11,7 +12,7 @@ const asteroids = "https://eyes.nasa.gov/apps/asteroids/#/watch/";
 const googleEarth = "https://earth.google.com/web/";
 type ViewerMode = "sky" | "solar" | "exoplanets" | "earth" | "asteroids";
 
-export default function SkyExplorer(){
+export default function SkyExplorer({ neighbourhoodImages = [] }: { neighbourhoodImages?: (NasaImage | null)[] }) {
 const [query,setQuery]=useState(""),[category,setCategory]=useState<SkyCategory>("All objects"),[mode,setMode]=useState<ViewerMode>("sky");
 const visible=useMemo(()=>objects.filter(o=>(category==="All objects"||skyObjectCategory(o)===category)&&(o.name+" "+o.kind+" "+o.place).toLowerCase().includes(query.toLowerCase())),[category,query]);
 return <main className="oo-sky-page">
@@ -21,10 +22,10 @@ return <main className="oo-sky-page">
 <div className="oo-sky-section-heading"><div><span className="oo-eyebrow">FROM OUR BOOK · TAPESTRY OF WORLDS</span><h2>Cosmic <em>neighbourhood.</em></h2></div><p>Our address begins on one small planet and opens outward—to a star system, a galaxy, and the vast structure of the Universe.</p></div>
 <div className="oo-sky-neighbourhood-intro"><span>OUR PLACE IN THE UNIVERSE</span><p>In <cite>Tapestry of Worlds: Beyond Solar System and Universe</cite>, the journey moves from the familiar worlds around the Sun to the Milky Way and the immense cosmic web beyond it. Each scale is part of the same story: the place we call home is connected to a much larger Universe.</p></div>
 <div className="oo-sky-neighbourhood-grid">
-<article className="oo-sky-neighbourhood-step"><span>01 / HOME</span><h3>Earth</h3><p>Our blue world is the starting point of this journey—a planet of oceans, forests and life, from which we look outward and ask where we belong in the cosmos.</p><small>THE WORLD WE CALL HOME</small></article>
-<article className="oo-sky-neighbourhood-step"><span>02 / OUR STELLAR FAMILY</span><h3>The Solar System</h3><p>Earth is one member of a celestial family anchored by the Sun: planets, moons, asteroids and comets sharing one neighbourhood in space.</p><small>ONE STAR · MANY WORLDS</small></article>
-<article className="oo-sky-neighbourhood-step"><span>03 / OUR GALACTIC HOME</span><h3>The Milky Way</h3><p>Our Sun is one among the Milky Way’s billions of stars. The book traces our system’s place within this galaxy and the generations of stars that enriched the material from which the Sun formed.</p><small>A GALAXY OF STARS</small></article>
-<article className="oo-sky-neighbourhood-step"><span>04 / THE LARGER STRUCTURE</span><h3>The Cosmic Web</h3><p>Beyond one galaxy lies a vast arrangement of galaxies, clusters and filaments, with enormous voids between them. The Milky Way is one thread in this wider cosmic structure.</p><small>FILAMENTS · CLUSTERS · VOIDS</small></article>
+<article className="oo-sky-neighbourhood-step"><span>01 / HOME</span>{neighbourhoodImages[0] && <a className="oo-sky-neighbourhood-image" href={neighbourhoodImages[0].pageUrl} target="_blank" rel="noreferrer"><img src={neighbourhoodImages[0].imageUrl} alt="Earth observed from space" loading="lazy" decoding="async" /><small>NASA IMAGE ↗</small></a>}<h3>Earth</h3><p>Our blue world is the starting point of this journey—a planet of oceans, forests and life, from which we look outward and ask where we belong in the cosmos.</p><small>THE WORLD WE CALL HOME</small></article>
+<article className="oo-sky-neighbourhood-step"><span>02 / OUR STELLAR FAMILY</span>{neighbourhoodImages[1] && <a className="oo-sky-neighbourhood-image" href={neighbourhoodImages[1].pageUrl} target="_blank" rel="noreferrer"><img src={neighbourhoodImages[1].imageUrl} alt="Planets and the Sun in our Solar System" loading="lazy" decoding="async" /><small>NASA IMAGE ↗</small></a>}<h3>The Solar System</h3><p>Earth is one member of a celestial family anchored by the Sun: planets, moons, asteroids and comets sharing one neighbourhood in space.</p><small>ONE STAR · MANY WORLDS</small></article>
+<article className="oo-sky-neighbourhood-step"><span>03 / OUR GALACTIC HOME</span>{neighbourhoodImages[2] && <a className="oo-sky-neighbourhood-image" href={neighbourhoodImages[2].pageUrl} target="_blank" rel="noreferrer"><img src={neighbourhoodImages[2].imageUrl} alt="The Milky Way and its dense field of stars" loading="lazy" decoding="async" /><small>NASA IMAGE ↗</small></a>}<h3>The Milky Way</h3><p>Our Sun is one among the Milky Way’s billions of stars. The book traces our system’s place within this galaxy and the generations of stars that enriched the material from which the Sun formed.</p><small>A GALAXY OF STARS</small></article>
+<article className="oo-sky-neighbourhood-step"><span>04 / THE LARGER STRUCTURE</span>{neighbourhoodImages[3] && <a className="oo-sky-neighbourhood-image" href={neighbourhoodImages[3].pageUrl} target="_blank" rel="noreferrer"><img src={neighbourhoodImages[3].imageUrl} alt="Distant galaxies in a deep-field view" loading="lazy" decoding="async" /><small>NASA IMAGE ↗</small></a>}<h3>The Cosmic Web</h3><p>Beyond one galaxy lies a vast arrangement of galaxies, clusters and filaments, with enormous voids between them. The Milky Way is one thread in this wider cosmic structure.</p><small>FILAMENTS · CLUSTERS · VOIDS</small></article>
 </div>
 <div className="oo-sky-neighbourhood-closing"><span>ONE ADDRESS, NESTED WITHIN ANOTHER</span><p>Earth is our home. The Solar System is our local family. The Milky Way is our galaxy. And beyond it stretches a cosmic web still waiting to be understood.</p></div>
 <p className="oo-sky-neighbourhood-credit">Adapted from the opening discussion of our cosmic place in <cite>Tapestry of Worlds: Beyond Solar System and Universe</cite> by Adarsh Kanojia and Rishi K. Pal.</p>

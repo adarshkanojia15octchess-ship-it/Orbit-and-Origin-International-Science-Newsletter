@@ -70,6 +70,12 @@ const departments: Record<ArticleDepartment, DepartmentConfig> = {
   },
 };
 
+const tapestryFrames = [
+  { title: "Worlds in our Solar System", query: "NASA Cassini Saturn rings full planet natural color", detail: "Planetary science turns changing worlds, atmospheres and moons into places we can compare." },
+  { title: "Stars across cosmic time", query: "NASA Hubble star cluster stellar evolution nebula", detail: "Stars build and recycle the elements that later become planets, oceans and living systems." },
+  { title: "Galaxies in the deep field", query: "NASA Webb Hubble deep field galaxies cosmic web", detail: "The deepest observations connect individual galaxies to the larger history and structure of the Universe." },
+];
+
 const frontierFrames = [
   { title: "Robotics beyond the workshop", query: "NASA International Space Station Canadarm2 robotic arm", detail: "Robotic systems extend human reach and help crews work with complex structures in orbit." },
   { title: "Engineering for the extreme", query: "NASA James Webb Space Telescope mirror sunshield engineering", detail: "Precision optics, thermal control and deployment engineering make new observations possible." },
@@ -107,6 +113,47 @@ function TapestryBookFeature() {
   );
 }
 
+function TapestryGallery({ items }: { items: (NasaImage | null)[] }) {
+  return (
+    <section className="oo-dept-special oo-dept-tapestry-gallery" aria-labelledby="tapestry-gallery-title">
+      <header className="oo-dept-special-heading">
+        <span className="kicker">A VISUAL ATLAS OF WORLDS</span>
+        <h2 id="tapestry-gallery-title">From nearby worlds<br /><em>to the farthest light.</em></h2>
+        <p>Three observing scales, one connected subject: how planets, stars and galaxies fit into the evolving Universe.</p>
+      </header>
+      <div className="oo-dept-tapestry-grid">
+        {tapestryFrames.map((frame, index) => {
+          const image = items[index];
+          return (
+            <article className="oo-dept-tapestry-card" key={frame.title}>
+              <figure>
+                {image
+                  ? <a href={image.pageUrl} target="_blank" rel="noreferrer"><img src={image.imageUrl} alt={frame.title} loading="lazy" decoding="async" /></a>
+                  : <div className="oo-dept-art-fallback">TAPESTRY / 0{index + 1}</div>}
+                <figcaption>0{index + 1} / THE COSMIC SCALE</figcaption>
+              </figure>
+              <div><h3>{frame.title}</h3><p>{frame.detail}</p>{image && <a href={image.pageUrl} target="_blank" rel="noreferrer">NASA image record ↗</a>}</div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+function UniversalRecordMethod() {
+  return (
+    <section className="oo-dept-special oo-dept-record-method" aria-label="How the Universal Record approaches a discovery">
+      <header><span className="kicker">THE RECORD, BUILT WITH CARE</span><h2>From a signal<br /><em>to shared understanding.</em></h2></header>
+      <div className="oo-dept-record-method-grid">
+        <article><span>01 / SOURCE</span><h3>Find the original record.</h3><p>Start with the paper, observatory, mission team or scientific institution closest to the evidence.</p></article>
+        <article><span>02 / CONTEXT</span><h3>Understand the method.</h3><p>Ask what was measured, how uncertainty was handled and what the result can actually establish.</p></article>
+        <article><span>03 / UPDATE</span><h3>Keep the record open.</h3><p>New observations can refine a result. Corrections and revised interpretations are part of scientific progress.</p></article>
+      </div>
+    </section>
+  );
+}
+
 function UniversalRecordFeature({ image }: { image: NasaImage | null }) {
   return (
     <section className="oo-dept-special oo-dept-record-feature" aria-labelledby="record-feature-title">
@@ -121,9 +168,12 @@ export default async function DepartmentPage({ params }: { params: Promise<{ slu
   if (!Object.prototype.hasOwnProperty.call(departments, slug)) notFound();
 
   const department = departments[slug as ArticleDepartment];
-  const [artwork, ...frontierImages] = await Promise.all([
+  const departmentImageQueries =
+    slug === "frontier-tech" ? frontierFrames :
+    slug === "tapestry-of-worlds" ? tapestryFrames : [];
+  const [artwork, ...departmentImages] = await Promise.all([
     searchNasaImage(department.imageQuery),
-    ...(slug === "frontier-tech" ? frontierFrames.map((frame) => searchNasaImage(frame.query)) : []),
+    ...departmentImageQueries.map((frame) => searchNasaImage(frame.query)),
   ]);
 
   return (
@@ -155,9 +205,9 @@ export default async function DepartmentPage({ params }: { params: Promise<{ slu
         {department.highlights.map((item) => <article key={item.number}><span>{item.number}</span><h3>{item.title}</h3><p>{item.body}</p></article>)}
       </section>
 
-      {slug === "tapestry-of-worlds" && <TapestryBookFeature />}
-      {slug === "frontier-tech" && <FrontierGallery items={frontierImages} />}
-      {slug === "universal-record" && <UniversalRecordFeature image={artwork} />}
+      {slug === "tapestry-of-worlds" && <><TapestryBookFeature /><TapestryGallery items={departmentImages} /></>}
+      {slug === "frontier-tech" && <FrontierGallery items={departmentImages} />}
+      {slug === "universal-record" && <><UniversalRecordFeature image={artwork} /><UniversalRecordMethod /></>}
 
       <DepartmentKnowledgeDesk department={slug} />
 
