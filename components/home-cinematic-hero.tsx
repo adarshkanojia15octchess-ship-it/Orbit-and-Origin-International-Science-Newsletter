@@ -3,26 +3,30 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 
+const HUBBLE_VIDEO_ID = "fyjmIkUrYJY";
+
 export default function HomeCinematicHero({ hasLatestEdition }: { hasLatestEdition: boolean }) {
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const frameRef = useRef<HTMLIFrameElement>(null);
 
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
+    const frame = frameRef.current;
+    if (!frame) return;
+
+    const sendPlayerCommand = (func: "playVideo" | "pauseVideo") => {
+      frame.contentWindow?.postMessage(
+        JSON.stringify({ event: "command", func, args: [] }),
+        "*",
+      );
+    };
 
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const syncPlayback = () => {
       if (motionPreference.matches || document.visibilityState !== "visible") {
-        video.pause();
+        sendPlayerCommand("pauseVideo");
         return;
       }
 
-      const playback = video.play();
-      if (playback && typeof playback.catch === "function") {
-        playback.catch(() => {
-          // The poster remains visible when a browser or data policy blocks autoplay.
-        });
-      }
+      sendPlayerCommand("playVideo");
     };
 
     syncPlayback();
@@ -32,26 +36,31 @@ export default function HomeCinematicHero({ hasLatestEdition }: { hasLatestEditi
     return () => {
       motionPreference.removeEventListener("change", syncPlayback);
       document.removeEventListener("visibilitychange", syncPlayback);
-      video.pause();
+      sendPlayerCommand("pauseVideo");
     };
   }, []);
+
+  const embedUrl =
+    "https://www.youtube-nocookie.com/embed/" +
+    HUBBLE_VIDEO_ID +
+    "?autoplay=1&mute=1&controls=0&loop=1&playlist=" +
+    HUBBLE_VIDEO_ID +
+    "&playsinline=1&cc_load_policy=0&disablekb=1&fs=0&iv_load_policy=3&rel=0&vq=hd1080&enablejsapi=1";
 
   return (
     <section className="home-cinematic-hero" aria-labelledby="home-hero-title">
       <div className="home-hero-media" aria-hidden="true">
-        <video
-          ref={videoRef}
-          className="home-hero-video"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          poster="https://images-assets.nasa.gov/image/PIA12348/PIA12348~orig.jpg"
-          tabIndex={-1}
-        >
-          <source src="/videos/hubble-homepage.mp4" type="video/mp4" />
-        </video>
+        <div className="home-hero-youtube-wrap">
+          <iframe
+            ref={frameRef}
+            className="home-hero-youtube-frame"
+            src={embedUrl}
+            title="The Hubble Space Telescope: Three Decades of Discovery — silent background film"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            referrerPolicy="strict-origin-when-cross-origin"
+            tabIndex={-1}
+          />
+        </div>
         <div className="home-hero-vignette" />
         <div className="home-hero-grain" />
       </div>
