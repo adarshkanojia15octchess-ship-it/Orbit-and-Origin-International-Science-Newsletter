@@ -15,6 +15,7 @@ export default async function LatestIssuePage() {
       .from("issues")
       .select("issue_number")
       .eq("status", "published")
+      .eq("edition_type", "standard")
       .order("publication_date", { ascending: false })
       .limit(1)
       .maybeSingle();
