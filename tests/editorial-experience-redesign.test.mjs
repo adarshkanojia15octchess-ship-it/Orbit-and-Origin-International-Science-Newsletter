@@ -17,7 +17,8 @@ test("homepage video is a clean native silent background, with no player chrome"
   assert.ok(hero.includes("controls={false}"));
   assert.ok(hero.includes("prefers-reduced-motion: reduce"));
   assert.ok(hero.includes("document.visibilityState"));
-  assert.ok(css.includes(".home-hero-video { pointer-events:none; object-fit:cover;"));
+  assert.match(css, /\.home-hero-video\s*\{[^}]*object-fit:\s*cover/);
+  assert.match(css, /\.home-hero-video\s*\{[^}]*pointer-events:\s*none/);
   assert.ok(css.includes(".home-hero-video { display:none!important; }"));
   assert.doesNotMatch(hero, /youtube|iframe|<audio|<track/i);
   assert.ok(layout.includes("footer-hubble-credit"));
@@ -32,7 +33,9 @@ test("Hubble fallback background and video poster use the same ESA montage still
   const layout = await read("app/layout.tsx");
   const poster = "https://www.esa.int/var/esa/storage/images/esa_multimedia/images/2020/04/thirty_years_of_hubble_space_telescope_without_title/21980292-2-eng-GB/Thirty_years_of_hubble_space_telescope_without_title.jpg";
   assert.ok(hero.includes('poster="' + poster + '"'));
-  assert.ok(css.includes('url("' + poster + '")'));
+  const mediaRules = css.match(/\.home-hero-media\s*\{[^}]*\}/g) || [];
+  assert.ok(mediaRules.length >= 2, "homepage needs base and active background rules");
+  assert.ok(mediaRules.every((rule) => rule.includes('url("' + poster + '")')), "every .home-hero-media rule must use the same fallback poster");
   assert.ok(hero.includes("controls={false}"));
   assert.doesNotMatch(css, /i\\.ytimg\\.com|home-hero-youtube-(?:wrap|frame)|home-hero-media-credit|home-hero-silent-mark/i);
   assert.ok(layout.includes("ESA/Hubble — Thirty years of Hubble Space Telescope"));
