@@ -1,22 +1,42 @@
-# Homepage background film
+# Homepage Hubble background film
 
-The homepage hero uses a native HTML video element with no player controls. The video is muted, loops silently, plays inline on mobile and pauses when the document is hidden. It also respects the visitor's reduced-motion preference; a static NASA image remains as the fallback poster/background.
+The homepage hero uses a native HTML `<video>` element only. It must not use an embedded YouTube player or any other third-party video player: the visible hero area should contain the film itself, without platform branding, end cards, play buttons, control bars, captions, subtitles or audio.
 
-## Install the prepared video
+## Required media file
 
-Place the prepared file at:
+Place the prepared video at the exact repository path:
 
 ```text
 public/videos/hubble-homepage.mp4
 ```
 
-The file prepared from the founder-supplied Hubble photo sequence is an H.264 MP4, 1280 × 720, 8 fps, 105.125 seconds and approximately 3.75 MB. It contains a video stream only; the original audio track has been removed. The source footage itself is not altered.
+The selected homepage cut is the middle portion of the supplied sequence:
 
-The repository's code branch does not include this binary attachment. Add the prepared file to the path above before promoting the homepage-video change to production. If the file is absent, the NASA poster remains visible, but the Hubble sequence will not play.
+- Container: MP4 / H.264
+- Frame: 1920 × 1080 (native 1080p source; not 4K)
+- Duration: approximately 53 seconds
+- Selection: approximately 00:26–01:19 of the 105-second source
+- Audio: removed; video-only stream
+- Captions/subtitles: none
+- Playback: muted, autoplay, inline and looping; controls disabled
+- Rendering: `object-fit: cover` for full-bleed responsive cropping
 
-## Playback and accessibility
+The browser pauses the decorative background when the document is hidden and respects reduced-motion preferences. If playback is blocked or motion is disabled, the NASA still poster remains visible. Hero copy and navigation remain independent of the video.
 
-- The browser starts playback only when autoplay is permitted; the poster remains visible if playback is blocked.
-- Playback pauses when the page is hidden and resumes when the page is visible, unless the visitor requests reduced motion.
-- No audio element, external video iframe, autoplay sound or player controls are used.
-- The video is decorative background media. The hero text and navigation remain readable independently of it.
+## Attribution
+
+The full image attribution belongs in the global site footer, never on top of the hero:
+
+https://science.nasa.gov/asset/hubble/the-hubble-space-telescope-three-decades-of-discovery/
+
+Credit: NASA, ESA, D. Player, J. DePasquale and M. Carruthers (STScI). The soundtrack from the source film is not used.
+
+## Release verification
+
+Before this change is promoted:
+1. Verify `public/videos/hubble-homepage.mp4` exists in the deployed source.
+2. Verify the MP4 contains a video stream only.
+3. Open the homepage on desktop and mobile and confirm the visible hero contains no third-party player interface, logo, end card, controls, captions or sound.
+4. Confirm the middle 53-second selection loops as the decorative background.
+
+A missing media file is an incomplete release, not a successful video deployment.
