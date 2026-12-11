@@ -37,7 +37,7 @@ export default async function CampaignDeliveryPage({ searchParams }: { searchPar
   const admin = createAdminClient();
 
   const [issuesResult, campaignsResult, statsResult, subscriberCount] = await Promise.all([
-    admin.from("issues").select("id,issue_number,title,description,publication_date,status").order("publication_date", { ascending: false }),
+    admin.from("issues").select("id,issue_number,edition_type,title,description,publication_date,status").order("publication_date", { ascending: false }),
     admin.from("campaigns").select("id,issue_id,subject,preheader,message_text,status,queued_at,completed_at,test_sent_at,last_error,created_at").order("created_at", { ascending: false }).limit(50),
     admin.rpc("campaign_delivery_stats"),
     admin.from("subscribers").select("id", { count: "exact", head: true }).eq("subscription_status", "active"),
@@ -106,7 +106,7 @@ export default async function CampaignDeliveryPage({ searchParams }: { searchPar
             <label>Published issue
               <select name="issue_id" required defaultValue="">
                 <option value="" disabled>Select a published issue</option>
-                {publishedIssues.map((issue) => <option value={issue.id} key={issue.id}>Issue {String(issue.issue_number).padStart(3, "0")} — {issue.title}</option>)}
+                {publishedIssues.map((issue) => <option value={issue.id} key={issue.id}>{issue.edition_type === "special" ? "Special Issue" : "Issue " + String(issue.issue_number).padStart(3, "0")} — {issue.title}</option>)}
               </select>
             </label>
             <label>Email subject
