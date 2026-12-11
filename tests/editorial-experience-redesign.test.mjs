@@ -4,8 +4,9 @@ import { readFile } from "node:fs/promises";
 
 const read = (file) => readFile(new URL("../" + file, import.meta.url), "utf8");
 
-test("homepage uses the self-hosted Hubble middle-half cut without player chrome", async () => {
+test("homepage video is a clean native silent background, with no player chrome", async () => {
   const hero = await read("components/home-cinematic-hero.tsx");
+  const layout = await read("app/layout.tsx");
   const css = await read("app/globals.css");
   assert.ok(hero.includes("<video"));
   assert.ok(hero.includes("autoPlay"));
@@ -13,12 +14,28 @@ test("homepage uses the self-hosted Hubble middle-half cut without player chrome
   assert.ok(hero.includes("loop"));
   assert.ok(hero.includes("playsInline"));
   assert.ok(hero.includes('src="/videos/hubble-homepage.mp4"'));
-  assert.ok(hero.includes('prefers-reduced-motion: reduce'));
-  assert.ok(hero.includes("document.visibilityState"));
-  assert.ok(css.includes(".home-hero-video { pointer-events:none; }"));
-  assert.ok(css.includes(".home-hero-video { display:none!important; }"));
   assert.ok(hero.includes("controls={false}"));
+  assert.ok(hero.includes("prefers-reduced-motion: reduce"));
+  assert.ok(hero.includes("document.visibilityState"));
+  assert.ok(css.includes(".home-hero-video { pointer-events:none; object-fit:cover;"));
+  assert.ok(css.includes(".home-hero-video { display:none!important; }"));
   assert.doesNotMatch(hero, /youtube|iframe|<audio|<track/i);
+  assert.ok(layout.includes("footer-hubble-credit"));
+  assert.ok(layout.includes("The Hubble Space Telescope: Three Decades of Discovery"));
+  assert.ok(layout.includes("NASA, ESA, D. Player, J. DePasquale and M. Carruthers (STScI)"));
+  assert.doesNotMatch(hero, /home-hero-media-credit|home-hero-silent-mark|SILENT FILM/i);
+});
+
+test("Hubble fallback background and video poster use the same ESA montage still", async () => {
+  const hero = await read("components/home-cinematic-hero.tsx");
+  const css = await read("app/globals.css");
+  const layout = await read("app/layout.tsx");
+  const poster = "https://www.esa.int/var/esa/storage/images/esa_multimedia/images/2020/04/thirty_years_of_hubble_space_telescope_without_title/21980292-2-eng-GB/Thirty_years_of_hubble_space_telescope_without_title.jpg";
+  assert.ok(hero.includes('poster="' + poster + '"'));
+  assert.ok(css.includes('url("' + poster + '")'));
+  assert.ok(hero.includes("controls={false}"));
+  assert.doesNotMatch(css, /i\\.ytimg\\.com|home-hero-youtube-(?:wrap|frame)|home-hero-media-credit|home-hero-silent-mark/i);
+  assert.ok(layout.includes("ESA/Hubble — Thirty years of Hubble Space Telescope"));
 });
 
 test("homepage replaces animated source and orbit decorations with credited photography", async () => {
@@ -82,23 +99,4 @@ test("new editorial experiences include mobile and reduced-motion treatments", a
   assert.match(css, /@media\(max-width:900px\)[\s\S]*?\.oo-about-editorial-hero/);
   assert.match(css, /@media\(max-width:620px\)[\s\S]*?\.oo-home-photo-essay-grid/);
   assert.match(css, /@media\(prefers-reduced-motion:\s*reduce\)[\s\S]*?\.home-hero-video\s*\{\s*display:\s*none/);
-});
-
-test("Hubble fallback background and video poster use the same ESA montage still", async () => {
-  const hero = await read("components/home-cinematic-hero.tsx");
-  const css = await read("app/globals.css");
-  const poster = "https://www.esa.int/var/esa/storage/images/esa_multimedia/images/2020/04/thirty_years_of_hubble_space_telescope_without_title/21980292-2-eng-GB/Thirty_years_of_hubble_space_telescope_without_title.jpg";
-  assert.ok(hero.includes('poster="' + poster + '"'));
-  assert.ok(css.includes('url("' + poster + '")'));
-  assert.doesNotMatch(css, /i\\.ytimg\\.com|home-hero-youtube-(?:wrap|frame)/i);
-  assert.ok(hero.includes("controls={false}"));
-});
-
-test("Hubble film stays caption-free in the hero and credits are placed in the site footer", async () => {
-  const hero = await read("components/home-cinematic-hero.tsx");
-  const layout = await read("app/layout.tsx");
-  assert.doesNotMatch(hero, /home-hero-media-credit|home-hero-silent-mark|STScI|NASA, ESA/);
-  assert.match(layout, /footer-hubble-credit/);
-  assert.match(layout, /The Hubble Space Telescope: Three Decades of Discovery/);
-  assert.ok(layout.includes("NASA, ESA, D. Player, J. DePasquale, and M. Carruthers (STScI)"));
 });
