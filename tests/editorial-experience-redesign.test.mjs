@@ -17,7 +17,7 @@ test("homepage video is a clean native silent background, with no player chrome"
   assert.ok(hero.includes("controls={false}"));
   assert.ok(hero.includes("prefers-reduced-motion: reduce"));
   assert.ok(hero.includes("document.visibilityState"));
-  assert.ok(css.includes(".home-hero-video { pointer-events:none; }"));
+  assert.ok(css.includes(".home-hero-video { pointer-events:none; object-fit:cover;"));
   assert.ok(css.includes(".home-hero-video { display:none!important; }"));
   assert.doesNotMatch(hero, /youtube|iframe|<audio|<track/i);
   assert.ok(layout.includes("footer-hubble-credit"));
