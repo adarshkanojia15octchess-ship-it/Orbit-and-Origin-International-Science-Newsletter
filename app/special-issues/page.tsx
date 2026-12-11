@@ -11,8 +11,8 @@ export const metadata = {
   description: "Occasional, deeply visual ORBIT & ORIGIN editions for subjects that deserve a longer horizon.",
 };
 
-const nebulaImage = "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia09/pia09109/PIA09109.jpg?crop=faces%2Cfocalpoint&fit=crop&h=1800&w=2600";
-const nebulaCredit = "NASA, ESA, and STScI";
+const nebulaImage = "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia09/pia09109/PIA09109.jpg?crop=faces%2Cfocalpoint&fit=clip&h=2571&w=2394";
+const nebulaCredit = "NASA/JPL-Caltech/STScI/Institut d’Astrophysique Spatiale";
 
 function dateLabel(value: string) {
   return new Date(value + "T00:00:00Z").toLocaleDateString("en-GB", {
