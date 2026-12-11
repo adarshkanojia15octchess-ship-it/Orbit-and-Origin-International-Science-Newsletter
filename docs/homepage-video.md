@@ -14,8 +14,8 @@ The selected homepage cut is the middle portion of the supplied sequence:
 
 - Container: MP4 / H.264
 - Picture: 1920 × 1080 (native 1080p source; not 4K)
-- Duration: approximately 53 seconds
-- Selection: approximately 00:26–01:19 of the 105-second source
+- Duration: 53 seconds (53 frames at 1 frame per second)
+- Selection: 00:26–01:19 of the 104.938-second source; the output is a one-image-per-second visual sequence
 - Audio: removed; video-only stream
 - Captions/subtitles: none
 - Playback: muted, autoplay, inline and looping; controls disabled
@@ -25,11 +25,13 @@ The browser pauses the decorative background when the document is hidden and res
 
 ## Attribution
 
-The full image attribution belongs in the global site footer, never on top of the hero:
+The full film and fallback-still attributions belong in the global site footer, never on top of the hero:
 
 https://science.nasa.gov/asset/hubble/the-hubble-space-telescope-three-decades-of-discovery/
 
 Credit: NASA, ESA, D. Player, J. DePasquale and M. Carruthers (STScI). The soundtrack from the source film is not used.
+
+Fallback montage still: [ESA/Hubble — Thirty years of Hubble Space Telescope (without title)](https://www.esa.int/ESA_Multimedia/Images/2020/04/Thirty_years_of_Hubble_Space_Telescope_without_title). Individual image credits are listed in the ESA source record.
 
 ## Release verification
 
