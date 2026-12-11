@@ -4,19 +4,16 @@ import { readFile } from "node:fs/promises";
 
 const read = (file) => readFile(new URL("../" + file, import.meta.url), "utf8");
 
-test("homepage embeds the official Hubble montage silently with resilient playback", async () => {
+test("homepage uses the self-hosted Hubble middle-half cut without player chrome", async () => {
   const hero = await read("components/home-cinematic-hero.tsx");
-  const heroCss = await read("app/globals.css");
-  assert.match(hero, /<iframe[\s\S]*?home-hero-youtube-frame/);
-  assert.match(hero, /youtube-nocookie\.com\/embed\/);
-  assert.match(hero, /autoplay=1&mute=1&controls=0&loop=1/);
-  assert.match(hero, /cc_load_policy=0/);
-  assert.match(hero, /start=26&end=79&vq=hd1080/);
-  assert.match(heroCss, /\.home-hero-youtube-wrap\s*\{[^}]*pointer-events:\s*none/);
-  assert.match(hero, /prefers-reduced-motion:\s*reduce/);
-  assert.match(hero, /document\.visibilityState/);
-  assert.match(hero, /pauseVideo/);
-  assert.doesNotMatch(hero, /<video|<audio|captions|subtitles/i);
+  const css = await read("app/globals.css");
+  assert.match(hero, /<video[\\s\\S]*?autoPlay[\\s\\S]*?muted[\\s\\S]*?loop[\\s\\S]*?playsInline/);
+  assert.match(hero, /src="\\/videos\\/hubble-homepage\\.mp4"/);
+  assert.match(hero, /prefers-reduced-motion:\\s*reduce/);
+  assert.match(hero, /document\\.visibilityState/);
+  assert.match(css, /\\.home-hero-video\\s*\\{[^}]*pointer-events:\\s*none/);
+  assert.match(css, /@media\\(prefers-reduced-motion:\\s*reduce\\)[\\s\\S]*?\\.home-hero-video\\s*\\{\\s*display:\\s*none/);
+  assert.doesNotMatch(hero, /youtube|iframe|<audio|controls=|track /i);
 });
 
 test("homepage replaces animated source and orbit decorations with credited photography", async () => {
