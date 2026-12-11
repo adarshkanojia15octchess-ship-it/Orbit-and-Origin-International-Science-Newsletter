@@ -76,7 +76,7 @@ test("new editorial experiences include mobile and reduced-motion treatments", a
   const css = await read("app/globals.css");
   assert.match(css, /@media\(max-width:900px\)[\s\S]*?\.oo-about-editorial-hero/);
   assert.match(css, /@media\(max-width:620px\)[\s\S]*?\.oo-home-photo-essay-grid/);
-  assert.match(css, /@media\(prefers-reduced-motion:\s*reduce\)[\s\S]*?\.home-hero-youtube-wrap\s*\{\s*display:\s*none/);
+  assert.match(css, /@media\(prefers-reduced-motion:\s*reduce\)[\s\S]*?\.home-hero-video\s*\{\s*display:\s*none/);
 });
 
 test("Hubble film stays caption-free in the hero and credits are placed in the site footer", async () => {
