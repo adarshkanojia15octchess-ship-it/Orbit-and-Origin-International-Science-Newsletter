@@ -8,7 +8,7 @@ test("homepage uses the self-hosted Hubble middle-half cut without player chrome
   const hero = await read("components/home-cinematic-hero.tsx");
   const css = await read("app/globals.css");
   assert.match(hero, /<video[\\s\\S]*?autoPlay[\\s\\S]*?muted[\\s\\S]*?loop[\\s\\S]*?playsInline/);
-  assert.match(hero, /src="\\/videos\\/hubble-homepage\\.mp4"/);
+  assert.ok(hero.includes('src="/videos/hubble-homepage.mp4"'));
   assert.match(hero, /prefers-reduced-motion:\\s*reduce/);
   assert.match(hero, /document\\.visibilityState/);
   assert.match(css, /\\.home-hero-video\\s*\\{[^}]*pointer-events:\\s*none/);
