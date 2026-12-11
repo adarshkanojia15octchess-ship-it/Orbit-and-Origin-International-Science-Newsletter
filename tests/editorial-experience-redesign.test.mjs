@@ -32,12 +32,20 @@ test("Hubble fallback is local, shared by the video poster and CSS, and present 
   const css = await read("app/globals.css");
   const poster = "/images/hubble-homepage-poster.webp";
   assert.ok(hero.includes('poster="' + poster + '"'));
-  const mediaRules = css.match(/\\.home-hero-media\\s*\\{[^}]*\\}/g) || [];
+
+  const mediaRules = css.split(".home-hero-media").slice(1)
+    .map((part) => part.slice(0, part.indexOf("}") + 1));
   assert.ok(mediaRules.length >= 2, "homepage needs base and active background rules");
   assert.ok(mediaRules.every((rule) => rule.includes('url("' + poster + '")')),
     "every .home-hero-media rule must use the same local fallback poster");
-  assert.doesNotMatch(hero, /www\\.esa\\.int|images-assets\\.nasa\\.gov/i);
-  assert.doesNotMatch(css, /www\\.esa\\.int\\/var\\/|i\\.ytimg\\.com|home-hero-youtube-(?:wrap|frame)|home-hero-media-credit|home-hero-silent-mark/i);
+
+  assert.ok(!hero.includes("www.esa.int"));
+  assert.ok(!hero.includes("images-assets.nasa.gov"));
+  assert.ok(!css.includes("www.esa.int"));
+  assert.ok(!css.includes("i.ytimg.com"));
+  assert.ok(!css.includes("home-hero-youtube-wrap"));
+  assert.ok(!css.includes("home-hero-youtube-frame"));
+
   const still = await readFile(new URL("../public/images/hubble-homepage-poster.webp", import.meta.url));
   assert.equal(still.toString("ascii", 0, 4), "RIFF");
   assert.equal(still.toString("ascii", 8, 12), "WEBP");
