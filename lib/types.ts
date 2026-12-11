@@ -1,5 +1,6 @@
 export type Issue = {
   id: string;
+  edition_type: "standard" | "special";
   issue_number: number;
   title: string;
   slug: string;
