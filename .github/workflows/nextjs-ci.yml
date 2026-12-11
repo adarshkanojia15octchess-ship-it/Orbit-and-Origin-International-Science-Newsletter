@@ -2,7 +2,7 @@ name: Next.js CI
 
 on:
   push:
-    branches: ["main", "feature/**"]
+    branches: ["main", "feature/**", "delivery/**"]
   pull_request:
     branches: ["main"]
 

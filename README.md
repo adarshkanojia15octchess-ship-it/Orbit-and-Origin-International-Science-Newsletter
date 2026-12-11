@@ -144,7 +144,7 @@ The dashboard checks both the trusted app-metadata role and the configured admin
 
 Implemented on the Phase 2 feature branch:
 
-- Editorial homepage and responsive site shell.
+- Photo-led editorial homepage and responsive site shell, with a native silent background-video hero. Install `public/videos/hubble-homepage.mp4` as described in `docs/homepage-video.md` before production promotion.
 - Public archive backed by Supabase.
 - Department landing pages, About, Editorial Standards, Contact and Privacy pages.
 - Latest issue redirect and issue-specific reading route.
@@ -153,7 +153,7 @@ Implemented on the Phase 2 feature branch:
 - Issue draft creation, PDF/cover validation and upload, issue metadata editing, scheduling, cancellation, immediate publishing and unpublishing with assets returned to private storage.
 - Back-catalogue batch importer for up to eight PDFs per session, with per-issue metadata, optional separate covers, first-page cover previews, duplicate-number checks and private-draft-only saves.
 - Structured editorial article drafts with headline, author, department, Markdown body, HTTPS images/captions, source references, issue association, publishing, scheduling, unpublishing and archiving.
-- Public article archive with title search and department filtering; public article reading pages.
+- Legacy direct article-reading routes; the public `/articles` index redirects to `/issues`.
 - Issue archive search by title with department and year filters.
 - Authenticated scheduled publication endpoint for due issues and articles, called by Vercel Cron every five minutes.
 - Private draft storage separated from public published assets.
@@ -170,7 +170,6 @@ Not yet implemented or not yet verified:
 - Resend campaign delivery, test sends, webhooks, bounce handling, retries and idempotent background queue.
 - Full publication audit history and robust scheduled-publication retry monitoring.
 - Production-grade abuse prevention beyond the current honeypot and database rate limiter (e.g. Turnstile), and security review of all public endpoints.
-- Searchable article archive and filters.
 - Automated end-to-end tests and production deployment verification.
 
 Do not use this repository for real subscriber campaigns until the missing consent, unsubscribe, email-delivery and operational safeguards are implemented and tested.

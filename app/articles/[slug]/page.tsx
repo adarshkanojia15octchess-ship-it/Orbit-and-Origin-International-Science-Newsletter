@@ -66,7 +66,7 @@ export default async function ArticlePage({ params }: Props) {
   return (
     <main className="oo-article-detail">
       <nav className="oo-article-back" aria-label="Article navigation">
-        <Link href="/articles">← Back to the editorial desk</Link>
+        <Link href="/issues">← Return to the issue reading room</Link>
         <span>ORBIT &amp; ORIGIN · INDEPENDENT SCIENCE</span>
       </nav>
 
@@ -93,7 +93,7 @@ export default async function ArticlePage({ params }: Props) {
         <aside className="oo-article-detail-aside">
           <span className="oo-eyebrow">FROM THE EDITORIAL DESK</span>
           <p>Curiosity first. Evidence always. Clarity for everyone.</p>
-          <Link href={"/articles?department=" + article.department}>More from {departmentLabels[article.department]} ↗</Link>
+          <Link href={"/departments/" + article.department}>Explore {departmentLabels[article.department]} ↗</Link>
         </aside>
         <div className="oo-article-detail-content">
           <ArticleBody markdown={article.body_markdown}/>
@@ -120,7 +120,7 @@ export default async function ArticlePage({ params }: Props) {
           )}
           <div className="oo-article-endnote">
             <span>END OF DISPATCH</span>
-            <Link href="/articles">Continue exploring the editorial desk ↗</Link>
+            <Link href="/issues">Continue to the issue archive ↗</Link>
           </div>
         </div>
       </div>
