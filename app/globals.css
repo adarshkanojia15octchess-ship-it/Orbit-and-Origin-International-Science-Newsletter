@@ -3462,7 +3462,7 @@ button:disabled { opacity:.35; cursor:not-allowed; }
 
 /* Homepage film: keep the image field free of overlays; place attribution in the footer. */
 .home-hero-bottom { display:flex; justify-content:flex-start; align-items:center; }
-.footer-hubble-credit { max-width:960px; margin:14px 0 0; color:var(--oo-muted); font-size:10.5px; line-height:1.75; }
+.footer-hubble-credit { max-width:960px; margin:14px 0 0; color:var(--oo-muted); font-size:10.5px; line-height:1.75;  grid-column:1/-1;}
 .footer-hubble-credit a { color:var(--oo-paper); text-decoration:underline; text-decoration-color:rgba(213,183,127,.55); text-underline-offset:3px; }
 /* Native Hubble background: no player chrome, captions or controls. */
 .home-hero-video { pointer-events:none; }
