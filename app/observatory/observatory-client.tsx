@@ -339,11 +339,15 @@ export default function ObservatoryClient() {
 
       {tab === "cosmic" && (
         <section className="oo-observatory-panel" role="tabpanel" aria-labelledby="oo-cosmic-title">
-          <div className="oo-observatory-panel-heading">
-            <div><span className="oo-eyebrow">ORBIT &amp; ORIGIN · NASA MEDIA LIBRARY</span><h2 id="oo-cosmic-title">The Cosmic Frame.</h2></div>
-            <span className="oo-observatory-source-mark">AUTOMATED DAILY PICK</span>
+          <div className="oo-cosmic-editorial-masthead">
+            <div className="oo-cosmic-editorial-title">
+              <span className="oo-eyebrow">ORBIT &amp; ORIGIN · VISUAL ARCHIVE / 001</span>
+              <h2 id="oo-cosmic-title">The Cosmic Frame.</h2>
+              <p>Images that change the way we see our place in the Universe.</p>
+            </div>
+            <div className="oo-cosmic-editorial-index"><strong>NASA</strong><span>IMAGE &amp; VIDEO LIBRARY</span><i>OBSERVE · RETURN · DISCOVER</i></div>
           </div>
-          <p className="oo-cosmic-intro">A daily window into NASA’s image, video and audio archive. An archive item is selected automatically each day; it is a discovery prompt, not a human-reviewed editorial recommendation. Explore the original record, its metadata and the people and missions behind it.</p>
+          <p className="oo-cosmic-intro">A considered window into NASA’s image, video and audio archive. The daily selection is an automated discovery prompt, not a human-reviewed recommendation. Open the original record to explore its provenance, date, mission and credits.</p>
 
           <section className="oo-apod-feature" aria-labelledby="oo-apod-title">
             <div className="oo-apod-heading">
