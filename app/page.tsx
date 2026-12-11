@@ -37,6 +37,7 @@ export default async function Home() {
     const db = await createClient();
     const { data, error } = await db.from("issues").select("*")
       .eq("status", "published")
+      .eq("edition_type", "standard")
       .order("publication_date", { ascending: false })
       .order("issue_number", { ascending: false })
       .limit(1).maybeSingle();
