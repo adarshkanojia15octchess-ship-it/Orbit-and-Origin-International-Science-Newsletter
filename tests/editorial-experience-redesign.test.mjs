@@ -60,7 +60,7 @@ test("Cosmic Frame has a distinct editorial masthead and preserves NASA provenan
   const client = await read("app/observatory/observatory-client.tsx");
   const css = await read("app/globals.css");
   assert.match(client, /oo-cosmic-editorial-masthead/);
-  assert.match(client, /NASA MEDIA LIBRARY/);
+  assert.match(client, /IMAGE &amp; VIDEO LIBRARY/);
   assert.match(client, /NASA APOD/);
   assert.match(client, /Open original NASA media record/);
   assert.match(client, /copyright/);
