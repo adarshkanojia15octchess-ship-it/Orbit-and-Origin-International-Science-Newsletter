@@ -50,6 +50,8 @@ export default async function AboutPage() {
     searchNasaImage("NASA Earth from space blue marble full globe"),
   ]);
 
+  const departmentPhotos = [deepField, instruments, earth];
+
   const photoEssay = [
     { image: deepField, number: "01", title: "A universe still unfolding", label: "THE COSMOS", alt: "Distant galaxies in a deep-field observation" },
     { image: instruments, number: "02", title: "The means to see farther", label: "FRONTIER TECHNOLOGY", alt: "A space telescope or scientific instrument" },
@@ -104,18 +106,21 @@ export default async function AboutPage() {
           <p>Each department has its own perspective. Together they connect the Universe, the tools that help us study it and the shared record of scientific progress.</p>
         </div>
         <div className="oo-about-departments oo-about-photo-departments">
-          {departments.map((department) => (
-            <article className="oo-about-department" key={department.number}>
-              <div className="oo-about-dept-photo">
-                {department.imageQuery && <span>{department.number} / 03</span>}
-                <div className="oo-about-dept-photo-label">{department.theme}</div>
-              </div>
-              <span className="oo-about-dept-number">{department.number} / {department.theme}</span>
-              <h3>{department.name}</h3>
-              <p>{department.description}</p>
-              <Link href={department.href}>Explore department <span aria-hidden="true">↗</span></Link>
-            </article>
-          ))}
+          {departments.map((department, index) => {
+            const image = departmentPhotos[index];
+            return (
+              <article className="oo-about-department" key={department.number}>
+                <div className="oo-about-dept-photo">
+                  {image ? <a href={image.pageUrl} target="_blank" rel="noreferrer"><img src={image.imageUrl} alt={department.name + " editorial imagery"} loading="lazy" decoding="async" /></a> : <div className="oo-about-photo-fallback">{department.theme}</div>}
+                  <span>{department.number} / 03</span>
+                </div>
+                <span className="oo-about-dept-number">{department.number} / {department.theme}</span>
+                <h3>{department.name}</h3>
+                <p>{department.description}</p>
+                <Link href={department.href}>Explore department <span aria-hidden="true">↗</span></Link>
+              </article>
+            );
+          })}
         </div>
       </section>
 
