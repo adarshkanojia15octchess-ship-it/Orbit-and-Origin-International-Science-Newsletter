@@ -80,13 +80,14 @@ export async function sendCampaignTest(formData: FormData) {
   if (campaignError || !campaign || campaign.status !== "draft") redirect("/founder/campaigns?error=campaign-state");
 
   const { data: issue, error: issueError } = await admin.from("issues")
-    .select("issue_number,title,description,status").eq("id", campaign.issue_id).maybeSingle();
+    .select("id,issue_number,edition_type,title,description,status").eq("id", campaign.issue_id).maybeSingle();
   if (issueError || !issue || issue.status !== "published") redirect("/founder/campaigns?error=issue");
 
   const recipientHash = hash(parsed.data.test_email.toLowerCase());
   const contentHash = hash(JSON.stringify([campaign.subject, campaign.preheader, campaign.message_text, issue.title, issue.description, issue.issue_number]));
   const idempotencyKey = buildTestIdempotencyKey(campaign.id, recipientHash, contentHash);
-  const issueUrl = new URL("/issues/" + issue.issue_number, baseUrl).toString();
+  const issuePath = issue.edition_type === "special" ? "/reader/" + issue.id : "/issues/" + issue.issue_number;
+  const issueUrl = new URL(issuePath, baseUrl).toString();
   const email = buildCampaignEmail({
     preheader: campaign.preheader,
     messageText: campaign.message_text,
