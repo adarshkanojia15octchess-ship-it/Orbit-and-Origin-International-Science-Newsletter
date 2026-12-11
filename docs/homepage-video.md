@@ -10,7 +10,7 @@ Place the prepared file at:
 public/videos/hubble-homepage.mp4
 ```
 
-The file prepared from the founder-supplied Hubble photo sequence is an H.264 MP4, 640 × 360, 8 fps, 104.875 seconds and approximately 0.93 MB. It contains a video stream only; the original audio track has been removed. The source footage itself is not altered.
+The file prepared from the founder-supplied Hubble photo sequence is an H.264 MP4, 1280 × 720, 8 fps, 105.125 seconds and approximately 3.75 MB. It contains a video stream only; the original audio track has been removed. The source footage itself is not altered.
 
 The repository's code branch does not include this binary attachment. Add the prepared file to the path above before promoting the homepage-video change to production. If the file is absent, the NASA poster remains visible, but the Hubble sequence will not play.
 
