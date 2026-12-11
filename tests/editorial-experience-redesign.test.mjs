@@ -26,6 +26,18 @@ test("homepage video is a clean native silent background, with no player chrome"
   assert.doesNotMatch(hero, /home-hero-media-credit|home-hero-silent-mark|SILENT FILM/i);
 });
 
+test("Hubble fallback background and video poster use the same ESA montage still", async () => {
+  const hero = await read("components/home-cinematic-hero.tsx");
+  const css = await read("app/globals.css");
+  const layout = await read("app/layout.tsx");
+  const poster = "https://www.esa.int/var/esa/storage/images/esa_multimedia/images/2020/04/thirty_years_of_hubble_space_telescope_without_title/21980292-2-eng-GB/Thirty_years_of_hubble_space_telescope_without_title.jpg";
+  assert.ok(hero.includes('poster="' + poster + '"'));
+  assert.ok(css.includes('url("' + poster + '")'));
+  assert.ok(hero.includes("controls={false}"));
+  assert.doesNotMatch(css, /i\\.ytimg\\.com|home-hero-youtube-(?:wrap|frame)|home-hero-media-credit|home-hero-silent-mark/i);
+  assert.ok(layout.includes("ESA/Hubble — Thirty years of Hubble Space Telescope"));
+});
+
 test("homepage replaces animated source and orbit decorations with credited photography", async () => {
   const home = await read("app/page.tsx");
   const css = await read("app/globals.css");
