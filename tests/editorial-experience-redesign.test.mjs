@@ -6,12 +6,13 @@ const read = (file) => readFile(new URL("../" + file, import.meta.url), "utf8");
 
 test("homepage embeds the official Hubble montage silently with resilient playback", async () => {
   const hero = await read("components/home-cinematic-hero.tsx");
+  const heroCss = await read("app/globals.css");
   assert.match(hero, /<iframe[\s\S]*?home-hero-youtube-frame/);
   assert.match(hero, /youtube-nocookie\.com\/embed\/);
   assert.match(hero, /autoplay=1&mute=1&controls=0&loop=1/);
   assert.match(hero, /cc_load_policy=0/);
   assert.match(hero, /start=26&end=79&vq=hd1080/);
-  assert.match(hero, /pointer-events:\s*none/);
+  assert.match(heroCss, /\.home-hero-youtube-wrap\s*\{[^}]*pointer-events:\s*none/);
   assert.match(hero, /prefers-reduced-motion:\s*reduce/);
   assert.match(hero, /document\.visibilityState/);
   assert.match(hero, /pauseVideo/);
