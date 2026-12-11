@@ -236,7 +236,7 @@ export default async function IssuesPage({ searchParams }: { searchParams: Searc
                   <span>{String(remaining.length).padStart(2, "0")} {remaining.length === 1 ? "EDITION" : "EDITIONS"}</span>
                 </div>
                 <div className="oo-issues-card-grid">
-                  {remaining.map((issue, index) => (
+                  {remaining.map((issue) => (
                     <article className="oo-issues-edition-card" key={issue.id}>
                       <EditionCover issue={issue} projectUrl={projectUrl} />
                       <div className="oo-issues-card-meta"><span>ISSUE {String(issue.issue_number).padStart(3, "0")}</span><time dateTime={issue.publication_date}>{dateLabel(issue.publication_date)}</time></div>
