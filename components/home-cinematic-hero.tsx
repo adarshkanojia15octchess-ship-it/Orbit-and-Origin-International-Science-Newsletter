@@ -48,7 +48,7 @@ export default function HomeCinematicHero({ hasLatestEdition }: { hasLatestEditi
           playsInline
           controls={false}
           preload="auto"
-          poster="https://www.esa.int/var/esa/storage/images/esa_multimedia/images/2020/04/thirty_years_of_hubble_space_telescope_without_title/21980292-2-eng-GB/Thirty_years_of_hubble_space_telescope_without_title.jpg"
+          poster="/images/hubble-homepage-poster.webp"
           tabIndex={-1}
         >
           <source src="/videos/hubble-homepage.mp4" type="video/mp4" />
