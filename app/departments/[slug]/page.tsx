@@ -83,7 +83,7 @@ const tapestryOpeningFrames: TapestryFrame[] = [
   {
     title: "The Sun in high-energy light",
     label: "OUR STAR",
-    query: "NASA Solar Dynamics Observatory full disk Sun ultraviolet image",
+    query: "Solar Dynamics Observatory",
     alt: "The Sun observed in ultraviolet light by a NASA solar observatory",
     detail: "A star held in balance by gravity and the energy released through fusion.",
   },
@@ -114,21 +114,21 @@ const tapestryDeepFrames: TapestryFrame[] = [
   {
     title: "Storms on a giant planet",
     label: "JUPITER · ATMOSPHERES",
-    query: "NASA Juno Jupiter Great Red Spot close up image",
+    query: "Juno Jupiter Great Red Spot",
     alt: "Jupiter's swirling cloud bands and Great Red Spot",
     detail: "A dynamic atmosphere on a scale that makes familiar weather systems look small.",
   },
   {
     title: "Galaxies in the deep field",
     label: "THE DISTANT UNIVERSE",
-    query: "NASA James Webb deep field SMACS 0723 galaxies image",
+    query: "Webb First Deep Field SMACS 0723",
     alt: "A deep field containing distant galaxies observed by the James Webb Space Telescope",
     detail: "A small patch of sky opens onto galaxies at very different distances and cosmic epochs.",
   },
   {
     title: "The shadow of a black hole",
     label: "GRAVITY · OPEN QUESTIONS",
-    query: "NASA Goddard black hole accretion disk visualization black hole shadow",
+    query: "NASA black hole visualization accretion disk",
     alt: "A NASA visualization of the bright accretion flow and warped light around a black hole",
     detail: "Observations and relativity meet at one of the most extreme environments in the Universe.",
   },
@@ -410,10 +410,19 @@ export default async function DepartmentPage({ params }: { params: Promise<{ slu
   let departmentImages: (NasaImage | null)[] = [];
 
   if (slug === "tapestry-of-worlds") {
+    const imageWithFallback = async (queries: string[]) => {
+      for (const query of queries) {
+        const image = await searchNasaImage(query);
+        if (image) return image;
+      }
+      return null;
+    };
     const [openingArtwork, ...tapestryImages] = await Promise.all([
-      searchNasaImage("NASA Webb Carina Nebula Cosmic Cliffs stellar nursery"),
-      ...tapestryOpeningFrames.map((frame) => searchNasaImage(frame.query)),
-      ...tapestryDeepFrames.map((frame) => searchNasaImage(frame.query)),
+      imageWithFallback(["Carina Nebula", "Pillars of Creation"]),
+      ...tapestryOpeningFrames.map((frame) => imageWithFallback(
+        frame.label === "OUR STAR" ? ["Solar Dynamics Observatory", "Sun"] : [frame.query]
+      )),
+      ...tapestryDeepFrames.map((frame) => imageWithFallback([frame.query])),
     ]);
     artwork = openingArtwork;
     departmentImages = tapestryImages;
