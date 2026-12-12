@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { searchNasaImage, type NasaImage } from "@/lib/science/nasa-images";
 import type { ArticleDepartment } from "@/lib/types";
 import DepartmentKnowledgeDesk from "./knowledge-desk";
+import styles from "./tapestry-premium.module.css";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -70,10 +71,67 @@ const departments: Record<ArticleDepartment, DepartmentConfig> = {
   },
 };
 
-const tapestryFrames = [
-  { title: "Worlds in our Solar System", query: "NASA Cassini Saturn rings full planet natural color", detail: "Planetary science turns changing worlds, atmospheres and moons into places we can compare." },
-  { title: "Stars across cosmic time", query: "NASA Hubble star cluster stellar evolution nebula", detail: "Stars build and recycle the elements that later become planets, oceans and living systems." },
-  { title: "Galaxies in the deep field", query: "NASA Webb Hubble deep field galaxies cosmic web", detail: "The deepest observations connect individual galaxies to the larger history and structure of the Universe." },
+type TapestryFrame = {
+  title: string;
+  label: string;
+  query: string;
+  alt: string;
+  detail: string;
+};
+
+const tapestryOpeningFrames: TapestryFrame[] = [
+  {
+    title: "The Sun in high-energy light",
+    label: "OUR STAR",
+    query: "NASA Solar Dynamics Observatory full disk Sun ultraviolet image",
+    alt: "The Sun observed in ultraviolet light by a NASA solar observatory",
+    detail: "A star held in balance by gravity and the energy released through fusion.",
+  },
+  {
+    title: "Earth, our pale blue world",
+    label: "OUR HOME",
+    query: "NASA Voyager 1 Pale Blue Dot Earth image",
+    alt: "Earth appearing as a tiny pale blue point in a dark field",
+    detail: "One small planet, with all known life, set against the scale of interplanetary space.",
+  },
+  {
+    title: "Saturn and its rings",
+    label: "RINGED WORLDS",
+    query: "NASA Cassini Saturn rings backlit full planet image",
+    alt: "Saturn and its rings observed by the Cassini spacecraft",
+    detail: "A giant planet whose rings, moons and atmosphere form a changing system.",
+  },
+  {
+    title: "A rover's view of Mars",
+    label: "THE RED PLANET",
+    query: "NASA Perseverance Mars Jezero crater landscape panorama",
+    alt: "A Mars landscape photographed by the Perseverance rover",
+    detail: "A nearby world explored through geology, chemistry and robotic observation.",
+  },
+];
+
+const tapestryDeepFrames: TapestryFrame[] = [
+  {
+    title: "Storms on a giant planet",
+    label: "JUPITER · ATMOSPHERES",
+    query: "NASA Juno Jupiter Great Red Spot close up image",
+    alt: "Jupiter's swirling cloud bands and Great Red Spot",
+    detail: "A dynamic atmosphere on a scale that makes familiar weather systems look small.",
+  },
+  {
+    title: "Galaxies in the deep field",
+    label: "THE DISTANT UNIVERSE",
+    query: "NASA James Webb deep field SMACS 0723 galaxies image",
+    alt: "A deep field containing distant galaxies observed by the James Webb Space Telescope",
+    detail: "A small patch of sky opens onto galaxies at very different distances and cosmic epochs.",
+  },
+  {
+    title: "The shadow of a black hole",
+    label: "GRAVITY · OPEN QUESTIONS",
+    query: "NASA Event Horizon Telescope M87 black hole image",
+    alt: "The bright ring surrounding the dark central shadow of a black hole",
+    detail: "Observations and relativity meet at one of the most extreme environments in the Universe.",
+  },
 ];
 
 const frontierFrames = [
@@ -104,35 +162,215 @@ function FrontierGallery({ items }: { items: (NasaImage | null)[] }) {
   );
 }
 
+function TapestryOpening({
+  artwork,
+  images,
+}: {
+  artwork: NasaImage | null;
+  images: (NasaImage | null)[];
+}) {
+  return (
+    <section className={styles.opening} aria-labelledby="tapestry-opening-title">
+      <div className={styles.openingHead}>
+        <div className={styles.openingCopy}>
+          <span className={styles.overline}>ORBIT &amp; ORIGIN · THE COSMIC ATLAS / 01</span>
+          <p className={styles.openingEyebrow}>A JOURNEY THROUGH WORLDS</p>
+          <h1 id="tapestry-opening-title">Tapestry<br /><em>of Worlds.</em></h1>
+          <p className={styles.openingDeck}>
+            Begin with the earliest story the sky can tell. Follow the Sun and its planetary family. Then travel outward—to nebulae, galaxies, black holes and the questions that still stretch beyond our observations.
+          </p>
+          <p className={styles.openingNote}>
+            An image-led astronomy journey inspired by the book <em>Tapestry of Worlds: Beyond Solar System and Universe</em>.
+          </p>
+          <div className={styles.openingAuthors}>
+            <span>THE BOOK · TWO AUTHORS · ONE SHARED CURIOSITY</span>
+            <strong>Adarsh Kanojia</strong>
+            <i>Author</i>
+            <b>&amp;</b>
+            <strong>Rishi K. Pal</strong>
+            <i>Co-author</i>
+          </div>
+          <div className={styles.openingActions}>
+            <a href="#tapestry-book">Meet the book <span aria-hidden="true">↘</span></a>
+            <a href="#tapestry-visual-atlas">Explore the visual atlas <span aria-hidden="true">↘</span></a>
+          </div>
+        </div>
+        <div className={styles.openingAside}>
+          <span>FROM THE SOLAR NEIGHBOURHOOD</span>
+          <strong>to the observable Universe</strong>
+          <p>Planets · Stars · Nebulae · Galaxies · Gravity</p>
+        </div>
+      </div>
+
+      <div className={styles.collage} aria-label="NASA-sourced visual collage">
+        <figure className={styles.collageLead}>
+          {artwork ? (
+            <a href={artwork.pageUrl} target="_blank" rel="noreferrer" aria-label={"Open NASA source record: " + artwork.title}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={artwork.imageUrl} alt="A richly structured star-forming nebula, observed by a space telescope" fetchPriority="high" decoding="async" />
+            </a>
+          ) : <div className={styles.collageFallback}><span>01 / STELLAR NURSERIES</span><strong>Where stars begin</strong></div>}
+          <figcaption>
+            <span>01 / STELLAR NURSERIES</span>
+            {artwork ? <a href={artwork.pageUrl} target="_blank" rel="noreferrer">{artwork.title} ↗</a> : <small>NASA IMAGE ARCHIVE</small>}
+          </figcaption>
+        </figure>
+
+        {tapestryOpeningFrames.map((frame, index) => {
+          const image = images[index] ?? null;
+          return (
+            <figure className={styles.collageTile} key={frame.label}>
+              {image ? (
+                <a href={image.pageUrl} target="_blank" rel="noreferrer" aria-label={"Open NASA source record: " + image.title}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={image.imageUrl} alt={frame.alt} loading="lazy" decoding="async" />
+                </a>
+              ) : <div className={styles.collageFallback}><span>0{index + 2}</span><strong>{frame.label}</strong></div>}
+              <figcaption>
+                <span>0{index + 2} / {frame.label}</span>
+                {image ? <a href={image.pageUrl} target="_blank" rel="noreferrer">NASA record ↗</a> : <small>IMAGE ARCHIVE</small>}
+              </figcaption>
+            </figure>
+          );
+        })}
+      </div>
+
+      <div className={styles.openingFoot}>
+        <span>OBSERVE / QUESTION / UNDERSTAND</span>
+        <p>A visual introduction to the worlds and ideas explored across the book.</p>
+        <small>NASA imagery · Original archive records linked on every available frame · Independent editorial project</small>
+      </div>
+    </section>
+  );
+}
+
 function TapestryBookFeature() {
   return (
-    <section className="oo-dept-special oo-dept-book-feature" aria-labelledby="tapestry-book-title">
-      <div className="oo-dept-book-cover"><img src={bookCover} alt="Cover of Tapestry of Worlds: Beyond Solar System and Universe by Adarsh Kanojia and Rishi K. Pal" width="1000" height="1376" loading="lazy" decoding="async" /></div>
-      <div className="oo-dept-book-copy"><span className="kicker">A BOOK FROM THIS EDITORIAL UNIVERSE</span><h2 id="tapestry-book-title">A tapestry of worlds.<br /><em>A journey of questions.</em></h2><p><em>Tapestry of Worlds: Beyond Solar System and Universe</em>, by Adarsh Kanojia and Rishi K. Pal, travels from the Solar System to distant galaxies and explores questions surrounding black holes, time, physics and our place in the cosmos.</p><p className="oo-dept-book-quote">“Embrace the cosmic steps into curiosity.”</p><div className="oo-dept-book-meta"><span><b>269</b> PAGES</span><span><b>8 × 11</b> INCHES</span><span><b>ENGLISH</b> PAPERBACK</span></div><a href={bookUrl} className="oo-dept-book-link" target="_blank" rel="noopener noreferrer">View the book on Pothi ↗</a></div>
+    <section className={styles.bookFeature} id="tapestry-book" aria-labelledby="tapestry-book-title">
+      <div className={styles.bookCoverPanel}>
+        <span className={styles.bookIndex}>THE BOOK / 001</span>
+        <div className={styles.bookCoverFrame}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={bookCover} alt="Cover of Tapestry of Worlds: Beyond Solar System and Universe by Adarsh Kanojia and Rishi K. Pal" width="1000" height="1376" loading="lazy" decoding="async" />
+        </div>
+        <span className={styles.bookCoverCaption}>A COLLABORATIVE ASTRONOMY BOOK</span>
+      </div>
+      <div className={styles.bookCopy}>
+        <span className={styles.overline}>A BOOK AT THE HEART OF THIS DEPARTMENT</span>
+        <h2 id="tapestry-book-title">A shared journey<br /><em>through the cosmos.</em></h2>
+        <p>
+          <em>Tapestry of Worlds: Beyond Solar System and Universe</em> brings together planetary portraits, the story of cosmic origins and questions about the wider Universe. Its path moves from the familiar worlds around our Sun toward the distant structures and extreme phenomena that challenge our understanding.
+        </p>
+        <div className={styles.authorCredits}>
+          <div><span>AUTHOR</span><strong>Adarsh Kanojia</strong></div>
+          <div><span>CO-AUTHOR</span><strong>Rishi K. Pal</strong></div>
+        </div>
+        <div className={styles.bookFacts}>
+          <span><b>269</b> PAGES</span>
+          <span><b>8 × 11</b> INCHES</span>
+          <span><b>ENGLISH</b> PAPERBACK</span>
+        </div>
+        <a className={styles.bookLink} href={bookUrl} target="_blank" rel="noopener noreferrer">View the published book ↗</a>
+        <p className={styles.bookDisclaimer}>This department is an editorial companion to the book, with additional NASA-sourced imagery and links to original archive records.</p>
+      </div>
+    </section>
+  );
+}
+
+const tapestryJourney = [
+  {
+    number: "01",
+    label: "COSMIC BEGINNINGS",
+    title: "Origins and our star",
+    chapters: ["Chaotic Origins", "Yellow Giant, Our Sun"],
+    detail: "Start with the early Universe, then turn toward the star whose gravity and energy shape our planetary neighbourhood.",
+  },
+  {
+    number: "02",
+    label: "THE PLANETARY FAMILY",
+    title: "Worlds around the Sun",
+    chapters: ["Mercury · Venus · Earth · Mars", "Jupiter · Saturn · Uranus · Neptune", "Dwarf planets"],
+    detail: "Compare rocky planets, giant worlds, rings, atmospheres and the smaller bodies beyond the familiar eight.",
+  },
+  {
+    number: "03",
+    label: "BEYOND THE SOLAR SYSTEM",
+    title: "A wider cosmic horizon",
+    chapters: ["Tapestry of the Universe", "Are We Alone?", "Steps into the Celestial Sea"],
+    detail: "Move from our local system to galaxies, the large-scale Universe and the search for life beyond Earth.",
+  },
+  {
+    number: "04",
+    label: "LIGHT AND GRAVITY",
+    title: "Nebulae and black holes",
+    chapters: ["Dreamers of Light, Nebulae", "Dark Hearts of the Universe"],
+    detail: "Explore regions where stars are born or leave remnants, and where gravity pushes familiar physics to its limits.",
+  },
+  {
+    number: "05",
+    label: "THE READER'S TOOLKIT",
+    title: "Codes, facts and questions",
+    chapters: ["Appendix", "The Cosmic Codes", "Facts", "Quiz Time!"],
+    detail: "Finish with reference material, compact ideas and a chance to test what stayed with you.",
+  },
+];
+
+function TapestryJourney() {
+  return (
+    <section className={styles.journey} aria-labelledby="tapestry-journey-title">
+      <header className={styles.sectionHeading}>
+        <div>
+          <span className={styles.overline}>THE BOOK'S CONTENT MAP</span>
+          <h2 id="tapestry-journey-title">Five movements.<br /><em>One connected Universe.</em></h2>
+        </div>
+        <p>The department follows the book's progression—from origins and planetary worlds to deeper cosmic questions. These are reading paths, not separate or disconnected subjects.</p>
+      </header>
+      <div className={styles.journeyGrid}>
+        {tapestryJourney.map((step) => (
+          <article className={styles.journeyCard} key={step.number}>
+            <span className={styles.journeyNumber}>{step.number}</span>
+            <span className={styles.journeyLabel}>{step.label}</span>
+            <h3>{step.title}</h3>
+            <p>{step.detail}</p>
+            <div className={styles.chapterList}>
+              {step.chapters.map((chapter) => <span key={chapter}>{chapter}</span>)}
+            </div>
+          </article>
+        ))}
+      </div>
     </section>
   );
 }
 
 function TapestryGallery({ items }: { items: (NasaImage | null)[] }) {
   return (
-    <section className="oo-dept-special oo-dept-tapestry-gallery" aria-labelledby="tapestry-gallery-title">
-      <header className="oo-dept-special-heading">
-        <span className="kicker">A VISUAL ATLAS OF WORLDS</span>
-        <h2 id="tapestry-gallery-title">From nearby worlds<br /><em>to the farthest light.</em></h2>
-        <p>Three observing scales, one connected subject: how planets, stars and galaxies fit into the evolving Universe.</p>
+    <section className={styles.atlas} id="tapestry-visual-atlas" aria-labelledby="tapestry-gallery-title">
+      <header className={styles.sectionHeading}>
+        <div>
+          <span className={styles.overline}>THE DEEPER UNIVERSE / VISUAL ATLAS</span>
+          <h2 id="tapestry-gallery-title">Look beyond.<br /><em>Keep asking.</em></h2>
+        </div>
+        <p>Giant-planet weather, distant galaxies and the dark influence of gravity: three windows into subjects explored in the book and its wider scientific context.</p>
       </header>
-      <div className="oo-dept-tapestry-grid">
-        {tapestryFrames.map((frame, index) => {
-          const image = items[index];
+      <div className={styles.atlasGrid}>
+        {tapestryDeepFrames.map((frame, index) => {
+          const image = items[index] ?? null;
           return (
-            <article className="oo-dept-tapestry-card" key={frame.title}>
-              <figure>
-                {image
-                  ? <a href={image.pageUrl} target="_blank" rel="noreferrer"><img src={image.imageUrl} alt={frame.title} loading="lazy" decoding="async" /></a>
-                  : <div className="oo-dept-art-fallback">TAPESTRY / 0{index + 1}</div>}
-                <figcaption>0{index + 1} / THE COSMIC SCALE</figcaption>
+            <article className={styles.atlasCard} key={frame.label}>
+              <figure className={styles.atlasFigure}>
+                {image ? (
+                  <a href={image.pageUrl} target="_blank" rel="noreferrer" aria-label={"Open NASA source record: " + image.title}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={image.imageUrl} alt={frame.alt} loading="lazy" decoding="async" />
+                  </a>
+                ) : <div className={styles.collageFallback}><span>{frame.label}</span><strong>{frame.title}</strong></div>}
+                <figcaption><span>0{index + 1} / {frame.label}</span>{image && <a href={image.pageUrl} target="_blank" rel="noreferrer">NASA source ↗</a>}</figcaption>
               </figure>
-              <div><h3>{frame.title}</h3><p>{frame.detail}</p>{image && <a href={image.pageUrl} target="_blank" rel="noreferrer">NASA image record ↗</a>}</div>
+              <div className={styles.atlasCopy}>
+                <h3>{frame.title}</h3>
+                <p>{frame.detail}</p>
+                {image && <small>IMAGE: {image.title}</small>}
+              </div>
             </article>
           );
         })}
@@ -168,29 +406,46 @@ export default async function DepartmentPage({ params }: { params: Promise<{ slu
   if (!Object.prototype.hasOwnProperty.call(departments, slug)) notFound();
 
   const department = departments[slug as ArticleDepartment];
-  const departmentImageQueries =
-    slug === "frontier-tech" ? frontierFrames :
-    slug === "tapestry-of-worlds" ? tapestryFrames : [];
-  const [artwork, ...departmentImages] = await Promise.all([
-    searchNasaImage(department.imageQuery),
-    ...departmentImageQueries.map((frame) => searchNasaImage(frame.query)),
-  ]);
+  let artwork: NasaImage | null = null;
+  let departmentImages: (NasaImage | null)[] = [];
+
+  if (slug === "tapestry-of-worlds") {
+    const [openingArtwork, ...tapestryImages] = await Promise.all([
+      searchNasaImage("NASA Webb Carina Nebula Cosmic Cliffs stellar nursery"),
+      ...tapestryOpeningFrames.map((frame) => searchNasaImage(frame.query)),
+      ...tapestryDeepFrames.map((frame) => searchNasaImage(frame.query)),
+    ]);
+    artwork = openingArtwork;
+    departmentImages = tapestryImages;
+  } else {
+    const departmentImageQueries = slug === "frontier-tech" ? frontierFrames : [];
+    const images = await Promise.all([
+      searchNasaImage(department.imageQuery),
+      ...departmentImageQueries.map((frame) => searchNasaImage(frame.query)),
+    ]);
+    artwork = images[0] ?? null;
+    departmentImages = images.slice(1);
+  }
 
   return (
     <main className={"oo-department-page oo-department-editorial oo-department-" + slug}>
-      <header className="oo-department-hero">
-        <div className="oo-department-hero-copy">
-          <span className="kicker">{department.number} / ORBIT &amp; ORIGIN · DEPARTMENT</span>
-          <h1>{department.title}</h1>
-          <p className="oo-department-subtitle">{department.subtitle}</p>
-          <p className="muted">{department.description}</p>
-          <div className="oo-department-hero-actions"><Link href="/issues">Read the editions ↗</Link><Link href="/about">About the publication</Link></div>
-        </div>
-        <figure className="oo-department-art">
-          {artwork ? <a href={artwork.pageUrl} target="_blank" rel="noreferrer"><img src={artwork.imageUrl} alt={department.imageAlt} fetchPriority="high" decoding="async" /></a> : <div className="oo-department-art-fallback"><span>ORBIT &amp; ORIGIN</span><strong>{department.title}</strong></div>}
-          <figcaption>{artwork ? <>NASA Image and Video Library · <a href={artwork.pageUrl} target="_blank" rel="noreferrer">{artwork.title} ↗</a></> : "A department of ORBIT & ORIGIN"}</figcaption>
-        </figure>
-      </header>
+      {slug === "tapestry-of-worlds" ? (
+        <TapestryOpening artwork={artwork} images={departmentImages.slice(0, 4)} />
+      ) : (
+        <header className="oo-department-hero">
+          <div className="oo-department-hero-copy">
+            <span className="kicker">{department.number} / ORBIT &amp; ORIGIN · DEPARTMENT</span>
+            <h1>{department.title}</h1>
+            <p className="oo-department-subtitle">{department.subtitle}</p>
+            <p className="muted">{department.description}</p>
+            <div className="oo-department-hero-actions"><Link href="/issues">Read the editions ↗</Link><Link href="/about">About the publication</Link></div>
+          </div>
+          <figure className="oo-department-art">
+            {artwork ? <a href={artwork.pageUrl} target="_blank" rel="noreferrer"><img src={artwork.imageUrl} alt={department.imageAlt} fetchPriority="high" decoding="async" /></a> : <div className="oo-department-art-fallback"><span>ORBIT &amp; ORIGIN</span><strong>{department.title}</strong></div>}
+            <figcaption>{artwork ? <>NASA Image and Video Library · <a href={artwork.pageUrl} target="_blank" rel="noreferrer">{artwork.title} ↗</a></> : "A department of ORBIT & ORIGIN"}</figcaption>
+          </figure>
+        </header>
+      )}
 
       <section className="oo-department-themes" aria-label="Department coverage">
         {department.themes.map((theme, index) => <span key={theme}><small>0{index + 1}</small>{theme}</span>)}
@@ -205,7 +460,11 @@ export default async function DepartmentPage({ params }: { params: Promise<{ slu
         {department.highlights.map((item) => <article key={item.number}><span>{item.number}</span><h3>{item.title}</h3><p>{item.body}</p></article>)}
       </section>
 
-      {slug === "tapestry-of-worlds" && <><TapestryBookFeature /><TapestryGallery items={departmentImages} /></>}
+      {slug === "tapestry-of-worlds" && <>
+        <TapestryBookFeature />
+        <TapestryJourney />
+        <TapestryGallery items={departmentImages.slice(4)} />
+      </>}
       {slug === "frontier-tech" && <FrontierGallery items={departmentImages} />}
       {slug === "universal-record" && <><UniversalRecordFeature image={artwork} /><UniversalRecordMethod /></>}
 
