@@ -27,17 +27,7 @@ const equations = [
     latex:String.raw`F = G\frac{m_1m_2}{r^2}`,
     meaning:"The gravitational force between two point masses is proportional to the product of their masses and inversely proportional to the square of their separation.",
     note:"Ideal point-mass model; r is the distance between the mass centres.",
-    formula:(
-      <math display="block" aria-label="F equals G times m one times m two divided by r squared">
-        <mrow>
-          <mi>F</mi><mo>=</mo><mi>G</mi>
-          <mfrac>
-            <mrow><msub><mi>m</mi><mn>1</mn></msub><msub><mi>m</mi><mn>2</mn></msub></mrow>
-            <msup><mi>r</mi><mn>2</mn></msup>
-          </mfrac>
-        </mrow>
-      </math>
-    ),
+    formula: <span className="oo-sd-formula" aria-label="F equals G times m one m two divided by r squared">F = G <span className="oo-math-fraction"><span>m<sub>1</sub>m<sub>2</sub></span><span>r<sup>2</sup></span></span></span>,
   },
   {
     label:"02 / CIRCULAR ORBITS",
@@ -45,14 +35,7 @@ const equations = [
     latex:String.raw`v = \sqrt{\frac{GM}{r}}`,
     meaning:"For a circular orbit, gravity supplies the centripetal acceleration required to keep the object on its path.",
     note:"Assumes a two-body system with the orbiting body's mass negligible compared with the central mass M.",
-    formula:(
-      <math display="block" aria-label="v equals the square root of G M divided by r">
-        <mrow>
-          <mi>v</mi><mo>=</mo>
-          <msqrt><mfrac><mrow><mi>G</mi><mi>M</mi></mrow><mi>r</mi></mfrac></msqrt>
-        </mrow>
-      </math>
-    ),
+    formula: <span className="oo-sd-formula" aria-label="v equals square root of G M divided by r">v = √(GM / r)</span>,
   },
   {
     label:"03 / WAVES & LIGHT",
@@ -60,17 +43,7 @@ const equations = [
     latex:String.raw`v = f\lambda,\qquad c = f\lambda\;\text{(vacuum)}`,
     meaning:"Wave speed is the product of frequency and wavelength. For electromagnetic radiation in vacuum, that speed is c.",
     note:"f is frequency, λ is wavelength, and c is the vacuum speed of light.",
-    formula:(
-      <math display="block" aria-label="v equals f lambda; c equals f lambda in a vacuum">
-        <mrow>
-          <mi>v</mi><mo>=</mo><mi>f</mi><mi>λ</mi>
-          <mspace width="1em"/>
-          <mtext>and</mtext>
-          <mspace width="1em"/>
-          <mi>c</mi><mo>=</mo><mi>f</mi><mi>λ</mi>
-        </mrow>
-      </math>
-    ),
+    formula: <span className="oo-sd-formula" aria-label="v equals f lambda; c equals f lambda in vacuum">v = fλ <span className="oo-math-separator">and</span> c = fλ</span>,
   },
   {
     label:"04 / LIGHT & DISTANCE",
@@ -78,17 +51,7 @@ const equations = [
     latex:String.raw`F = \frac{L}{4\pi d^2}`,
     meaning:"For an isotropic source, emitted power spreads over spherical surfaces, so the received flux decreases with the square of distance.",
     note:"L is luminosity and d is distance from the source; absorption is neglected.",
-    formula:(
-      <math display="block" aria-label="F equals L divided by four pi d squared">
-        <mrow>
-          <mi>F</mi><mo>=</mo>
-          <mfrac>
-            <mi>L</mi>
-            <mrow><mn>4</mn><mi>π</mi><msup><mi>d</mi><mn>2</mn></msup></mrow>
-          </mfrac>
-        </mrow>
-      </math>
-    ),
+    formula: <span className="oo-sd-formula" aria-label="F equals L divided by four pi d squared">F = <span className="oo-math-fraction"><span>L</span><span>4πd<sup>2</sup></span></span></span>,
   },
   {
     label:"05 / COSMOLOGY",
@@ -96,11 +59,7 @@ const equations = [
     latex:String.raw`v \approx H_0 d`,
     meaning:"At relatively small cosmological redshifts, recession speed is approximately proportional to distance.",
     note:"A low-redshift approximation; precision cosmology uses the full expansion history of the Universe.",
-    formula:(
-      <math display="block" aria-label="v is approximately H zero times d">
-        <mrow><mi>v</mi><mo>≈</mo><msub><mi>H</mi><mn>0</mn></msub><mi>d</mi></mrow>
-      </math>
-    ),
+    formula: <span className="oo-sd-formula" aria-label="v is approximately H zero times d">v ≈ H<sub>0</sub>d</span>,
   },
   {
     label:"06 / KINETIC ENERGY",
@@ -108,15 +67,7 @@ const equations = [
     latex:String.raw`K = \frac{1}{2}mv^2`,
     meaning:"The kinetic energy of a non-relativistic object depends on its mass and the square of its speed.",
     note:"Use classical mechanics when the object's speed is much smaller than the speed of light.",
-    formula:(
-      <math display="block" aria-label="K equals one half m v squared">
-        <mrow>
-          <mi>K</mi><mo>=</mo>
-          <mfrac><mn>1</mn><mn>2</mn></mfrac>
-          <mi>m</mi><msup><mi>v</mi><mn>2</mn></msup>
-        </mrow>
-      </math>
-    ),
+    formula: <span className="oo-sd-formula" aria-label="K equals one half m v squared">K = <span className="oo-math-fraction oo-math-inline-fraction"><span>1</span><span>2</span></span>mv<sup>2</sup></span>,
   },
   {
     label:"07 / KEPLERIAN MOTION",
@@ -124,18 +75,7 @@ const equations = [
     latex:String.raw`T^2 = \frac{4\pi^2}{GM}a^3`,
     meaning:"For a body orbiting a much more massive central object, the square of the orbital period is proportional to the cube of the semi-major axis.",
     note:"Newtonian two-body form with the orbiting body's mass treated as negligible. For the Solar System, T² = a³ when T is in years and a is in AU.",
-    formula:(
-      <math display="block" aria-label="T squared equals four pi squared times a cubed divided by G M">
-        <mrow>
-          <msup><mi>T</mi><mn>2</mn></msup><mo>=</mo>
-          <mfrac>
-            <mrow><mn>4</mn><msup><mi>π</mi><mn>2</mn></msup></mrow>
-            <mrow><mi>G</mi><mi>M</mi></mrow>
-          </mfrac>
-          <msup><mi>a</mi><mn>3</mn></msup>
-        </mrow>
-      </math>
-    ),
+    formula: <span className="oo-sd-formula" aria-label="T squared equals four pi squared a cubed divided by G M">T<sup>2</sup> = <span className="oo-math-fraction"><span>4π<sup>2</sup>a<sup>3</sup></span><span>GM</span></span></span>,
   },
   {
     label:"08 / GRAVITATIONAL ENERGY",
@@ -143,16 +83,7 @@ const equations = [
     latex:String.raw`v_{\mathrm{esc}} = \sqrt{\frac{2GM}{r}}`,
     meaning:"Escape speed is the minimum launch speed needed to reach infinitely far away with zero remaining speed in an ideal, time-independent gravitational field.",
     note:"Neglects atmosphere, rotation, other bodies and propulsion after launch.",
-    formula:(
-      <math display="block" aria-label="v escape equals the square root of two G M divided by r">
-        <mrow>
-          <msub><mi>v</mi><mtext>esc</mtext></msub><mo>=</mo>
-          <msqrt>
-            <mfrac><mrow><mn>2</mn><mi>G</mi><mi>M</mi></mrow><mi>r</mi></mfrac>
-          </msqrt>
-        </mrow>
-      </math>
-    ),
+    formula: <span className="oo-sd-formula" aria-label="v escape equals square root of two G M divided by r">v<sub>esc</sub> = √(2GM / r)</span>,
   },
 ];
 

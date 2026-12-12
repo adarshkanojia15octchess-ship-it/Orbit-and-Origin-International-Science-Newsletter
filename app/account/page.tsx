@@ -45,7 +45,7 @@ export default async function ReaderAccountPage({
           <div className="oo-account-access-heading">
             <span className="oo-account-eyebrow">YOUR READER PROFILE</span>
             <h2 id="oo-account-access-title">Your place in the readership.</h2>
-            <p>Sign in or create an optional reader profile. Every article and edition remains open to everyone; an account does not unlock editorial or administrator tools.</p>
+            <p>Sign in with email or Google, or create an optional reader profile. Every article and edition remains open to everyone; a reader account does not unlock editorial or administrator tools.</p>
           </div>
 
           {params.error && (
@@ -60,11 +60,33 @@ export default async function ReaderAccountPage({
           {params["check-email"] && <p className="oo-account-notice" role="status">Check your inbox for the confirmation email, then follow its link to finish creating your reader account.</p>}
           {params.welcome && <p className="oo-account-notice" role="status">You are signed in to your reader account.</p>}
 
+          {!user && (
+            <>
+              <section className="oo-account-google-entry" aria-labelledby="oo-account-google-title">
+                <div>
+                  <span className="oo-account-card-kicker">QUICK READER ACCESS</span>
+                  <h3 id="oo-account-google-title">Continue with Google.</h3>
+                  <p>Use Google to create a new reader profile or sign in to an existing one. This does not subscribe you to email editions.</p>
+                </div>
+                <form action={signInReaderWithGoogle}>
+                  <button className="oo-account-google" type="submit">
+                    <span className="oo-account-google-mark" aria-hidden="true">G</span>
+                    Continue with Google
+                    <span className="oo-account-google-arrow" aria-hidden="true">↗</span>
+                  </button>
+                </form>
+              </section>
+              <div className="oo-account-divider oo-account-divider-centered"><span>OR CONTINUE WITH EMAIL</span></div>
+            </>
+          )}
+
           {user ? (
             <section className="oo-account-card oo-account-session">
               <span className="oo-account-card-kicker">ACTIVE READER SESSION</span>
               <h3>Welcome back.</h3>
               <p className="oo-account-card-copy">Your reader profile is signed in as <strong>{user.email || "reader"}</strong>.</p>
+              <p className="oo-account-card-copy">Email editions are managed separately and require their own consent.</p>
+              <p><Link className="oo-account-subscribe-link" href="/subscribe">Manage email editions ↗</Link></p>
               <form action={signOutReader}>
                 <button className="oo-account-submit" type="submit">Sign out of your account <span aria-hidden="true">↗</span></button>
               </form>
@@ -87,10 +109,6 @@ export default async function ReaderAccountPage({
                     <input id="reader-signin-password" name="password" type="password" autoComplete="current-password" minLength={8} maxLength={256} required />
                   </label>
                   <button className="oo-account-submit" type="submit">Sign in <span aria-hidden="true">↗</span></button>
-                </form>
-                <div className="oo-account-divider"><span>OR</span></div>
-                <form action={signInReaderWithGoogle}>
-                  <button className="oo-account-google" type="submit"><span className="oo-account-google-mark" aria-hidden="true">G</span>Continue with Google</button>
                 </form>
               </section>
 
