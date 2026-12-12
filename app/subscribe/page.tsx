@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { createClient } from "@/lib/supabase/server";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Subscribe",
@@ -19,8 +22,19 @@ const messages: Record<string, string> = {
 
 const errorStatuses = new Set(["not-configured", "email-error", "rate-limited", "invalid-token", "invalid", "error"]);
 
+async function getSignedInReaderEmail() {
+  try {
+    const supabase = await createClient();
+    const { data, error } = await supabase.auth.getUser();
+    return error ? "" : data.user?.email || "";
+  } catch {
+    // The newsletter remains available to public visitors without reader sessions.
+    return "";
+  }
+}
+
 export default async function SubscribePage({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
-  const { status } = await searchParams;
+  const [{ status }, readerEmail] = await Promise.all([searchParams, getSignedInReaderEmail()]);
   const message = status ? messages[status] || "Your request has been received." : null;
 
   return (
@@ -59,6 +73,13 @@ export default async function SubscribePage({ searchParams }: { searchParams: Pr
             <h2 id="subscribe-title">Stay curious.<br /><em>Keep looking up.</em></h2>
             <p>Receive new editions and carefully selected scientific stories, delivered with the same care that goes into every issue.</p>
           </div>
+          <div className="oo-subscribe-account-context" aria-label="Reader account and email subscription information">
+            <span>{readerEmail ? "READER PROFILE RECOGNISED" : "READER PROFILE OPTIONAL"}</span>
+            <p>{readerEmail
+              ? <>Signed in as <strong>{readerEmail}</strong>. This address is prefilled for convenience; you may change it.</>
+              : <>You can subscribe without creating a reader account. Already have a profile? <Link href="/account">Sign in or create one ↗</Link></>}</p>
+            <small>Reader sign-in and email editions are separate. This form sends email only after you give consent below and confirm the email link.</small>
+          </div>
           <div className="oo-subscribe-includes" aria-label="What the dispatch includes">
             <div><span>01</span><strong>New editions</strong><small>Read each issue as it arrives.</small></div>
             <div><span>02</span><strong>Science in context</strong><small>Discoveries, explained with care.</small></div>
@@ -73,7 +94,7 @@ export default async function SubscribePage({ searchParams }: { searchParams: Pr
           <form className="oo-subscribe-form" action="/api/subscribe" method="post">
             <label className="oo-subscribe-field">
               <span>Email address <b>REQUIRED</b></span>
-              <input type="email" name="email" required maxLength={254} autoComplete="email" placeholder="you@example.com" />
+              <input type="email" name="email" required maxLength={254} autoComplete="email" placeholder="you@example.com" defaultValue={readerEmail} />
             </label>
             <label className="oo-subscribe-field">
               <span>First name <small>OPTIONAL</small></span>
