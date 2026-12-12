@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { keepReaderInIssueLibrary } from "@/lib/auth/reader-access";
 import { searchNasaImage } from "@/lib/science/nasa-images";
 
@@ -138,6 +139,21 @@ export default async function AboutPage() {
               <div><h3>{principle.title}</h3><p>{principle.body}</p></div>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section className="oo-about-identity" aria-labelledby="oo-about-identity-title">
+        <div className="oo-about-identity-mark">
+          <Image src="/images/orbit-origin-mark.webp" alt="The ORBIT & ORIGIN emblem: a luminous central octagon surrounded by concentric orbital paths and radial antenna-like lines." width={420} height={420} />
+          <span>THE ORBIT &amp; ORIGIN EMBLEM</span>
+        </div>
+        <div className="oo-about-identity-copy">
+          <span className="kicker">A MARK OF EXPLORATION</span>
+          <h2 id="oo-about-identity-title">A small mark.<br /><em>A wide horizon.</em></h2>
+          <p>Our emblem is an original, Sputnik-inspired interpretation of the early satellite age: a reminder of the moment humanity began extending its instruments and questions beyond Earth.</p>
+          <p>The central light represents curiosity at the heart of discovery. The surrounding octagonal paths suggest orbits, measurement and successive layers of understanding; the outward lines nod to antennas and signals reaching into the unknown. Together, they express the publication’s point of view: explore widely, observe carefully and keep the evidence in view.</p>
+          <p className="oo-about-identity-note">Inspired by the spirit of Sputnik—not a reproduction of the historical spacecraft.</p>
+          <Link className="oo-about-text-link" href="/gallery">Explore the Visual Archive ↗</Link>
         </div>
       </section>
 
