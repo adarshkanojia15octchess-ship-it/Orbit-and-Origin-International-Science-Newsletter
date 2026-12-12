@@ -128,8 +128,8 @@ const tapestryDeepFrames: TapestryFrame[] = [
   {
     title: "The shadow of a black hole",
     label: "GRAVITY · OPEN QUESTIONS",
-    query: "NASA Event Horizon Telescope M87 black hole image",
-    alt: "The bright ring surrounding the dark central shadow of a black hole",
+    query: "NASA Goddard black hole accretion disk visualization black hole shadow",
+    alt: "A NASA visualization of the bright accretion flow and warped light around a black hole",
     detail: "Observations and relativity meet at one of the most extreme environments in the Universe.",
   },
 ];
@@ -238,7 +238,7 @@ function TapestryOpening({
       <div className={styles.openingFoot}>
         <span>OBSERVE / QUESTION / UNDERSTAND</span>
         <p>A visual introduction to the worlds and ideas explored across the book.</p>
-        <small>NASA imagery · Original archive records linked on every available frame · Independent editorial project</small>
+        <small>NASA imagery · Original archive records linked · ORBIT & ORIGIN is independent and not affiliated with NASA</small>
       </div>
     </section>
   );
