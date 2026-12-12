@@ -174,16 +174,16 @@ function TapestryOpening({
       <div className={styles.openingHead}>
         <div className={styles.openingCopy}>
           <span className={styles.overline}>ORBIT &amp; ORIGIN · THE COSMIC ATLAS / 01</span>
-          <p className={styles.openingEyebrow}>A JOURNEY THROUGH WORLDS</p>
+          <p className={styles.openingEyebrow}>A SCIENCE-LED JOURNEY THROUGH WORLDS</p>
           <h1 id="tapestry-opening-title">Tapestry<br /><em>of Worlds.</em></h1>
           <p className={styles.openingDeck}>
-            Begin with the earliest story the sky can tell. Follow the Sun and its planetary family. Then travel outward—to nebulae, galaxies, black holes and the questions that still stretch beyond our observations.
+            Begin with the Sun and the worlds that travel around it. Then move outward—to stellar nurseries, distant galaxies, black holes and the questions that still stretch beyond our observations.
           </p>
           <p className={styles.openingNote}>
-            An image-led astronomy journey inspired by the book <em>Tapestry of Worlds: Beyond Solar System and Universe</em>.
+            An image-led astronomy journey inspired by <em>Tapestry of Worlds: Beyond Solar System and Universe</em>.
           </p>
           <div className={styles.openingAuthors}>
-            <span>THE BOOK · TWO AUTHORS · ONE SHARED CURIOSITY</span>
+            <span>THE BOOK · A COLLABORATIVE ASTRONOMY PROJECT</span>
             <strong>Adarsh Kanojia</strong>
             <i>Author</i>
             <b>&amp;</b>
@@ -195,27 +195,39 @@ function TapestryOpening({
             <a href="#tapestry-visual-atlas">Explore the visual atlas <span aria-hidden="true">↘</span></a>
           </div>
         </div>
-        <div className={styles.openingAside}>
-          <span>FROM THE SOLAR NEIGHBOURHOOD</span>
-          <strong>to the observable Universe</strong>
-          <p>Planets · Stars · Nebulae · Galaxies · Gravity</p>
-        </div>
+        <aside className={styles.openingAside} aria-label="Featured astronomical image">
+          <figure className={styles.openingVisual}>
+            {artwork ? (
+              <a href={artwork.pageUrl} target="_blank" rel="noreferrer" aria-label={"Open NASA source record: " + artwork.title}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={artwork.imageUrl} alt="A star-forming nebula captured by a NASA space telescope" fetchPriority="high" decoding="async" />
+              </a>
+            ) : (
+              <div className={styles.collageFallback}>
+                <span>01 / STELLAR NURSERIES</span>
+                <strong>Where stars begin</strong>
+              </div>
+            )}
+            <figcaption>
+              <span>01 / STELLAR NURSERIES</span>
+              {artwork ? <a href={artwork.pageUrl} target="_blank" rel="noreferrer">View NASA source ↗</a> : <small>NASA IMAGE ARCHIVE</small>}
+            </figcaption>
+          </figure>
+          <div className={styles.openingAsideMeta}>
+            <span>FROM OUR SOLAR NEIGHBOURHOOD</span>
+            <strong>to the observable Universe</strong>
+            <p>PLANETS · STARS · NEBULAE · GALAXIES · GRAVITY</p>
+          </div>
+        </aside>
       </div>
-
-      <div className={styles.collage} aria-label="NASA-sourced visual collage">
-        <figure className={styles.collageLead}>
-          {artwork ? (
-            <a href={artwork.pageUrl} target="_blank" rel="noreferrer" aria-label={"Open NASA source record: " + artwork.title}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={artwork.imageUrl} alt="A richly structured star-forming nebula, observed by a space telescope" fetchPriority="high" decoding="async" />
-            </a>
-          ) : <div className={styles.collageFallback}><span>01 / STELLAR NURSERIES</span><strong>Where stars begin</strong></div>}
-          <figcaption>
-            <span>01 / STELLAR NURSERIES</span>
-            {artwork ? <a href={artwork.pageUrl} target="_blank" rel="noreferrer">{artwork.title} ↗</a> : <small>NASA IMAGE ARCHIVE</small>}
-          </figcaption>
-        </figure>
-
+      <div className={styles.collageHeading}>
+        <div>
+          <span className={styles.overline}>THE COSMIC ATLAS / FIRST LOOK</span>
+          <h2>Worlds at <em>a glance.</em></h2>
+        </div>
+        <p>Four starting points for a much larger journey—from our nearest star to the worlds and landscapes explored by spacecraft.</p>
+      </div>
+      <div className={styles.collage} aria-label="NASA-sourced visual introduction to the Solar System">
         {tapestryOpeningFrames.map((frame, index) => {
           const image = images[index] ?? null;
           return (
@@ -225,7 +237,12 @@ function TapestryOpening({
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={image.imageUrl} alt={frame.alt} loading="lazy" decoding="async" />
                 </a>
-              ) : <div className={styles.collageFallback}><span>0{index + 2}</span><strong>{frame.label}</strong></div>}
+              ) : (
+                <div className={styles.collageFallback}>
+                  <span>0{index + 2} / COSMIC ATLAS</span>
+                  <strong>{frame.label}</strong>
+                </div>
+              )}
               <figcaption>
                 <span>0{index + 2} / {frame.label}</span>
                 {image ? <a href={image.pageUrl} target="_blank" rel="noreferrer">NASA record ↗</a> : <small>IMAGE ARCHIVE</small>}
@@ -234,11 +251,10 @@ function TapestryOpening({
           );
         })}
       </div>
-
       <div className={styles.openingFoot}>
         <span>OBSERVE / QUESTION / UNDERSTAND</span>
-        <p>A visual introduction to the worlds and ideas explored across the book.</p>
-        <small>NASA imagery · Original archive records linked · ORBIT & ORIGIN is independent and not affiliated with NASA</small>
+        <p>Follow the evidence from familiar worlds to the frontiers of cosmic discovery.</p>
+        <small>NASA imagery · Original archive records linked · ORBIT &amp; ORIGIN is independent and not affiliated with NASA</small>
       </div>
     </section>
   );
