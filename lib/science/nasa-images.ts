@@ -17,7 +17,7 @@ function safeNasaAssetUrl(value: unknown): string | null {
   if (typeof value !== "string" || value.length > 2048) return null;
   try {
     const parsed = new URL(value);
-    if (parsed.hostname !== "images-assets.nasa.gov") return null;
+    if (parsed.hostname !== "images-assets.nasa.gov" || parsed.username || parsed.password || parsed.port) return null;
     if (parsed.protocol === "http:") parsed.protocol = "https:";
     return safeExternalUrl(parsed.toString(), ["images-assets.nasa.gov"]);
   } catch {
@@ -37,13 +37,19 @@ async function largeAssetUrl(nasaId: string, fallback?: string): Promise<string 
       const values = Array.isArray(payload)
         ? payload
         : (payload.collection?.items || []).map(item => item.href || "").filter(Boolean);
-
-      // Prefer browser-renderable high-resolution variants. TIFF originals are
+      const isBrowserRenderable = (value: string) => {
+        const path = value.toLowerCase().split("?")[0];
+        return [".jpg", ".jpeg", ".png", ".webp"].some(extension => path.endsWith(extension));
+      };
+      const findVariant = (rendition: string) => values.find(
+        value => value.includes("~" + rendition + ".") && isBrowserRenderable(value),
+      );
+      // Prefer large/original/medium browser-friendly files. TIFF originals are
       // intentionally skipped because a normal <img> element cannot display them.
-      const preferred = values.find(value => /~large\\.(?:jpe?g|png|webp)$/i.test(value))
-        || values.find(value => /~orig\\.(?:jpe?g|png|webp)$/i.test(value))
-        || values.find(value => /~medium\\.(?:jpe?g|png|webp)$/i.test(value))
-        || values.find(value => /~small\\.(?:jpe?g|png|webp)$/i.test(value));
+      const preferred = findVariant("large")
+        || findVariant("orig")
+        || findVariant("medium")
+        || findVariant("small");
       const safe = safeNasaAssetUrl(preferred);
       if (safe) return safe;
     }
