@@ -121,7 +121,7 @@ const tapestryDeepFrames: TapestryFrame[] = [
   {
     title: "Galaxies in the deep field",
     label: "THE DISTANT UNIVERSE",
-    query: "Webb First Deep Field SMACS 0723",
+    query: "SMACS 0723",
     alt: "A deep field containing distant galaxies observed by the James Webb Space Telescope",
     detail: "A small patch of sky opens onto galaxies at very different distances and cosmic epochs.",
   },
@@ -401,6 +401,8 @@ function UniversalRecordFeature({ image }: { image: NasaImage | null }) {
   );
 }
 
+const TAPESTRY_IMAGE_DEADLINE_MS = 4500;
+
 export default async function DepartmentPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   if (!Object.prototype.hasOwnProperty.call(departments, slug)) notFound();
@@ -410,22 +412,34 @@ export default async function DepartmentPage({ params }: { params: Promise<{ slu
   let departmentImages: (NasaImage | null)[] = [];
 
   if (slug === "tapestry-of-worlds") {
+    const controller = new AbortController();
+    const deadline = setTimeout(
+      () => controller.abort(new Error("Tapestry NASA image deadline reached")),
+      TAPESTRY_IMAGE_DEADLINE_MS,
+    );
     const imageWithFallback = async (queries: string[]) => {
       for (const query of queries) {
-        const image = await searchNasaImage(query);
+        if (controller.signal.aborted) return null;
+        const image = await searchNasaImage(query, controller.signal);
         if (image) return image;
       }
       return null;
     };
-    const [openingArtwork, ...tapestryImages] = await Promise.all([
-      imageWithFallback(["Carina Nebula", "Pillars of Creation"]),
-      ...tapestryOpeningFrames.map((frame) => imageWithFallback(
-        frame.label === "OUR STAR" ? ["Solar Dynamics Observatory", "Sun"] : [frame.query]
-      )),
-      ...tapestryDeepFrames.map((frame) => imageWithFallback([frame.query])),
-    ]);
-    artwork = openingArtwork;
-    departmentImages = tapestryImages;
+
+    try {
+      const [openingArtwork, ...tapestryImages] = await Promise.all([
+        imageWithFallback(["Carina Nebula", "Pillars of Creation"]),
+        ...tapestryOpeningFrames.map((frame) => imageWithFallback(
+          frame.label === "OUR STAR" ? ["Solar Dynamics Observatory", "Sun"] : [frame.query]
+        )),
+        ...tapestryDeepFrames.map((frame) => imageWithFallback([frame.query])),
+      ]);
+      artwork = openingArtwork;
+      departmentImages = tapestryImages;
+    } finally {
+      clearTimeout(deadline);
+      if (!controller.signal.aborted) controller.abort();
+    }
   } else {
     const departmentImageQueries = slug === "frontier-tech" ? frontierFrames : [];
     const images = await Promise.all([
