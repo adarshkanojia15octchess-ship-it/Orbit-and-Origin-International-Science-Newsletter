@@ -4,6 +4,23 @@
 
 An independent international science and astronomy publication.
 
+**Live website:** [orbit-and-origin-international-scie.vercel.app](https://orbit-and-origin-international-scie.vercel.app/)
+
+The address above is the permanent public link. Individual Vercel deployment URLs are temporary build addresses and should not be used as the publication's main link.
+
+## Live website and automatic updates
+
+- **Official website:** https://orbit-and-origin-international-scie.vercel.app/
+- **Production source:** the `main` branch of this GitHub repository.
+- **Automatic publishing:** Vercel is connected to this repository. Each push or merged pull request on `main` triggers a production deployment.
+- **Stable address:** the Vercel production domain is configured to auto-assign to the latest successful production deployment. The address stays the same while the website content updates.
+- **Preview addresses:** pull-request and branch-specific Vercel URLs are for review only. Share the official website address above.
+- **Deployment verification:** after the `Next.js CI` workflow succeeds on `main`, the Production route smoke test checks the public routes and confirms that the official website is serving the exact commit that was just tested.
+
+The read-only `/api/deployment-info` endpoint exposes only the deployment environment, Git branch, commit SHA and production hostname. It lets the smoke test detect a stale production alias instead of treating an older website that still returns HTTP 200 as up to date.
+
+If a production build fails or Vercel temporarily cannot create a deployment, the stable address remains on the last successful production release. It advances when a newer production deployment becomes ready; failed builds are not treated as published updates.
+
 ## Technology
 
 - Next.js App Router and React
@@ -192,9 +209,11 @@ See `.env.example`. Never commit real credentials.
 
 ## Deployment
 
-The application is intended for Vercel or another Next.js-compatible host. Configure all required environment variables in the host, apply all migrations to the production Supabase project, provision the administrator, configure Resend DNS and verify the production domain before accepting real subscribers. The subscription endpoint uses a server-only service-role key and Resend API key; never expose either to the browser.
+The production website is hosted on Vercel and connected to this GitHub repository. The `main` branch is the production source; Vercel creates preview deployments for review branches and automatically publishes successful production builds from `main` to the stable website address documented above. The GitHub repository's Website field points to the same address.
 
-Scheduled publication requires `CRON_SECRET` in the deployment environment and a host that supports the configured cron schedule. Apply migrations 004 and 005 before using article, scheduling or atomic issue-publication claim features. External provider configuration and a live deployment have not yet been verified.
+Configure all required environment variables in Vercel, apply all migrations to the production Supabase project, provision the administrator, and configure Resend DNS before accepting real subscribers. The subscription endpoint uses a server-only service-role key and Resend API key; never expose either to the browser.
+
+Scheduled publication requires `CRON_SECRET` in the deployment environment and a host that supports the configured cron schedule. Apply migrations 004 and 005 before using article, scheduling or atomic issue-publication claim features. The public production route smoke test runs after successful main-branch CI and checks that the stable website is serving the tested commit.
 
 
 ## Subscriber management and Resend campaigns

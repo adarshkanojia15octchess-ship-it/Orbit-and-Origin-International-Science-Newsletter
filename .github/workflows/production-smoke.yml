@@ -7,7 +7,9 @@ on:
         description: Exact assigned production hostname (optional; otherwise PRODUCTION_URL repository variable or documented fallback)
         required: false
         type: string
-  push:
+  workflow_run:
+    workflows: ["Next.js CI"]
+    types: [completed]
     branches: [main]
 
 permissions:
@@ -20,10 +22,13 @@ concurrency:
 jobs:
   smoke:
     name: Check public production routes
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      TARGET_URL: ${{ inputs.target_url || vars.PRODUCTION_URL || 'https://orbit-and-origin-international-scie.vercel.app' }}
+      TARGET_URL: ${{ github.event.inputs.target_url || vars.PRODUCTION_URL || 'https://orbit-and-origin-international-scie.vercel.app' }}
+      EXPECTED_SHA: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
+      EXPECTED_BRANCH: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_branch || github.ref_name }}
     steps:
       - name: Validate target URL
         run: |
@@ -60,6 +65,51 @@ jobs:
           for path in / /publisher /founder/portal /account /issues /articles; do
             check_status 200 "$path"
           done
+
+      - name: Verify the stable website serves the tested main commit
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [[ "$EXPECTED_BRANCH" != "main" ]]; then
+            echo "Skipping commit identity check for non-main manual dispatch (branch: $EXPECTED_BRANCH)."
+            exit 0
+          fi
+
+          attempt=1
+          actual=""
+          while (( attempt <= 36 )); do
+            if curl --silent --show-error --fail --location --connect-timeout 8 --max-time 15 \
+              "${TARGET_URL%/}/api/deployment-info" --output /tmp/deployment-info.json 2>/tmp/deployment-info-curl-error; then
+              actual="$(node -e '
+                try {
+                  const info = require("/tmp/deployment-info.json");
+                  process.stdout.write([
+                    info.environment || "",
+                    info.branch || "",
+                    info.commitSha || ""
+                  ].join("|"));
+                } catch {
+                  process.exit(1);
+                }
+              ' 2>/dev/null || true)"
+
+              expected="production|main|${EXPECTED_SHA}"
+              if [[ "$actual" == "$expected" ]]; then
+                echo "PASS stable production URL serves main commit $EXPECTED_SHA"
+                exit 0
+              fi
+            fi
+
+            echo "Attempt $attempt/36: expected production|main|${EXPECTED_SHA}; received ${actual:-no deployment metadata}. Waiting 5 seconds for Vercel to publish and assign the new production deployment."
+            if (( attempt < 36 )); then sleep 5; fi
+            ((attempt += 1))
+          done
+
+          echo "::error::The stable production URL is not serving the tested main commit ${EXPECTED_SHA}."
+          if [[ -s /tmp/deployment-info-curl-error ]]; then cat /tmp/deployment-info-curl-error; fi
+          if [[ -s /tmp/deployment-info.json ]]; then cat /tmp/deployment-info.json; fi
+          exit 1
 
       - name: Confirm publisher APIs reject anonymous requests after deployment
         shell: bash
