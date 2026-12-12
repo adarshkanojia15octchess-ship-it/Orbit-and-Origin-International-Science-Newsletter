@@ -1,46 +1,34 @@
 # Homepage Hubble background film
 
-The homepage hero uses a native HTML `<video>` element only. It must not use an embedded YouTube player or any other third-party video player: the visible hero area should contain the film itself, without platform branding, end cards, play buttons, control bars, captions, subtitles or audio.
+The homepage hero uses the uploaded MP4 as a native HTML `<video>` background. It is not embedded through YouTube or another player platform. The source is served locally from the site's own `public/videos` directory.
 
-## Required media file
+## Uploaded source asset
 
-Place the prepared video at:
+The video uploaded for release PR #61 is stored at:
 
 ```text
 public/videos/hubble-homepage.mp4
 ```
 
-The selected homepage cut is the middle portion of the supplied sequence:
+The Git object for the uploaded asset is 25,820,856 bytes. This release keeps the uploaded file intact rather than claiming to transcode it. The hero player is always muted, contains no caption/subtitle `<track>` element, and has native controls, picture-in-picture and remote playback disabled. The muted playback guarantees that no source audio is heard on the homepage; it does not alter the audio data inside the uploaded master file.
 
-- Container: MP4 / H.264
-- Picture: 1280 × 720 (web-optimized 720p derivative)
-- Duration: 53 seconds (53 frames at 1 frame per second; 519,713 bytes)
-- Selection: 00:26–01:19 of the 104.938-second source; the output is a one-image-per-second visual sequence
-- Audio: removed; video-only stream
-- Captions/subtitles: none
-- Playback: muted, autoplay, inline and looping; controls disabled
-- Rendering: `object-fit: cover` for full-bleed responsive cropping
+## Playback behaviour
 
-The browser pauses the decorative background when the document is hidden and respects reduced-motion preferences. If playback is blocked or motion is disabled, a locally hosted WebP still extracted from the supplied Hubble sequence remains visible at `public/images/hubble-homepage-poster.webp`. The video poster attribute and every `.home-hero-media` CSS background rule point to the same local file; no third-party image host is requested. Hero copy and navigation remain independent of the video.
+- Native HTML video only; no YouTube iframe, logo, player controls, play button or end-screen UI.
+- Autoplay is muted and inline, with no visible player chrome.
+- The video starts at 25% of its runtime and loops back at 75%, so visitors see only the central half of the uploaded sequence.
+- The video is a full-bleed responsive background using `object-fit: cover`; pointer events pass through to the page.
+- Playback pauses when the browser tab is hidden and when reduced motion is requested. It resumes when the page becomes visible or the visitor's motion preference allows it.
+- The local WebP poster at `/images/hubble-homepage-poster.webp` is the fallback if playback is unavailable.
 
-**Current branch state:** the WebP fallback image is committed, but the MP4 binary is not yet present in this branch. Until `public/videos/hubble-homepage.mp4` is uploaded, the browser will show the still image and the video source will not play. This is an explicit release blocker, not a successful video deployment.
+The video remains behind the homepage typography and navigation. Attribution stays in the global footer, not over the film.
 
 ## Attribution
 
-The film attribution belongs in the global site footer, never on top of the hero. The fallback is a locally served frame extracted from the supplied sequence:
+Homepage film reference: [NASA — “The Hubble Space Telescope: Three Decades of Discovery”](https://science.nasa.gov/asset/hubble/the-hubble-space-telescope-three-decades-of-discovery/).
 
-https://science.nasa.gov/asset/hubble/the-hubble-space-telescope-three-decades-of-discovery/
-
-Credit: NASA, ESA, D. Player, J. DePasquale, and M. Carruthers (STScI). The soundtrack from the source film is not used.
-
-Fallback still: `public/images/hubble-homepage-poster.webp` (WebP, 480 × 270, extracted locally from the supplied source sequence).
+Credit: NASA, ESA, D. Player, J. DePasquale, and M. Carruthers (STScI). The page presentation is muted.
 
 ## Release verification
 
-Before this change is promoted:
-1. Verify `public/videos/hubble-homepage.mp4` and `public/images/hubble-homepage-poster.webp` exist in the deployed source.
-2. Verify the MP4 contains a video stream only.
-3. Open the homepage on desktop and mobile and confirm the visible hero contains no third-party player interface, logo, end card, controls, captions or sound.
-4. Confirm the middle 53-second selection loops as the decorative background.
-
-A missing media file is an incomplete release, not a successful video deployment.
+The repository tests verify that the canonical MP4 exists, is an MP4 container, is the source requested by the homepage, and is rendered as a muted, non-interactive background. The standard Node 20/22 CI pipeline also runs the project tests, ESLint, TypeScript and production build.

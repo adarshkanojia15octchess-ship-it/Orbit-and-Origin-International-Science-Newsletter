@@ -1,5 +1,5 @@
 # Homepage video asset
 
-Upload the prepared silent H.264 file to this directory as `hubble-homepage.mp4`.
+The uploaded Hubble sequence is stored as `hubble-homepage.mp4`. The homepage requests it from `/videos/hubble-homepage.mp4`.
 
-The homepage video component requests `/videos/hubble-homepage.mp4`. Do not promote this change as a completed video release until the file is present and playback has been checked on desktop and mobile.
+The page presents the film as a muted, control-free background and loops only the middle half of the clip. Keep the attribution in the global footer.

@@ -11,25 +11,50 @@ export default function HomeCinematicHero({ hasLatestEdition }: { hasLatestEditi
     if (!video) return;
 
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    // Use the central half of the uploaded film, regardless of its runtime.
+    const segmentStart = () => video.duration * 0.25;
+    const segmentEnd = () => video.duration * 0.75;
+    const hasKnownDuration = () => Number.isFinite(video.duration) && video.duration > 0;
+
     const syncPlayback = () => {
       if (motionPreference.matches || document.visibilityState !== "visible") {
         video.pause();
         return;
       }
 
+      if (!hasKnownDuration()) return;
+
+      const start = segmentStart();
+      const end = segmentEnd();
+      if (video.currentTime < start || video.currentTime >= end) {
+        video.currentTime = start;
+      }
+
       const playback = video.play();
       if (playback && typeof playback.catch === "function") {
         playback.catch(() => {
-          // The local Hubble still remains visible if autoplay is blocked by the browser.
+          // Keep the local poster visible if the browser blocks background autoplay.
         });
       }
     };
 
-    syncPlayback();
+    const keepMiddleSegmentLooping = () => {
+      if (!hasKnownDuration() || video.currentTime < segmentEnd()) return;
+      video.currentTime = segmentStart();
+    };
+
+    video.addEventListener("loadedmetadata", syncPlayback);
+    video.addEventListener("timeupdate", keepMiddleSegmentLooping);
     motionPreference.addEventListener("change", syncPlayback);
     document.addEventListener("visibilitychange", syncPlayback);
 
+    // The metadata event may have fired before the effect was attached.
+    if (video.readyState >= HTMLMediaElement.HAVE_METADATA) syncPlayback();
+
     return () => {
+      video.removeEventListener("loadedmetadata", syncPlayback);
+      video.removeEventListener("timeupdate", keepMiddleSegmentLooping);
       motionPreference.removeEventListener("change", syncPlayback);
       document.removeEventListener("visibilitychange", syncPlayback);
       video.pause();
@@ -44,10 +69,11 @@ export default function HomeCinematicHero({ hasLatestEdition }: { hasLatestEditi
           className="home-hero-video"
           autoPlay
           muted
-          loop
           playsInline
           controls={false}
-          preload="auto"
+          disablePictureInPicture
+          disableRemotePlayback
+          preload="metadata"
           poster="/images/hubble-homepage-poster.webp"
           tabIndex={-1}
         >
