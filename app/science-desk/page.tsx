@@ -21,12 +21,139 @@ const milestones:Milestone[] = [
 ];
 
 const equations = [
-  {label:"01 / UNIVERSAL GRAVITATION",name:"Newton's law of gravitation",formula:"F = G m₁m₂ / r²",meaning:"The gravitational force between two point masses is proportional to the product of their masses and inversely proportional to the square of their separation.",note:"G is the gravitational constant; r is the distance between the mass centres."},
-  {label:"02 / CIRCULAR ORBITS",name:"Orbital speed",formula:"v = √(GM / r)",meaning:"For an ideal circular orbit around a much larger central mass, this gives the speed needed for the orbit.",note:"M is the central mass; r is the orbital radius measured from its centre."},
-  {label:"03 / WAVES & LIGHT",name:"Wave relation",formula:"v = fλ · c = fλ (vacuum)",meaning:"Wave speed equals frequency multiplied by wavelength. In a vacuum, electromagnetic waves travel at the speed of light, c.",note:"f is frequency; λ is wavelength."},
-  {label:"04 / LIGHT & DISTANCE",name:"Inverse-square flux",formula:"F = L / (4πd²)",meaning:"For an isotropic source, received flux decreases with the square of distance as emitted power spreads over a larger sphere.",note:"L is luminosity; d is distance from the source."},
-  {label:"05 / COSMOLOGY",name:"Hubble–Lemaître relation",formula:"v ≈ H₀d",meaning:"At relatively small cosmological redshifts, recession speed is approximately proportional to distance.",note:"An introductory approximation; precision cosmology uses the full expansion history of the Universe."},
-  {label:"06 / KINETIC ENERGY",name:"Classical kinetic energy",formula:"K = ½mv²",meaning:"The kinetic energy of a non-relativistic object depends on its mass and the square of its speed.",note:"At speeds approaching the speed of light, relativistic mechanics is required."},
+  {
+    label:"01 / UNIVERSAL GRAVITATION",
+    name:"Newton's law of gravitation",
+    latex:String.raw`F = G\frac{m_1m_2}{r^2}`,
+    meaning:"The gravitational force between two point masses is proportional to the product of their masses and inversely proportional to the square of their separation.",
+    note:"Ideal point-mass model; r is the distance between the mass centres.",
+    formula:(
+      <math display="block" aria-label="F equals G times m one times m two divided by r squared">
+        <mrow>
+          <mi>F</mi><mo>=</mo><mi>G</mi>
+          <mfrac>
+            <mrow><msub><mi>m</mi><mn>1</mn></msub><msub><mi>m</mi><mn>2</mn></msub></mrow>
+            <msup><mi>r</mi><mn>2</mn></msup>
+          </mfrac>
+        </mrow>
+      </math>
+    ),
+  },
+  {
+    label:"02 / CIRCULAR ORBITS",
+    name:"Orbital speed",
+    latex:String.raw`v = \sqrt{\frac{GM}{r}}`,
+    meaning:"For a circular orbit, gravity supplies the centripetal acceleration required to keep the object on its path.",
+    note:"Assumes a two-body system with the orbiting body's mass negligible compared with the central mass M.",
+    formula:(
+      <math display="block" aria-label="v equals the square root of G M divided by r">
+        <mrow>
+          <mi>v</mi><mo>=</mo>
+          <msqrt><mfrac><mrow><mi>G</mi><mi>M</mi></mrow><mi>r</mi></mfrac></msqrt>
+        </mrow>
+      </math>
+    ),
+  },
+  {
+    label:"03 / WAVES & LIGHT",
+    name:"Wave relation",
+    latex:String.raw`v = f\lambda,\qquad c = f\lambda\;\text{(vacuum)}`,
+    meaning:"Wave speed is the product of frequency and wavelength. For electromagnetic radiation in vacuum, that speed is c.",
+    note:"f is frequency, λ is wavelength, and c is the vacuum speed of light.",
+    formula:(
+      <math display="block" aria-label="v equals f lambda; c equals f lambda in a vacuum">
+        <mrow>
+          <mi>v</mi><mo>=</mo><mi>f</mi><mi>λ</mi>
+          <mspace width="1em"/>
+          <mtext>and</mtext>
+          <mspace width="1em"/>
+          <mi>c</mi><mo>=</mo><mi>f</mi><mi>λ</mi>
+        </mrow>
+      </math>
+    ),
+  },
+  {
+    label:"04 / LIGHT & DISTANCE",
+    name:"Inverse-square flux",
+    latex:String.raw`F = \frac{L}{4\pi d^2}`,
+    meaning:"For an isotropic source, emitted power spreads over spherical surfaces, so the received flux decreases with the square of distance.",
+    note:"L is luminosity and d is distance from the source; absorption is neglected.",
+    formula:(
+      <math display="block" aria-label="F equals L divided by four pi d squared">
+        <mrow>
+          <mi>F</mi><mo>=</mo>
+          <mfrac>
+            <mi>L</mi>
+            <mrow><mn>4</mn><mi>π</mi><msup><mi>d</mi><mn>2</mn></msup></mrow>
+          </mfrac>
+        </mrow>
+      </math>
+    ),
+  },
+  {
+    label:"05 / COSMOLOGY",
+    name:"Hubble–Lemaître relation",
+    latex:String.raw`v \approx H_0 d`,
+    meaning:"At relatively small cosmological redshifts, recession speed is approximately proportional to distance.",
+    note:"A low-redshift approximation; precision cosmology uses the full expansion history of the Universe.",
+    formula:(
+      <math display="block" aria-label="v is approximately H zero times d">
+        <mrow><mi>v</mi><mo>≈</mo><msub><mi>H</mi><mn>0</mn></msub><mi>d</mi></mrow>
+      </math>
+    ),
+  },
+  {
+    label:"06 / KINETIC ENERGY",
+    name:"Classical kinetic energy",
+    latex:String.raw`K = \frac{1}{2}mv^2`,
+    meaning:"The kinetic energy of a non-relativistic object depends on its mass and the square of its speed.",
+    note:"Use classical mechanics when the object's speed is much smaller than the speed of light.",
+    formula:(
+      <math display="block" aria-label="K equals one half m v squared">
+        <mrow>
+          <mi>K</mi><mo>=</mo>
+          <mfrac><mn>1</mn><mn>2</mn></mfrac>
+          <mi>m</mi><msup><mi>v</mi><mn>2</mn></msup>
+        </mrow>
+      </math>
+    ),
+  },
+  {
+    label:"07 / KEPLERIAN MOTION",
+    name:"Kepler's third law",
+    latex:String.raw`T^2 = \frac{4\pi^2}{GM}a^3`,
+    meaning:"For a body orbiting a much more massive central object, the square of the orbital period is proportional to the cube of the semi-major axis.",
+    note:"Newtonian two-body form with the orbiting body's mass treated as negligible. For the Solar System, T² = a³ when T is in years and a is in AU.",
+    formula:(
+      <math display="block" aria-label="T squared equals four pi squared times a cubed divided by G M">
+        <mrow>
+          <msup><mi>T</mi><mn>2</mn></msup><mo>=</mo>
+          <mfrac>
+            <mrow><mn>4</mn><msup><mi>π</mi><mn>2</mn></msup></mrow>
+            <mrow><mi>G</mi><mi>M</mi></mrow>
+          </mfrac>
+          <msup><mi>a</mi><mn>3</mn></msup>
+        </mrow>
+      </math>
+    ),
+  },
+  {
+    label:"08 / GRAVITATIONAL ENERGY",
+    name:"Escape speed",
+    latex:String.raw`v_{\mathrm{esc}} = \sqrt{\frac{2GM}{r}}`,
+    meaning:"Escape speed is the minimum launch speed needed to reach infinitely far away with zero remaining speed in an ideal, time-independent gravitational field.",
+    note:"Neglects atmosphere, rotation, other bodies and propulsion after launch.",
+    formula:(
+      <math display="block" aria-label="v escape equals the square root of two G M divided by r">
+        <mrow>
+          <msub><mi>v</mi><mtext>esc</mtext></msub><mo>=</mo>
+          <msqrt>
+            <mfrac><mrow><mn>2</mn><mi>G</mi><mi>M</mi></mrow><mi>r</mi></mfrac>
+          </msqrt>
+        </mrow>
+      </math>
+    ),
+  },
 ];
 
 const facts = [
@@ -79,8 +206,27 @@ export default function ScienceDeskPage(){
       </section>
 
       <section className="oo-sd-equations" id="equations" aria-labelledby="oo-sd-equations-title">
-        <div className="oo-sd-section-heading"><div><span className="kicker">THEORY, MADE VISIBLE</span><h2 id="oo-sd-equations-title">A few powerful <em>relationships.</em></h2></div><p>Equations are compact descriptions of how quantities relate. Read the conditions as carefully as the symbols.</p></div>
-        <div className="oo-sd-equation-grid">{equations.map(item=><article key={item.label}><span>{item.label}</span><h3>{item.name}</h3><code>{item.formula}</code><p>{item.meaning}</p><small>{item.note}</small></article>)}</div>
+        <div className="oo-sd-section-heading"><div><span className="kicker">THEORY, MADE VISIBLE</span><h2 id="oo-sd-equations-title">A few powerful <em>relationships.</em></h2></div><p>Mathematical notation, rendered clearly. Open any card to inspect its LaTeX source and the assumptions behind the equation.</p></div>
+        <div className="oo-sd-equation-grid">
+          {equations.map((item,index)=>(
+            <article className="oo-sd-equation-card" key={item.label}>
+              <div className="oo-sd-equation-card-top">
+                <span>{item.label}</span>
+                <span className="oo-sd-equation-index">0{index+1}</span>
+              </div>
+              <h3>{item.name}</h3>
+              <div className="oo-sd-equation-display" data-latex={item.latex}>{item.formula}</div>
+              <p>{item.meaning}</p>
+              <div className="oo-sd-equation-foot">
+                <small>{item.note}</small>
+                <details className="oo-sd-equation-source">
+                  <summary>View LaTeX source <span aria-hidden="true">＋</span></summary>
+                  <code>{item.latex}</code>
+                </details>
+              </div>
+            </article>
+          ))}
+        </div>
       </section>
 
       <section className="oo-sd-facts" aria-labelledby="oo-sd-facts-title">
