@@ -149,6 +149,15 @@ test("Tapestry of Worlds is a book-led, NASA-sourced visual journey with a respo
   assert.match(css, /@media\(max-width:620px\)/);
   assert.match(css, /@media\(prefers-reduced-motion:\s*reduce\)/);
   assert.match(css, /object-fit:\s*contain/);
+  const nasaImages = await read("lib/science/nasa-images.ts");
+  assert.match(nasaImages, /function safeNasaAssetUrl/);
+  assert.match(nasaImages, /parsed\\.hostname !== "images-assets\\.nasa\\.gov"/);
+  assert.match(nasaImages, /parsed\\.protocol === "http:"/);
+  assert.match(nasaImages, /parsed\\.protocol = "https:"/);
+  assert.match(nasaImages, /~large/);
+  assert.match(nasaImages, /~orig/);
+  assert.match(nasaImages, /~medium/);
+
 });
 
 test("Frontier Tech and the Universal Record have distinct visual editorial modules", async () => {
