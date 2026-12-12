@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import SiteHeader, { type SiteNavSection } from "@/components/site-header";
 import { createClient } from "@/lib/supabase/server";
 import "./globals.css";
 import "./orbit-expansion.css";
@@ -14,17 +15,35 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://orbit-and-origin-international-scie.vercel.app"),
 };
 
-const publicNav = [
-  ["Issues", "/issues"],
-  ["Special Issues", "/special-issues"],
-  ["Visual Archive", "/gallery"],
-  ["Science Desk", "/science-desk"],
-  ["Science Observatory", "/observatory"],
-  ["Sky Explorer", "/sky-explorer"],
-  ["Tapestry of Worlds", "/departments/tapestry-of-worlds"],
-  ["Frontier Tech", "/departments/frontier-tech"],
-  ["The Universal Record", "/departments/universal-record"],
-  ["About", "/about"],
+const publicNavSections: SiteNavSection[] = [
+  {
+    label: "Read",
+    items: [
+      { label: "Issues", href: "/issues" },
+      { label: "Special Issues", href: "/special-issues" },
+    ],
+  },
+  {
+    label: "Explore",
+    items: [
+      { label: "Tapestry of Worlds", href: "/departments/tapestry-of-worlds" },
+      { label: "Frontier Tech", href: "/departments/frontier-tech" },
+      { label: "The Universal Record", href: "/departments/universal-record" },
+      { label: "Sky Explorer", href: "/sky-explorer" },
+    ],
+  },
+  {
+    label: "Science",
+    items: [
+      { label: "Visual Archive", href: "/gallery" },
+      { label: "Science Desk", href: "/science-desk" },
+      { label: "Science Observatory", href: "/observatory" },
+    ],
+  },
+  {
+    label: "About",
+    items: [{ label: "About the publication", href: "/about" }],
+  },
 ];
 
 async function getNavigationAccess() {
@@ -48,27 +67,19 @@ async function getNavigationAccess() {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const { isAdmin, isReader } = await getNavigationAccess();
   const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "adarshkanojia15octchess@gmail.com";
-  const nav = isReader
-    ? [["Issues", "/issues"], ["Special Issues", "/special-issues"]]
+  const navSections: SiteNavSection[] = isReader
+    ? [publicNavSections[0]]
     : isAdmin
-      ? [...publicNav, ["Founder Workspace", "/founder/portal"]]
-      : publicNav;
+      ? [
+          ...publicNavSections,
+          { label: "Workspace", items: [{ label: "Founder Workspace", href: "/founder/portal" }] },
+        ]
+      : publicNavSections;
 
   return (
     <html lang="en">
       <body>
-        <header className={"site-header" + (isReader ? " reader-mode-header" : "")}>
-          <Link className="site-brand" href={isReader ? "/issues" : "/"} aria-label="ORBIT & ORIGIN home"><Image src="/images/orbit-origin-mark.webp" alt="" width={44} height={44} priority /><span className="wordmark">ORBIT <span>&amp;</span> ORIGIN</span></Link>
-          <nav aria-label="Main navigation">
-            {nav.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
-          </nav>
-          <div className="header-actions">
-            {isReader
-              ? <Link className="reader-link" href="/account">Reader account</Link>
-              : <Link className="reader-link" href="/account">Reader sign in</Link>}
-            {!isReader && <Link className="subscribe-link" href="/subscribe">Subscribe ↗</Link>}
-          </div>
-        </header>
+        <SiteHeader sections={navSections} isReader={isReader} isAdmin={isAdmin} />
         {children}
         <footer className={"site-footer" + (isReader ? " reader-mode-footer" : "")}>
           <div>
