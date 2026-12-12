@@ -20,7 +20,7 @@ export default function HomeCinematicHero({ hasLatestEdition }: { hasLatestEditi
       const playback = video.play();
       if (playback && typeof playback.catch === "function") {
         playback.catch(() => {
-          // The NASA poster remains visible if autoplay is blocked by the browser.
+          // The local Hubble still remains visible if autoplay is blocked by the browser.
         });
       }
     };
