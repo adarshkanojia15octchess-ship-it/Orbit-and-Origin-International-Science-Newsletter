@@ -151,12 +151,12 @@ test("Tapestry of Worlds is a book-led, NASA-sourced visual journey with a respo
   assert.match(css, /object-fit:\s*contain/);
   const nasaImages = await read("lib/science/nasa-images.ts");
   assert.match(nasaImages, /function safeNasaAssetUrl/);
-  assert.match(nasaImages, /parsed\\.hostname !== "images-assets\\.nasa\\.gov"/);
-  assert.match(nasaImages, /parsed\\.protocol === "http:"/);
-  assert.match(nasaImages, /parsed\\.protocol = "https:"/);
-  assert.match(nasaImages, /~large/);
-  assert.match(nasaImages, /~orig/);
-  assert.match(nasaImages, /~medium/);
+  assert.ok(nasaImages.includes('parsed.hostname !== "images-assets.nasa.gov"'));
+  assert.ok(nasaImages.includes('parsed.protocol === "http:"'));
+  assert.ok(nasaImages.includes('parsed.protocol = "https:"'));
+  assert.ok(nasaImages.includes('findVariant("large")'));
+  assert.ok(nasaImages.includes('findVariant("orig")'));
+  assert.ok(nasaImages.includes('findVariant("medium")'));
 
 });
 
