@@ -40,14 +40,18 @@ test("About page also uses the shared image deadline and retains the emblem", as
   assert.match(about, /Inspired by the spirit of Sputnik/);
 });
 
-test("public navigation includes the Science Desk and Visual Archive without expanding reader access", async () => {
+test("grouped public navigation includes the Science Desk and Visual Archive without expanding reader access", async () => {
   const layout = await read("app/layout.tsx");
-  assert.match(layout, /\["Visual Archive", "\/gallery"\]/);
-  assert.match(layout, /\["Science Desk", "\/science-desk"\]/);
-  assert.match(layout, /isReader\s*\?\s*\[\["Issues", "\/issues"\], \["Special Issues", "\/special-issues"\]\]/);
-  assert.match(layout, /isAdmin\s*&&\s*<Link href="\/founder\/portal">Founder Workspace/);
+  const header = await read("components/site-header.tsx");
+  assert.match(layout, /label:\\s*"Visual Archive",\\s*href:\\s*"\\/gallery"/);
+  assert.match(layout, /label:\\s*"Science Desk",\\s*href:\\s*"\\/science-desk"/);
+  assert.match(layout, /label:\\s*"Read"/);
+  assert.match(layout, /label:\\s*"Explore"/);
+  assert.match(layout, /label:\\s*"Science"/);
+  assert.match(layout, /isReader\\s*\\?\\s*\\[publicNavSections\\[0\\]\\]/);
+  assert.match(layout, /label:\\s*"Founder Workspace"/);
   assert.match(layout, /footer-brand/);
-  assert.match(layout, /site-brand/);
+  assert.match(header, /site-brand/);
 });
 
 test("expanded header has separate layout tracks and compact tablet/mobile breakpoints", async () => {
