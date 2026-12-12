@@ -20,7 +20,7 @@ export default function HomeCinematicHero({ hasLatestEdition }: { hasLatestEditi
       const playback = video.play();
       if (playback && typeof playback.catch === "function") {
         playback.catch(() => {
-          // The poster remains visible when a browser or data policy blocks autoplay.
+          // The NASA poster remains visible if autoplay is blocked by the browser.
         });
       }
     };
@@ -46,8 +46,9 @@ export default function HomeCinematicHero({ hasLatestEdition }: { hasLatestEditi
           muted
           loop
           playsInline
-          preload="metadata"
-          poster="https://images-assets.nasa.gov/image/PIA12348/PIA12348~orig.jpg"
+          controls={false}
+          preload="auto"
+          poster="/images/hubble-homepage-poster.webp"
           tabIndex={-1}
         >
           <source src="/videos/hubble-homepage.mp4" type="video/mp4" />
@@ -88,11 +89,6 @@ export default function HomeCinematicHero({ hasLatestEdition }: { hasLatestEditi
           <span className="home-hero-index">01</span>
           <span>EXPLORING THE UNIVERSE<br />UNDERSTANDING OUR PLACE</span>
         </div>
-        <div className="home-hero-media-credit">
-          <span>HUBBLE IMAGERY · SILENT VISUAL SEQUENCE</span>
-          <span>Prepared for ORBIT &amp; ORIGIN · No audio</span>
-        </div>
-        <span className="home-hero-silent-mark" aria-label="Background video is muted">SILENT FILM</span>
       </div>
     </section>
   );
