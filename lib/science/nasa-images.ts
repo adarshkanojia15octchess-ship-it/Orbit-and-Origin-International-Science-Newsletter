@@ -100,3 +100,32 @@ export async function searchNasaImage(query: string, signal?: AbortSignal): Prom
     return null;
   }
 }
+
+
+/**
+ * Resolve a group of NASA images under one shared deadline.
+ * Individual searches still validate NASA hosts and asset renditions;
+ * this wrapper prevents one slow manifest from holding an entire page open.
+ */
+export async function searchNasaImages(
+  queries: readonly string[],
+  deadlineMs = 4500,
+): Promise<(NasaImage | null)[]> {
+  const safeDeadlineMs = Number.isFinite(deadlineMs)
+    ? Math.max(250, Math.min(deadlineMs, 10000))
+    : 4500;
+  const controller = new AbortController();
+  const deadline = setTimeout(
+    () => controller.abort(new Error("NASA image batch deadline reached")),
+    safeDeadlineMs,
+  );
+
+  try {
+    return await Promise.all(
+      queries.map((query) => searchNasaImage(query, controller.signal)),
+    );
+  } finally {
+    clearTimeout(deadline);
+    controller.abort();
+  }
+}
