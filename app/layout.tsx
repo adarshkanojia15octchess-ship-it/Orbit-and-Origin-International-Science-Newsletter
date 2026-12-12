@@ -94,6 +94,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               </>
             )}
           </div>
+          <p className="footer-hubble-credit">
+            Homepage film: <a href="https://science.nasa.gov/asset/hubble/the-hubble-space-telescope-three-decades-of-discovery/" target="_blank" rel="noopener noreferrer">“The Hubble Space Telescope: Three Decades of Discovery”</a>.
+            Credit: NASA, ESA, D. Player, J. DePasquale, and M. Carruthers (STScI). The homepage cut is silent.
+          </p>
           <small>© 2026 Adarsh Kanojia. All rights reserved.<span>Independent science publishing. Accuracy before sensationalism.</span></small>
         </footer>
       </body>
