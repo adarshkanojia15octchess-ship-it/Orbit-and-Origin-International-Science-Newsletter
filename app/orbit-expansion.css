@@ -582,3 +582,58 @@
   .site-nav-menu a>span:last-child,.site-header .subscribe-link,.site-menu-toggle>span {transition:none!important;animation:none!important}
   .site-brand:hover,.site-header .subscribe-link:hover {transform:none}
 }
+
+
+/* Mathematical glyphs use typed HTML elements; LaTeX remains available below each expression. */
+.oo-sd-equation-display .oo-sd-formula {
+  display:inline-flex;
+  min-width:0;
+  align-items:center;
+  justify-content:center;
+  gap:.18em;
+  color:#e3def8;
+  font-family:var(--oo-serif);
+  font-size:clamp(1.45rem,2.5vw,2.05rem);
+  line-height:1.6;
+  white-space:nowrap;
+}
+.oo-math-fraction {
+  display:inline-flex;
+  min-width:1.5em;
+  flex-direction:column;
+  align-items:stretch;
+  justify-content:center;
+  margin:0 .12em;
+  font-size:.88em;
+  line-height:1.15;
+  text-align:center;
+  vertical-align:middle;
+}
+.oo-math-fraction>span:first-child {
+  padding:0 .18em .12em;
+  border-bottom:1px solid currentColor;
+}
+.oo-math-fraction>span:last-child {padding:.12em .18em 0}
+.oo-math-inline-fraction {min-width:.72em;font-size:.62em}
+.oo-math-inline-fraction>span:first-child {padding:0 .1em .04em}
+.oo-math-inline-fraction>span:last-child {padding:.04em .1em 0}
+.oo-math-separator {
+  margin:0 .5em;
+  color:#97a7b6;
+  font-family:var(--oo-sans);
+  font-size:.42em;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+.oo-sd-equation-display .oo-sd-formula sub {
+  font-size:.55em;
+  vertical-align:sub;
+}
+.oo-sd-equation-display .oo-sd-formula sup {
+  font-size:.55em;
+  vertical-align:super;
+}
+@media(max-width:640px) {
+  .oo-sd-equation-display {justify-content:flex-start;padding-inline:16px}
+  .oo-sd-equation-display .oo-sd-formula {font-size:1.4rem}
+}
