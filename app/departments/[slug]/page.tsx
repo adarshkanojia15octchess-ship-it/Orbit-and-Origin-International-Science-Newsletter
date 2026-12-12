@@ -320,10 +320,10 @@ function TapestryJourney() {
     <section className={styles.journey} aria-labelledby="tapestry-journey-title">
       <header className={styles.sectionHeading}>
         <div>
-          <span className={styles.overline}>THE BOOK'S CONTENT MAP</span>
+          <span className={styles.overline}>THE BOOK&apos;S CONTENT MAP</span>
           <h2 id="tapestry-journey-title">Five movements.<br /><em>One connected Universe.</em></h2>
         </div>
-        <p>The department follows the book's progression—from origins and planetary worlds to deeper cosmic questions. These are reading paths, not separate or disconnected subjects.</p>
+        <p>The department follows the book&apos;s progression—from origins and planetary worlds to deeper cosmic questions. These are reading paths, not separate or disconnected subjects.</p>
       </header>
       <div className={styles.journeyGrid}>
         {tapestryJourney.map((step) => (
