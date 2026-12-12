@@ -191,3 +191,138 @@
 @media(prefers-reduced-motion:reduce) {
   .oo-gallery-image-link img {transition:none!important}
 }
+
+
+/* Science Desk equation typography — native MathML with inspectable LaTeX. */
+.oo-sd-equation-grid {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+.oo-sd-equation-grid .oo-sd-equation-card {
+  display:flex;
+  min-width:0;
+  flex-direction:column;
+  padding:clamp(20px,2.4vw,30px);
+  border:1px solid rgba(213,183,127,.2);
+  background:
+    radial-gradient(ellipse at 92% 0,rgba(106,126,207,.1),transparent 44%),
+    linear-gradient(145deg,rgba(18,39,62,.96),rgba(8,23,39,.98));
+  box-shadow:0 16px 42px rgba(0,0,0,.12);
+  transition:border-color .25s ease,transform .25s ease,box-shadow .25s ease;
+}
+.oo-sd-equation-grid .oo-sd-equation-card:hover {
+  transform:translateY(-3px);
+  border-color:rgba(213,183,127,.48);
+  box-shadow:0 22px 48px rgba(0,0,0,.2);
+}
+.oo-sd-equation-card-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+}
+.oo-sd-equation-card-top>span:first-child {
+  color:var(--oo-gold);
+  font-size:8px;
+  letter-spacing:.16em;
+}
+.oo-sd-equation-index {
+  color:rgba(213,183,127,.55);
+  font-family:var(--oo-serif);
+  font-size:23px;
+}
+.oo-sd-equation-grid .oo-sd-equation-card h3 {
+  margin:12px 0 0;
+  font-size:clamp(23px,2.2vw,29px);
+  line-height:1.2;
+}
+.oo-sd-equation-display {
+  display:grid;
+  min-height:112px;
+  place-items:center;
+  margin:18px 0 15px;
+  padding:18px 12px;
+  overflow-x:auto;
+  border:1px solid rgba(213,183,127,.14);
+  background:rgba(4,15,27,.72);
+  color:#e3def8;
+  scrollbar-width:thin;
+}
+.oo-sd-equation-display math {
+  max-width:100%;
+  color:#e3def8;
+  font-size:clamp(1.28rem,2.2vw,1.85rem);
+}
+.oo-sd-equation-display math[display="block"] {
+  margin:0 auto;
+}
+.oo-sd-equation-grid .oo-sd-equation-card>p {
+  margin:0 0 18px;
+  color:#c2ccd5;
+  font-size:12px;
+  line-height:1.8;
+}
+.oo-sd-equation-foot {
+  display:grid;
+  gap:15px;
+  margin-top:auto;
+  padding-top:15px;
+  border-top:1px solid var(--oo-line);
+}
+.oo-sd-equation-foot>small {
+  color:#91a1af;
+  font-size:10px;
+  line-height:1.75;
+}
+.oo-sd-equation-source {
+  color:#d9c59f;
+  font-size:10px;
+}
+.oo-sd-equation-source summary {
+  display:flex;
+  width:max-content;
+  max-width:100%;
+  align-items:center;
+  gap:10px;
+  cursor:pointer;
+  color:var(--oo-gold);
+  letter-spacing:.05em;
+  list-style:none;
+  text-underline-offset:4px;
+}
+.oo-sd-equation-source summary::-webkit-details-marker {display:none}
+.oo-sd-equation-source summary::after {
+  content:"";
+  width:5px;
+  height:5px;
+  border-right:1px solid currentColor;
+  border-bottom:1px solid currentColor;
+  transform:rotate(45deg) translateY(-2px);
+  transition:transform .2s ease;
+}
+.oo-sd-equation-source[open] summary::after {transform:rotate(225deg) translate(-1px,-1px)}
+.oo-sd-equation-source summary span {display:none}
+.oo-sd-equation-source>code {
+  display:block;
+  margin-top:12px;
+  padding:12px 14px;
+  overflow-x:auto;
+  border-left:2px solid var(--oo-gold);
+  background:#071523;
+  color:#d9def5;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:11px;
+  line-height:1.7;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+@media(max-width:640px) {
+  .oo-sd-equation-grid {grid-template-columns:1fr}
+  .oo-sd-equation-grid .oo-sd-equation-card {padding:20px}
+  .oo-sd-equation-display {min-height:96px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .oo-sd-equation-grid .oo-sd-equation-card,
+  .oo-sd-equation-source summary::after {transition:none!important}
+  .oo-sd-equation-grid .oo-sd-equation-card:hover {transform:none}
+}
