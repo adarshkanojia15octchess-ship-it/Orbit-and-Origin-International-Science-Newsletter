@@ -11,6 +11,20 @@ type NasaSearchResponse = {
 
 type NasaAssetResponse = string[] | { collection?: { items?: Array<{ href?: string }> } };
 
+// NASA's asset manifest uses http:// for some files on its own CDN.
+// Upgrade only that exact host to HTTPS before passing it through the allow-list.
+function safeNasaAssetUrl(value: unknown): string | null {
+  if (typeof value !== "string" || value.length > 2048) return null;
+  try {
+    const parsed = new URL(value);
+    if (parsed.hostname !== "images-assets.nasa.gov") return null;
+    if (parsed.protocol === "http:") parsed.protocol = "https:";
+    return safeExternalUrl(parsed.toString(), ["images-assets.nasa.gov"]);
+  } catch {
+    return null;
+  }
+}
+
 async function largeAssetUrl(nasaId: string, fallback?: string): Promise<string | null> {
   try {
     const response = await fetch("https://images-api.nasa.gov/asset/" + encodeURIComponent(nasaId), {
@@ -23,16 +37,20 @@ async function largeAssetUrl(nasaId: string, fallback?: string): Promise<string 
       const values = Array.isArray(payload)
         ? payload
         : (payload.collection?.items || []).map(item => item.href || "").filter(Boolean);
-      const preferred = values.find(value => /~large\.(?:jpe?g|png|tif|webp)$/i.test(value))
-        || values.find(value => /~orig\.(?:jpe?g|png|tif|webp)$/i.test(value))
-        || values.find(value => /~medium\.(?:jpe?g|png|webp)$/i.test(value));
-      const safe = safeExternalUrl(preferred, ["images-assets.nasa.gov"]);
+
+      // Prefer browser-renderable high-resolution variants. TIFF originals are
+      // intentionally skipped because a normal <img> element cannot display them.
+      const preferred = values.find(value => /~large\\.(?:jpe?g|png|webp)$/i.test(value))
+        || values.find(value => /~orig\\.(?:jpe?g|png|webp)$/i.test(value))
+        || values.find(value => /~medium\\.(?:jpe?g|png|webp)$/i.test(value))
+        || values.find(value => /~small\\.(?:jpe?g|png|webp)$/i.test(value));
+      const safe = safeNasaAssetUrl(preferred);
       if (safe) return safe;
     }
   } catch {
     // Keep the NASA search result available if the asset manifest is unavailable.
   }
-  return safeExternalUrl(fallback, ["images-assets.nasa.gov"]);
+  return safeNasaAssetUrl(fallback);
 }
 
 export type NasaImage = {
