@@ -23,6 +23,8 @@ The selected homepage cut is the middle portion of the supplied sequence:
 
 The browser pauses the decorative background when the document is hidden and respects reduced-motion preferences. If playback is blocked or motion is disabled, a locally hosted WebP still extracted from the supplied Hubble sequence remains visible at `public/images/hubble-homepage-poster.webp`. The video poster attribute and every `.home-hero-media` CSS background rule point to the same local file; no third-party image host is requested. Hero copy and navigation remain independent of the video.
 
+**Current branch state:** the WebP fallback image is committed, but the MP4 binary is not yet present in this branch. Until `public/videos/hubble-homepage.mp4` is uploaded, the browser will show the still image and the video source will not play. This is an explicit release blocker, not a successful video deployment.
+
 ## Attribution
 
 The film attribution belongs in the global site footer, never on top of the hero. The fallback is a locally served frame extracted from the supplied sequence:
