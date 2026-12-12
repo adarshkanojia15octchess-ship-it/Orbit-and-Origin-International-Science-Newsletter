@@ -14,7 +14,7 @@ The selected homepage cut is the middle portion of the supplied sequence:
 
 - Container: MP4 / H.264
 - Picture: 1280 × 720 (web-optimized 720p derivative)
-- Duration: 53 seconds (53 frames at 1 frame per second; 503,069 bytes)
+- Duration: 53 seconds (53 frames at 1 frame per second; 519,713 bytes)
 - Selection: 00:26–01:19 of the 104.938-second source; the output is a one-image-per-second visual sequence
 - Audio: removed; video-only stream
 - Captions/subtitles: none
