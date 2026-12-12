@@ -4,13 +4,53 @@ import { readFile } from "node:fs/promises";
 
 const read = (file) => readFile(new URL("../" + file, import.meta.url), "utf8");
 
-test("homepage uses a silent native Hubble video with resilient playback", async () => {
+test("homepage video is a clean native silent background, with no player chrome", async () => {
   const hero = await read("components/home-cinematic-hero.tsx");
-  assert.match(hero, /<video[\s\S]*?autoPlay[\s\S]*?muted[\s\S]*?loop[\s\S]*?playsInline/);
-  assert.match(hero, /src="\/videos\/hubble-homepage\.mp4"/);
-  assert.match(hero, /prefers-reduced-motion:\s*reduce/);
-  assert.match(hero, /document\.visibilityState/);
-  assert.doesNotMatch(hero, /youtube\.com|iframe_api|<audio|controls=/i);
+  const layout = await read("app/layout.tsx");
+  const css = await read("app/globals.css");
+  assert.ok(hero.includes("<video"));
+  assert.ok(hero.includes("autoPlay"));
+  assert.ok(hero.includes("muted"));
+  assert.ok(hero.includes("loop"));
+  assert.ok(hero.includes("playsInline"));
+  assert.ok(hero.includes('src="/videos/hubble-homepage.mp4"'));
+  assert.ok(hero.includes("controls={false}"));
+  assert.ok(hero.includes("prefers-reduced-motion: reduce"));
+  assert.ok(hero.includes("document.visibilityState"));
+  assert.match(css, /\.home-hero-video\s*\{[^}]*object-fit:\s*cover/);
+  assert.match(css, /\.home-hero-video\s*\{[^}]*pointer-events:\s*none/);
+  assert.ok(css.includes(".home-hero-video { display:none!important; }"));
+  assert.doesNotMatch(hero, /youtube|iframe|<audio|<track/i);
+  assert.ok(layout.includes("footer-hubble-credit"));
+  assert.ok(layout.includes("The Hubble Space Telescope: Three Decades of Discovery"));
+  assert.ok(layout.includes("NASA, ESA, D. Player, J. DePasquale, and M. Carruthers (STScI)"));
+  assert.doesNotMatch(hero, /home-hero-media-credit|home-hero-silent-mark|SILENT FILM/i);
+});
+
+test("Hubble fallback is local, shared by the video poster and CSS, and present as a valid WebP", async () => {
+  const hero = await read("components/home-cinematic-hero.tsx");
+  const css = await read("app/globals.css");
+  const poster = "/images/hubble-homepage-poster.webp";
+  assert.ok(hero.includes('poster="' + poster + '"'));
+
+  const mediaRules = css.split(".home-hero-media").slice(1)
+    .map((part) => part.slice(0, part.indexOf("}") + 1));
+  assert.ok(mediaRules.length >= 2, "homepage needs base and active background rules");
+  assert.ok(mediaRules.every((rule) => rule.includes('url("' + poster + '")')),
+    "every .home-hero-media rule must use the same local fallback poster");
+
+  assert.ok(!hero.includes("www.esa.int"));
+  assert.ok(!hero.includes("images-assets.nasa.gov"));
+  assert.ok(!css.includes("www.esa.int"));
+  assert.ok(!css.includes("i.ytimg.com"));
+  assert.ok(!css.includes("home-hero-youtube-wrap"));
+  assert.ok(!css.includes("home-hero-youtube-frame"));
+
+  const still = await readFile(new URL("../public/images/hubble-homepage-poster.webp", import.meta.url));
+  assert.equal(still.toString("ascii", 0, 4), "RIFF");
+  assert.equal(still.toString("ascii", 8, 12), "WEBP");
+  assert.ok(still.byteLength > 1000);
+  assert.ok(hero.includes("controls={false}"));
 });
 
 test("homepage replaces animated source and orbit decorations with credited photography", async () => {
