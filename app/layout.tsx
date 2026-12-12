@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { createClient } from "@/lib/supabase/server";
 import "./globals.css";
+import "./orbit-expansion.css";
 
 export const metadata: Metadata = {
   title: {
