@@ -1660,11 +1660,11 @@ button:disabled { opacity:.35; cursor:not-allowed; }
 /* ORBIT & ORIGIN — cinematic editorial homepage */
 .home-page{overflow:clip;background:#071321}
 .home-cinematic-hero{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(690px,calc(100svh - 78px),940px);overflow:hidden;background:#030914;color:var(--oo-paper)}
-.home-hero-media{position:absolute;z-index:-2;inset:0;background:#030914 url("/images/hubble-homepage-poster.webp") center/cover no-repeat}
+.home-hero-media{position:absolute;z-index:0;inset:0;pointer-events:none;background:#030914 url("/images/hubble-homepage-poster.webp") center/cover no-repeat}
 
 
-.home-hero-vignette{position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,9,20,.96) 0%,rgba(3,9,20,.82) 30%,rgba(3,9,20,.34) 68%,rgba(3,9,20,.17) 100%),linear-gradient(0deg,rgba(3,9,20,.94) 0%,transparent 27%,rgba(3,9,20,.2) 70%,rgba(3,9,20,.54) 100%)}
-.home-hero-grain{position:absolute;inset:0;opacity:.08;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.48'/%3E%3C/svg%3E")}
+.home-hero-vignette{position:absolute;z-index:1;inset:0;background:linear-gradient(90deg,rgba(3,9,20,.96) 0%,rgba(3,9,20,.82) 30%,rgba(3,9,20,.34) 68%,rgba(3,9,20,.17) 100%),linear-gradient(0deg,rgba(3,9,20,.94) 0%,transparent 27%,rgba(3,9,20,.2) 70%,rgba(3,9,20,.54) 100%)}
+.home-hero-grain{position:absolute;z-index:2;inset:0;opacity:.08;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.48'/%3E%3C/svg%3E")}
 .home-hero-topline{position:relative;z-index:1;display:flex;justify-content:space-between;gap:18px;padding:23px clamp(22px,6.5vw,96px);border-bottom:1px solid rgba(245,241,232,.18);color:#D2D9DF;font-size:9px;letter-spacing:.2em}
 .home-hero-topline span:first-child{color:var(--oo-gold)}
 .home-hero-content{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 160px;align-items:center;gap:34px;width:100%;max-width:1600px;margin:auto;padding:clamp(75px,9vw,130px) clamp(22px,8vw,124px) clamp(72px,9vw,128px)}
@@ -3222,7 +3222,7 @@ button:disabled { opacity:.35; cursor:not-allowed; }
    ORBIT & ORIGIN — silent film, photographic essays and editorial departments
    -------------------------------------------------------------------------- */
 .home-hero-media { background:#030914 url("/images/hubble-homepage-poster.webp") center/cover no-repeat; }
-.home-hero-video { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; object-position:center; opacity:.76; filter:saturate(.9) contrast(1.08); }
+.home-hero-video { position:absolute; z-index:0; inset:0; display:block; width:100%; height:100%; object-fit:cover; object-position:center; opacity:.76; filter:saturate(.9) contrast(1.08); pointer-events:none; }
 .home-hero-vignette { background:linear-gradient(90deg,rgba(3,9,20,.94) 0%,rgba(3,9,20,.76) 32%,rgba(3,9,20,.28) 70%,rgba(3,9,20,.20) 100%),linear-gradient(0deg,rgba(3,9,20,.92) 0%,transparent 30%,rgba(3,9,20,.14) 68%,rgba(3,9,20,.48) 100%); }
 
 

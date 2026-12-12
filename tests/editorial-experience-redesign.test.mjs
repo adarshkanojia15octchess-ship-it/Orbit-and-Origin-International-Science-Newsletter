@@ -4,28 +4,41 @@ import { readFile } from "node:fs/promises";
 
 const read = (file) => readFile(new URL("../" + file, import.meta.url), "utf8");
 
-test("homepage video is a clean native silent background, with no player chrome", async () => {
+test("homepage plays only the muted middle half as a clean native background", async () => {
   const hero = await read("components/home-cinematic-hero.tsx");
   const layout = await read("app/layout.tsx");
   const css = await read("app/globals.css");
   assert.ok(hero.includes("<video"));
   assert.ok(hero.includes("autoPlay"));
   assert.ok(hero.includes("muted"));
-  assert.ok(hero.includes("loop"));
   assert.ok(hero.includes("playsInline"));
   assert.ok(hero.includes('src="/videos/hubble-homepage.mp4"'));
   assert.ok(hero.includes("controls={false}"));
+  assert.ok(hero.includes("disablePictureInPicture"));
+  assert.ok(hero.includes("disableRemotePlayback"));
+  assert.ok(hero.includes("video.duration * 0.25"));
+  assert.ok(hero.includes("video.duration * 0.75"));
+  assert.ok(hero.includes("keepMiddleSegmentLooping"));
   assert.ok(hero.includes("prefers-reduced-motion: reduce"));
   assert.ok(hero.includes("document.visibilityState"));
-  assert.match(css, /\.home-hero-video\s*\{[^}]*object-fit:\s*cover/);
-  assert.match(css, /\.home-hero-video\s*\{[^}]*pointer-events:\s*none/);
-  assert.ok(css.includes(".home-hero-video { display:none!important; }"));
+  assert.match(hero, /<video[\s\S]*?muted[\s\S]*?controls=\{false\}/);
+  assert.doesNotMatch(hero, /<video[^>]*\sloop(?:\s|>|=)/i);
   assert.doesNotMatch(hero, /youtube|iframe|<audio|<track/i);
+  assert.match(css, /\.home-hero-media\s*\{[^}]*pointer-events:\s*none/);
+  assert.match(css, /\.home-hero-video\s*\{[^}]*object-fit:\s*cover[^}]*pointer-events:\s*none/);
+  assert.match(css, /\.home-hero-media\s*\{[^}]*z-index:\s*0/);
   assert.ok(layout.includes("footer-hubble-credit"));
   assert.ok(layout.includes("The Hubble Space Telescope: Three Decades of Discovery"));
   assert.ok(layout.includes("NASA, ESA, D. Player, J. DePasquale, and M. Carruthers (STScI)"));
   assert.doesNotMatch(hero, /home-hero-media-credit|home-hero-silent-mark|SILENT FILM/i);
 });
+
+test("uploaded homepage film exists as a committed MP4 asset", async () => {
+  const video = await readFile(new URL("../public/videos/hubble-homepage.mp4", import.meta.url));
+  assert.equal(video.toString("ascii", 4, 8), "ftyp", "homepage media must be an MP4 container");
+  assert.equal(video.byteLength, 25_820_856, "the uploaded master asset should be preserved unchanged");
+});
+
 
 test("Hubble fallback is local, shared by the video poster and CSS, and present as a valid WebP", async () => {
   const hero = await read("components/home-cinematic-hero.tsx");
