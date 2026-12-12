@@ -25,12 +25,12 @@ function safeNasaAssetUrl(value: unknown): string | null {
   }
 }
 
-async function largeAssetUrl(nasaId: string, fallback?: string): Promise<string | null> {
+async function largeAssetUrl(nasaId: string, fallback?: string, signal?: AbortSignal): Promise<string | null> {
   try {
     const response = await fetch("https://images-api.nasa.gov/asset/" + encodeURIComponent(nasaId), {
       headers: { Accept: "application/json" },
       next: { revalidate: 86400 },
-      signal: AbortSignal.timeout(8000),
+      signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(8000)]) : AbortSignal.timeout(8000),
     });
     if (response.ok) {
       const payload = await response.json() as NasaAssetResponse;
@@ -41,21 +41,21 @@ async function largeAssetUrl(nasaId: string, fallback?: string): Promise<string 
         const path = value.toLowerCase().split("?")[0];
         return [".jpg", ".jpeg", ".png", ".webp"].some(extension => path.endsWith(extension));
       };
-      const findVariant = (rendition: string) => values.find(
-        value => value.includes("~" + rendition + ".") && isBrowserRenderable(value),
-      );
-      // Prefer large/original/medium browser-friendly files. TIFF originals are
-      // intentionally skipped because a normal <img> element cannot display them.
-      const preferred = findVariant("large")
-        || findVariant("orig")
-        || findVariant("medium")
-        || findVariant("small");
-      const safe = safeNasaAssetUrl(preferred);
-      if (safe) return safe;
+
+      // Validate each candidate before moving on. An invalid large/original
+      // rendition must not hide a perfectly usable medium or small rendition.
+      for (const rendition of ["large", "orig", "medium", "small"]) {
+        for (const candidate of values) {
+          if (!candidate.includes("~" + rendition + ".") || !isBrowserRenderable(candidate)) continue;
+          const safe = safeNasaAssetUrl(candidate);
+          if (safe) return safe;
+        }
+      }
     }
   } catch {
     // Keep the NASA search result available if the asset manifest is unavailable.
   }
+  if (signal?.aborted) return null;
   return safeNasaAssetUrl(fallback);
 }
 
@@ -67,7 +67,7 @@ export type NasaImage = {
   pageUrl: string;
 };
 
-export async function searchNasaImage(query: string): Promise<NasaImage | null> {
+export async function searchNasaImage(query: string, signal?: AbortSignal): Promise<NasaImage | null> {
   try {
     const url = new URL("https://images-api.nasa.gov/search");
     url.searchParams.set("q", query.slice(0, 120));
@@ -76,7 +76,7 @@ export async function searchNasaImage(query: string): Promise<NasaImage | null> 
     const response = await fetch(url.toString(), {
       headers: { Accept: "application/json" },
       next: { revalidate: 86400 },
-      signal: AbortSignal.timeout(10000),
+      signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(10000)]) : AbortSignal.timeout(10000),
     });
     if (!response.ok) return null;
     const payload = await response.json() as NasaSearchResponse;
@@ -85,7 +85,7 @@ export async function searchNasaImage(query: string): Promise<NasaImage | null> 
       const preview = item.links?.find(link => link.rel === "preview" && link.href);
       if (!record?.nasa_id) continue;
       const nasaId = record.nasa_id.slice(0, 80);
-      const imageUrl = await largeAssetUrl(nasaId, preview?.href);
+      const imageUrl = await largeAssetUrl(nasaId, preview?.href, signal);
       if (!imageUrl) continue;
       return {
         title: (record.title || query).slice(0, 180),
