@@ -129,15 +129,26 @@ test("new editorial experiences include mobile and reduced-motion treatments", a
   assert.match(css, /@media\(prefers-reduced-motion:\s*reduce\)[\s\S]*?\.home-hero-video\s*\{\s*display:\s*none/);
 });
 
-test("Tapestry of Worlds keeps its original book-cover asset while adding a visual astronomy gallery", async () => {
+test("Tapestry of Worlds is a book-led, NASA-sourced visual journey with a responsive collage", async () => {
   const page = await read("app/departments/[slug]/page.tsx");
-  const css = await read("app/globals.css");
+  const css = await read("app/departments/[slug]/tapestry-premium.module.css");
   assert.match(page, /const bookCover = ["']\/images\/tapestry-of-worlds-cover\.webp["']/);
   assert.match(page, /<img src=\{bookCover\} alt=/);
+  assert.match(page, /function TapestryOpening/);
+  assert.match(page, /function TapestryJourney/);
   assert.match(page, /function TapestryGallery/);
-  assert.match(page, /TapestryGallery items=\{departmentImages\}/);
-  assert.match(css, /\.oo-dept-tapestry-gallery/);
-  assert.match(css, /\.oo-dept-book-cover img\s*\{[^}]*object-fit:\s*contain/);
+  assert.match(page, /TapestryGallery items=\{departmentImages\.slice\(4\)\}/);
+  assert.match(page, /tapestryOpeningFrames/);
+  assert.match(page, /tapestryDeepFrames/);
+  assert.match(page, /Adarsh Kanojia/);
+  assert.match(page, /Rishi K\. Pal/);
+  assert.match(page, /not affiliated with NASA/);
+  assert.match(css, /\.collage\s*\{/);
+  assert.match(css, /\.bookFeature\s*\{/);
+  assert.match(css, /\.journeyGrid\s*\{/);
+  assert.match(css, /@media\(max-width:620px\)/);
+  assert.match(css, /@media\(prefers-reduced-motion:\s*reduce\)/);
+  assert.match(css, /object-fit:\s*contain/);
 });
 
 test("Frontier Tech and the Universal Record have distinct visual editorial modules", async () => {
