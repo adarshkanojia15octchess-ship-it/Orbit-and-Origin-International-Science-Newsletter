@@ -660,7 +660,7 @@
 .oo-sd-orbit-lab{position:relative;margin:78px 0;padding:clamp(26px,4.4vw,58px);overflow:hidden;border:1px solid rgba(213,183,127,.25);background:radial-gradient(ellipse at 94% 4%,rgba(105,126,210,.19),transparent 43%),linear-gradient(135deg,#112740 0%,#091929 78%);box-shadow:0 24px 60px rgba(0,0,0,.16)}
 .oo-sd-orbit-lab:before{position:absolute;top:-170px;right:-110px;width:430px;aspect-ratio:1;content:"";border:1px solid rgba(213,183,127,.12);border-radius:50%;box-shadow:0 0 0 34px rgba(213,183,127,.018),0 0 0 82px rgba(213,183,127,.014);pointer-events:none}
 .oo-sd-orbit-lab-head{position:relative;z-index:1;max-width:760px;margin-bottom:34px}
-.oo-sd-orbit-lab-head h2{margin:12px 0;color:var(--oo-ivory);font:400 clamp(38px,5vw,62px)/.98 var(--oo-serif);letter-spacing:-.04em}
+.oo-sd-orbit-lab-head h2{margin:12px 0;color:var(--oo-paper);font:400 clamp(38px,5vw,62px)/.98 var(--oo-serif);letter-spacing:-.04em}
 .oo-sd-orbit-lab-head h2 em{color:var(--oo-gold);font-weight:400}
 .oo-sd-orbit-lab-head p{max-width:680px;color:#b6c4cf;font-size:13px;line-height:1.85}
 .oo-sd-orbit-lab-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px}
