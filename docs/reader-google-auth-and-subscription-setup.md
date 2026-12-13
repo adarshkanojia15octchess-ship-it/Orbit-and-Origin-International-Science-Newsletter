@@ -32,15 +32,22 @@ Keep the client secret in the Supabase dashboard. Do not commit it to this repos
 
 In **Authentication → URL Configuration**, set the production Site URL to the canonical production origin used by Vercel.
 
-Add the app callback path to the allowed redirect URLs for each environment, for example:
+Add the app callback path to Supabase's allowed redirect URLs for each environment:
 
-- https://YOUR-PRODUCTION-DOMAIN/auth/callback
-- https://YOUR-PREVIEW-DOMAIN.vercel.app/auth/callback
-- http://localhost:3000/auth/callback
+- Production: https://YOUR-PRODUCTION-DOMAIN/auth/callback
+- Preview: https://orbit-and-origin-international-science-newsletter-*.vercel.app/auth/callback
+- Local development: http://localhost:3000/auth/callback
 
-Use the actual stable production domain and preview domain(s) associated with this Vercel project. Avoid broad wildcard redirects where a specific host is available.
+The preview pattern above is limited to this Vercel project's generated deployment hosts. Keep it as narrow as your Supabase redirect allow-list supports; do not allow arbitrary external domains.
 
-Set the Vercel environment variable NEXT_PUBLIC_SITE_URL to the canonical production origin (scheme and host, without a route path). Redeploy after changing environment variables.
+The reader auth server action selects the callback origin by deployment environment:
+- On Vercel production, it uses NEXT_PUBLIC_SITE_URL (the canonical production origin).
+- On Vercel preview, it uses the validated VERCEL_URL deployment host, so the OAuth callback returns to the same preview that initiated sign-in. The preview host must also match the Supabase allow-list.
+- Locally, set NEXT_PUBLIC_SITE_URL=http://localhost:3000.
+
+Set NEXT_PUBLIC_SITE_URL to the canonical production origin (scheme and host, without a route path) in the Vercel Production environment. Do not set it to production as a shared Preview override. Redeploy after changing environment variables.
+
+The callback URL sent to Supabase includes /auth/callback?mode=reader; Google itself still redirects to the Supabase callback shown in section 1. The app must return to the same browser origin that initiated the PKCE flow.
 
 ## 4. Reader and administrator authorization model
 

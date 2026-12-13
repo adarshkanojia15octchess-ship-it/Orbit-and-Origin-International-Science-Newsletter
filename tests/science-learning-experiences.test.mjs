@@ -27,7 +27,10 @@ test("Visual Archive streams its editorial cards before bounded NASA imagery res
   assert.match(helper, /setTimeout\(/);
   assert.match(helper, /controller\.abort\(/);
   assert.match(helper, /clearTimeout\(deadline\)/);
-  assert.match(helper, /searchNasaImage\(query, controller\.signal\)/);
+  assert.match(helper, /searchNasaImage\(queries\[currentIndex\], controller\.signal\)/);
+  assert.match(helper, /maxConcurrentSearches = Math\.min\(3, queries\.length\)/);
+  assert.match(helper, /Array\.from\(\{ length: maxConcurrentSearches \}/);
+  assert.match(helper, /results\[currentIndex\] = await searchNasaImage/);
   assert.match(helper, /If only the[\s\S]*?optional asset-manifest lookup is cancelled/);
   assert.match(helper, /return safeNasaAssetUrl\(fallback\);/);
   assert.doesNotMatch(helper, /if \(signal\?\.aborted\) return null/);
@@ -46,10 +49,8 @@ test("About page also uses the shared image deadline and retains the emblem", as
 test("grouped public navigation includes the Science Desk and Visual Archive without expanding reader access", async () => {
   const layout = await read("app/layout.tsx");
   const header = await read("components/site-header.tsx");
-  assert.ok(layout.includes('label: "Visual Archive"'));
-  assert.ok(layout.includes('href: "/gallery"'));
-  assert.ok(layout.includes('label: "Science Desk"'));
-  assert.ok(layout.includes('href: "/science-desk"'));
+  assert.ok(layout.includes('{ label: "Visual Archive", href: "/gallery" }'));
+  assert.ok(layout.includes('{ label: "Science Desk", href: "/science-desk" }'));
   assert.ok(layout.includes('label: "Read"'));
   assert.ok(layout.includes('label: "Explore"'));
   assert.ok(layout.includes('label: "Science"'));
