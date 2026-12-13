@@ -1,5 +1,6 @@
 import Link from "next/link";
 import QuickQuiz from "./quick-quiz";
+import OrbitCalculator from "./orbit-calculator";
 
 export const revalidate = 3600;
 export const metadata = {
@@ -107,6 +108,7 @@ export default function ScienceDeskPage(){
   const todayDate = new Date();
   const todayKey = getUtcDateKey(todayDate);
   const today = milestones.find((item) => item.key === todayKey);
+  const monthLabel = new Intl.DateTimeFormat("en-GB", { month: "long", timeZone: "UTC" }).format(todayDate).toUpperCase();
   const todayLabel = new Intl.DateTimeFormat("en-GB", {
     timeZone: "UTC",
     dateStyle: "full",
@@ -118,13 +120,20 @@ export default function ScienceDeskPage(){
           <span className="kicker">ORBIT &amp; ORIGIN · THE LEARNING HUB</span>
           <h1>The Science<br/><em>Desk.</em></h1>
           <p>A compact place to explore the history of discovery, understand the mathematics behind the universe and check what you know.</p>
-          <div className="oo-sd-hero-links"><a href="#on-this-day">On this day ↓</a><a href="#equations">Theory &amp; equations ↓</a><a href="#quick-quiz">Quick quiz ↓</a></div>
+          <div className="oo-sd-hero-links"><a href="#on-this-day">On this day ↓</a><a href="#equations">Theory &amp; equations ↓</a><a href="#orbit-calculator">Orbit lab ↓</a><a href="#quick-quiz">Quick quiz ↓</a></div>
         </div>
         <aside><span>OBSERVE / UNDERSTAND / QUESTION</span><p>From a single equation to a mission that changed our view of the cosmos, every subject is another way into the science.</p><small>FIELD NOTES · 001</small></aside>
       </header>
 
       <section className="oo-sd-on-this-day" id="on-this-day" aria-labelledby="oo-sd-day-title">
-        <div className="oo-sd-day-index"><span className="kicker">THE UNIVERSAL RECORD</span><span className="oo-sd-day-number">{today?today.year:"TODAY"}</span><small>ON THIS DAY<br/>IN SCIENCE &amp; SPACE</small></div>
+        <div className="oo-sd-day-index">
+          <span className="kicker">THE UNIVERSAL RECORD</span>
+          <div className="oo-sd-day-calendar" aria-label={today ? `${today.year} featured milestone` : `${todayDate.getUTCDate()} ${monthLabel} ${todayDate.getUTCFullYear()}`}>
+            <span className="oo-sd-day-number">{today ? today.year : String(todayDate.getUTCDate()).padStart(2, "0")}</span>
+            {!today && <span className="oo-sd-day-month">{monthLabel}</span>}
+          </div>
+          <small>ON THIS DAY<br/>IN SCIENCE &amp; SPACE</small>
+        </div>
         <div className="oo-sd-day-copy">
           <span className="oo-sd-date-label">{todayLabel} · UTC</span>
           {today?<><span className="kicker">{today.category}</span><h2 id="oo-sd-day-title">{today.title}</h2><p>{today.summary}</p><p className="oo-sd-significance">{today.significance}</p><a href={today.source} target="_blank" rel="noreferrer">Read the original record · {today.sourceLabel} ↗</a></>:<><span className="kicker">THE HISTORICAL ARCHIVE</span><h2 id="oo-sd-day-title">A date is a doorway<br/><em>into the record.</em></h2><p>There is no featured milestone indexed for this calendar date yet. Explore the selected events below; the archive will grow as more verified records are added.</p><a href="#milestone-archive">Browse selected milestones ↓</a></>}
@@ -159,6 +168,8 @@ export default function ScienceDeskPage(){
           ))}
         </div>
       </section>
+
+      <OrbitCalculator />
 
       <section className="oo-sd-facts" aria-labelledby="oo-sd-facts-title">
         <div className="oo-sd-section-heading"><div><span className="kicker">THE REFERENCE SHELF</span><h2 id="oo-sd-facts-title">Numbers worth <em>knowing.</em></h2></div><p>Useful scale markers for astronomy and physics. Approximate values are marked with ≈.</p></div>

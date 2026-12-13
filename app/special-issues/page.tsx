@@ -34,7 +34,8 @@ export default async function SpecialIssuesPage() {
       .order("issue_number", { ascending: false });
     if (error) throw error;
     editions = (data || []) as Issue[];
-  } catch {
+  } catch (error) {
+    console.error("[Special Issues] Could not load published editions.", error);
     available = false;
   }
 
@@ -128,7 +129,7 @@ export default async function SpecialIssuesPage() {
         {!available ? (
           <div className="oo-special-v2-empty oo-special-v2-empty-error" role="status">
             <span className="oo-special-v2-empty-symbol">!</span>
-            <div><span className="oo-special-v2-kicker">COLLECTION CONNECTION</span><h3>The collection is taking a moment.</h3><p>Published editions could not be loaded just now. Please return shortly.</p></div>
+            <div><span className="oo-special-v2-kicker">COLLECTION CONNECTION</span><h3>The collection is taking a moment.</h3><p>Published editions could not be loaded just now. Check the connection and try again.</p><Link className="oo-special-v2-error-retry" href="/special-issues">Retry collection ↻</Link></div>
           </div>
         ) : editions.length === 0 ? (
           <div className="oo-special-v2-first">

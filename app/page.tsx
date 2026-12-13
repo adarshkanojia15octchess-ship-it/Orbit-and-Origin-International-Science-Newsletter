@@ -27,7 +27,7 @@ const publicationBook = {
   pages: "269 pages",
   format: "Paperback · 8 × 11 in",
   link: "https://store.pothi.com/book/adarsh-kanojia-tapestry-worlds-beyond-solar-system-and-universe/",
-  cover: "https://simg.pothi.com/92_36zLLRNT1PvM7za0JcOK8WF7IF4zO-zNeK50jywI/rs:fit/w:371/h:477/el:1/g:sm/cb:rev-2/bG9jYWw6Ly8vaW1hZ2VzL3Byb2R1Y3RzLzIwMjUvMDYvU0tVMzA1OTEvSW1hZ2VfMC5qcGc.jpg",
+  cover: "/images/tapestry-of-worlds-cover.webp",
 };
 
 export default async function Home() {
@@ -201,7 +201,7 @@ export default async function Home() {
           <div className="oo-home-book-byline"><span>AUTHORS</span><strong>Adarsh Kanojia <i>&amp;</i> Rishi K. Pal</strong></div>
           <div className="oo-home-book-facts"><span><b>269</b> PAGES</span><span><b>8 × 11</b> INCHES</span><span><b>ENGLISH</b> PAPERBACK</span></div>
           <a className="oo-home-book-link" href={publicationBook.link} target="_blank" rel="noopener noreferrer">View the book listing ↗</a>
-          <small>Cover displayed from the published book listing. Book details and availability are maintained by the publisher.</small>
+          <small>Cover reproduced from the original publication artwork. Book details and availability are maintained by the publisher.</small>
         </div>
       </section>
 
