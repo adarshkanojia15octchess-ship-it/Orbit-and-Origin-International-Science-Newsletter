@@ -157,8 +157,9 @@ test("Tapestry of Worlds is a book-led, NASA-sourced visual journey with a respo
   assert.ok(nasaImages.includes('for (const rendition of ["large", "orig", "medium", "small"])'));
   assert.ok(nasaImages.includes('for (const candidate of values)'));
   assert.ok(nasaImages.includes('if (safe) return safe'));
-  assert.match(nasaImages, /signal\?\.aborted/);
-  assert.match(nasaImages, /AbortSignal\.any/);
+  assert.match(nasaImages, /AbortSignal\.any\(\[signal, AbortSignal\.timeout\(8000\)\]\)/);
+  assert.match(nasaImages, /return safeNasaAssetUrl\(fallback\)/);
+  assert.doesNotMatch(nasaImages, /if \(signal\?\.aborted\) return null/);
   assert.ok(page.includes('query: "SMACS 0723"'));
   assert.ok(page.includes("TAPESTRY_IMAGE_DEADLINE_MS = 4500"));
   assert.ok(page.includes("controller.abort"));
