@@ -27,7 +27,7 @@ test("Visual Archive streams its editorial cards before bounded NASA imagery res
   assert.match(helper, /setTimeout\(/);
   assert.match(helper, /controller\.abort\(/);
   assert.match(helper, /clearTimeout\(deadline\)/);
-  assert.match(helper, /searchNasaImage\(query, controller\.signal\)/);
+  assert.match(helper, /searchNasaImage\(queries\[currentIndex\], controller\.signal\)/);
   assert.match(helper, /maxConcurrentSearches = Math\.min\(3, queries\.length\)/);
   assert.match(helper, /Array\.from\(\{ length: maxConcurrentSearches \}/);
   assert.match(helper, /results\[currentIndex\] = await searchNasaImage/);
