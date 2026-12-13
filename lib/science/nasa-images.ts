@@ -121,10 +121,21 @@ export async function searchNasaImages(
     safeDeadlineMs,
   );
 
+  const results: (NasaImage | null)[] = Array.from({ length: queries.length }, () => null);
+  let nextIndex = 0;
+  const maxConcurrentSearches = Math.min(3, queries.length);
+
   try {
-    return await Promise.all(
-      queries.map((query) => searchNasaImage(query, controller.signal)),
+    await Promise.all(
+      Array.from({ length: maxConcurrentSearches }, async () => {
+        while (!controller.signal.aborted) {
+          const currentIndex = nextIndex++;
+          if (currentIndex >= queries.length) return;
+          results[currentIndex] = await searchNasaImage(queries[currentIndex], controller.signal);
+        }
+      }),
     );
+    return results;
   } finally {
     clearTimeout(deadline);
     controller.abort();

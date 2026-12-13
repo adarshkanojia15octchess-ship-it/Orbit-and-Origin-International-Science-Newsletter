@@ -14,6 +14,10 @@ test("reader Google OAuth is available to both new and returning readers", async
   assert.match(actions, /mode=reader/);
   assert.match(actions, /select_account/);
   assert.match(actions, /signInWithOAuth/);
+  assert.match(actions, /process\.env\.VERCEL_ENV === "preview"/);
+  assert.match(actions, /process\.env\.VERCEL_URL/);
+  assert.match(actions, /isValidVercelPreviewHost/);
+  assert.match(actions, /return "https:\/\/" \+ previewHost/);
   assert.doesNotMatch(actions, /app_metadata|user_metadata|updateUser/);
 });
 
@@ -67,4 +71,8 @@ test("Google setup instructions specify the Supabase callback and avoid storing 
   assert.match(docs, /Do not commit it/);
   assert.match(docs, /double opt-in/i);
   assert.match(docs, /ADMIN_EMAIL/);
+  assert.match(docs, /VERCEL_ENV === "preview"|Vercel preview/);
+  assert.match(docs, /VERCEL_URL/);
+  assert.match(docs, /same browser origin/);
+  assert.match(docs, /http:\/\/localhost:3000/);
 });

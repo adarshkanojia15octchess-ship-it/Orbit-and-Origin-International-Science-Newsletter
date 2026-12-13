@@ -4,6 +4,17 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
 function siteUrl() {
+  const previewHost = process.env.VERCEL_URL?.toLowerCase();
+  const isValidVercelPreviewHost = Boolean(
+    previewHost &&
+    previewHost.length <= 253 &&
+    /^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*\.vercel\.app$/.test(previewHost)
+  );
+
+  if (process.env.VERCEL_ENV === "preview" && previewHost && isValidVercelPreviewHost) {
+    return "https://" + previewHost;
+  }
+
   return process.env.NEXT_PUBLIC_SITE_URL || "https://orbit-and-origin-international-scie.vercel.app";
 }
 function validCredentials(email: string, password: string) {
