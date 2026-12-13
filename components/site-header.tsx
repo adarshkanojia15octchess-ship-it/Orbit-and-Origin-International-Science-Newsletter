@@ -33,7 +33,17 @@ export default function SiteHeader({ sections, isReader, isAdmin }: SiteHeaderPr
   const accountLabel = isAdmin ? "Publisher workspace" : isReader ? "Reader account" : "Reader sign in";
 
   return (
-    <header className={"site-header" + (isReader ? " reader-mode-header" : "")}>
+    <header
+      className={"site-header" + (isReader ? " reader-mode-header" : "")}
+      onKeyDown={(event) => {
+        if (event.key !== "Escape") return;
+        setMenuOpen(false);
+        event.currentTarget.querySelectorAll<HTMLDetailsElement>("details[open]").forEach((group) => {
+          group.open = false;
+        });
+        event.currentTarget.querySelector<HTMLButtonElement>(".site-menu-toggle")?.focus();
+      }}
+    >
       <Link
         className="site-brand"
         href={isReader ? "/issues" : "/"}
@@ -95,7 +105,11 @@ export default function SiteHeader({ sections, isReader, isAdmin }: SiteHeaderPr
                       key={item.href}
                       aria-current={active ? "page" : undefined}
                       className={active ? "is-active" : ""}
-                      onClick={closeMenu}
+                      onClick={(event) => {
+                        closeMenu();
+                        const group = event.currentTarget.closest("details");
+                        if (group) group.open = false;
+                      }}
                     >
                       <span>{item.label}</span>
                       <span aria-hidden="true">↗</span>
@@ -112,9 +126,11 @@ export default function SiteHeader({ sections, isReader, isAdmin }: SiteHeaderPr
         <Link className="reader-link" href={accountHref} onClick={closeMenu}>
           {accountLabel}
         </Link>
-        <Link className="subscribe-link" href="/subscribe" onClick={closeMenu}>
-          Subscribe <span aria-hidden="true">↗</span>
-        </Link>
+        {!isReader && (
+          <Link className="subscribe-link" href="/subscribe" onClick={closeMenu}>
+            Subscribe <span aria-hidden="true">↗</span>
+          </Link>
+        )}
       </div>
     </header>
   );

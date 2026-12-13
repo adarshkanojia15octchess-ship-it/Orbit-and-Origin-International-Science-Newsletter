@@ -78,7 +78,7 @@ export default async function SubscribePage({ searchParams }: { searchParams: Pr
             <p>{readerEmail
               ? <>Signed in as <strong>{readerEmail}</strong>. This address is prefilled for convenience; you may change it.</>
               : <>You can subscribe without creating a reader account. Already have a profile? <Link href="/account">Sign in or create one ↗</Link></>}</p>
-            <small>Reader sign-in and email editions are separate. This form sends email only after you give consent below and confirm the email link.</small>
+            <small>Reader sign-in and email editions are separate. We send a confirmation email after you give consent; email editions begin only after you confirm the link.</small>
           </div>
           <div className="oo-subscribe-includes" aria-label="What the dispatch includes">
             <div><span>01</span><strong>New editions</strong><small>Read each issue as it arrives.</small></div>

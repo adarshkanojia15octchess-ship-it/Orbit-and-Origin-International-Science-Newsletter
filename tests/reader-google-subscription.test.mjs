@@ -50,6 +50,9 @@ test("newsletter subscription is separate from reader authentication and pre-fil
   assert.match(page, /supabase\.auth\.getUser\(\)/);
   assert.match(page, /defaultValue=\{readerEmail\}/);
   assert.match(page, /Reader sign-in and email editions are separate/);
+  assert.match(page, /confirmation email after you give consent/i);
+  assert.match(page, /email editions begin only after you confirm the link/i);
+  assert.doesNotMatch(page, /This form sends email only after you give consent/i);
   assert.match(page, /name="consent" value="yes" required/);
   assert.match(route, /consent:\s*z\.literal\("yes"\)/);
   assert.match(route, /subscription_status:\s*"pending"/);

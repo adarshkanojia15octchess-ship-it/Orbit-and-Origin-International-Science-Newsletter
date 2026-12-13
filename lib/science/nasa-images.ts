@@ -55,7 +55,8 @@ async function largeAssetUrl(nasaId: string, fallback?: string, signal?: AbortSi
   } catch {
     // Keep the NASA search result available if the asset manifest is unavailable.
   }
-  if (signal?.aborted) return null;
+  // The search response already supplied this validated preview. If only the
+  // optional asset-manifest lookup is cancelled, keep the preview and do not retry.
   return safeNasaAssetUrl(fallback);
 }
 

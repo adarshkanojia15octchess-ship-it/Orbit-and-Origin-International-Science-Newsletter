@@ -28,6 +28,9 @@ test("Visual Archive streams its editorial cards before bounded NASA imagery res
   assert.match(helper, /controller\.abort\(/);
   assert.match(helper, /clearTimeout\(deadline\)/);
   assert.match(helper, /searchNasaImage\(query, controller\.signal\)/);
+  assert.match(helper, /If only the[\s\S]*?optional asset-manifest lookup is cancelled/);
+  assert.match(helper, /return safeNasaAssetUrl\(fallback\);/);
+  assert.doesNotMatch(helper, /if \(signal\?\.aborted\) return null/);
 });
 
 test("About page also uses the shared image deadline and retains the emblem", async () => {

@@ -529,7 +529,7 @@
   }
   .site-menu-toggle {display:inline-flex;grid-column:2;grid-row:1}
   .site-header .header-actions {grid-column:3;grid-row:1}
-  .site-navigation {
+  .site-header .site-navigation {
     position:absolute;
     top:100%;
     right:0;
@@ -545,7 +545,7 @@
     background:rgba(7,20,34,.98);
     box-shadow:0 22px 34px rgba(0,0,0,.26);
   }
-  .site-navigation.is-open {display:flex}
+  .site-header .site-navigation.is-open {display:flex}
   .site-nav-group>summary,
   .site-nav-single {width:100%;justify-content:space-between;padding:10px 12px}
   .site-nav-current {max-width:160px;opacity:.82}
@@ -636,4 +636,15 @@
 @media(max-width:640px) {
   .oo-sd-equation-display {justify-content:flex-start;padding-inline:16px}
   .oo-sd-equation-display .oo-sd-formula {font-size:1.4rem}
+}
+
+
+/* Keyboard focus remains visible against the dark editorial header. */
+.site-menu-toggle:focus-visible,
+.site-navigation a:focus-visible,
+.site-nav-group>summary:focus-visible,
+.site-header .header-actions a:focus-visible,
+.site-brand:focus-visible {
+  outline:2px solid var(--oo-gold);
+  outline-offset:4px;
 }
